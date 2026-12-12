@@ -45,5 +45,13 @@
     "title": "Hesap makineleri",
     "description": "Günlük finansal işlemler, yüzdeler, tarihler ve planlama için pratik hesaplama araçları.",
     "localBadge": "Hesaplama tarayıcında yapılır"
+  },
+  "AllToolsPage": {
+    "backHome": "Ana sayfaya dön",
+    "eyebrow": "ARAÇ KUTUSU",
+    "title": "Tüm araçları keşfet",
+    "description": "Şu anda kullanıma hazır araçlara göz at. Yeni kategoriler geliştiriliyor.",
+    "text": "Metin araçları",
+    "calculators": "Hesap makineleri"
   }
 }
