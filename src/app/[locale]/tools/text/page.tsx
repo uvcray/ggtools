@@ -1,4 +1,4 @@
-import { getLocale, getTranslations, setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArrowUpRight, FileText } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { textTools } from "@/config/text-tools";
