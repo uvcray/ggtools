@@ -9,6 +9,7 @@ const labels={
  tr:{first:"Değer",second:"Yüzde",base:"Referans değer",price:"İlk fiyat",discount:"İndirim (%)",net:"KDV hariç fiyat",rate:"KDV oranı (%)",gross:"KDV dahil fiyat",bill:"Hesap tutarı",tip:"Bahşiş (%)",people:"Kişi sayısı",start:"Başlangıç tarihi",end:"Bitiş tarihi",principal:"Başlangıç tutarı",annualRate:"Yıllık faiz oranı (%)",years:"Süre (yıl)",frequency:"Faiz işletme sıklığı",annual:"Yıllık",quarterly:"Üç aylık",monthly:"Aylık",daily:"Günlük",result:"Sonuç",ofValue:"Değerin yüzdesi",share:"Yüzde karşılığı",savings:"Kazancın",finalPrice:"İndirimli fiyat",vatAmount:"KDV tutarı",total:"KDV dahil toplam",tipAmount:"Bahşiş tutarı",perPerson:"Kişi başı",days:"Geçen gün",finalAmount:"Son tutar",interest:"Faiz getirisi",assumptions:"Sabit yıllık oran, ek ödeme, vergi ve masraf olmadığı varsayılır. Sonuçlar tahminidir.",empty:"Hesaplama için değerleri gir.",local:"Hesaplamalar tarayıcında yapılır."}
 };
 const frequencies={annual:1,quarterly:4,monthly:12,daily:365};
+const parseNumber=(value:string)=>value.trim()===""?NaN:Number(value);
 function Field({label,value,onChange,min=0,step="any"}:{label:string;value:string;onChange:(v:string)=>void;min?:number;step?:string}) {
  return <label className="calc-field"><span>{label}</span><input type="number" min={min} step={step} value={value} onChange={e=>onChange(e.target.value)} /></label>;
 }
@@ -17,13 +18,13 @@ function Result({label,value,primary=false}:{label:string;value:string;primary?:
 }
 export function CalculatorWorkspace({slug,locale}:Props) {
  const t=labels[locale];
- const [a,setA]=useState("100"); const [b,setB]=useState("15"); const [c,setC]=useState("net");
- const [people,setPeople]=useState("2"); const [start,setStart]=useState("2026-01-01"); const [end,setEnd]=useState("2026-12-31");
+ const [a,setA]=useState("15"); const [b,setB]=useState("100"); const [c,setC]=useState("net");
+ const [people,setPeople]=useState("2"); const [start,setStart]=useState(""); const [end,setEnd]=useState("");
  const [years,setYears]=useState("5"); const [frequency,setFrequency]=useState<keyof typeof frequencies>("monthly");
  const fmt=(n:number)=>Number.isFinite(n)?new Intl.NumberFormat(locale==="tr"?"tr-TR":"en-US",{maximumFractionDigits:2,minimumFractionDigits:2}).format(n):"—";
  const num=(s:string)=>s.trim()===""?NaN:Number(s);
  const data=useMemo(()=>{
-  const x=num(a), y=num(b), z=num(c), p=num(people);
+  const x=parseNumber(a), y=parseNumber(b), z=num(c), p=parseNumber(people);
   if(slug==="percentage-calculator") return {valid:Number.isFinite(x)&&Number.isFinite(y),items:[["ofValue",x*y/100]]};
   if(slug==="discount-calculator") return {valid:Number.isFinite(x)&&Number.isFinite(y)&&x>=0&&y>=0&&y<=100,items:[["savings",x*y/100],["finalPrice",x*(1-y/100)]]};
   if(slug==="vat-calculator") {
@@ -33,7 +34,7 @@ export function CalculatorWorkspace({slug,locale}:Props) {
   }
   if(slug==="tip-calculator") return {valid:Number.isFinite(x)&&Number.isFinite(y)&&Number.isFinite(p)&&x>=0&&y>=0&&p>=1&&Number.isInteger(p),items:[["tipAmount",x*y/100],["total",x*(1+y/100)],["perPerson",x*(1+y/100)/p]]};
   if(slug==="date-difference-calculator") {const d1=Date.parse(start+"T00:00:00Z"),d2=Date.parse(end+"T00:00:00Z");return {valid:Number.isFinite(d1)&&Number.isFinite(d2),items:[["days",Math.abs(d2-d1)/86400000]]};}
-  if(slug==="compound-interest-calculator") {const n=frequencies[frequency],periods=n*num(years),rate=num(b)/100;const total=x*Math.pow(1+rate/n,periods);return {valid:Number.isFinite(x)&&Number.isFinite(rate)&&Number.isFinite(periods)&&x>=0&&rate>=0&&periods>=0,items:[["finalAmount",total],["interest",total-x]]};}
+  if(slug==="compound-interest-calculator") {const n=frequencies[frequency],periods=n*parseNumber(years),rate=num(b)/100;const completedPeriods=Math.floor(periods);const total=x*Math.pow(1+rate/n,completedPeriods);return {valid:Number.isFinite(x)&&Number.isFinite(rate)&&Number.isFinite(periods)&&x>=0&&rate>=0&&periods>=0,items:[["finalAmount",total],["interest",total-x]]};}
   return {valid:false,items:[]};
  },[slug,a,b,c,people,start,end,years,frequency]);
  const field=(key:string)=>t[key as keyof typeof t]??key;
