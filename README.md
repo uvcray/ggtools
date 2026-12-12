@@ -63,3 +63,17 @@ npm run build
 ```
 
 These checks have not yet been run in a local environment for this commit.
+
+
+## Released tools: Text
+
+The first six browser-side text utilities now have localized routes under `/en/tools` and `/tr/tools`:
+
+- Word Counter
+- Case Converter
+- Text Diff
+- Remove Extra Spaces
+- Duplicate Line Remover
+- Slug Generator
+
+The text workspace runs in the browser. It does not upload the entered text to an application server. The text-diff view currently uses positional line comparison; a more advanced diff algorithm and automated test coverage are follow-up work.
