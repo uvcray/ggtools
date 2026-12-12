@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowUpRight, Languages } from "lucide-react";
 const languages = [
   {code:"en",native:"English",name:"English",region:"Global",flag:"🇬🇧"},
@@ -10,12 +11,12 @@ export default function LanguageLandingPage(){
  return <main className="language-landing">
   <div className="language-grid-bg" aria-hidden="true"/>
   <div className="language-landing-inner">
-   <a href="/" className="language-brand"><span className="brand-mark brand-monogram">gg</span><span>ggtools</span></a>
+   <div className="language-brand"><span className="brand-mark brand-monogram">gg</span><span>ggtools</span></div>
    <div className="language-intro"><span className="language-eyebrow"><Languages size={14}/> YOUR EVERYDAY TOOLKIT</span><h1>Useful tools.<br/><span>Your language.</span></h1><p>Choose your language to continue. You can change it anytime.</p></div>
    <section className="language-cards" aria-label="Choose your language">
-    {languages.map((language,index)=><a key={language.code} href={`/${language.code}`} lang={language.code} dir={language.dir||"ltr"} className={`language-card language-card-${index+1}`}>
+    {languages.map((language,index)=><Link key={language.code} href={`/${language.code}`} lang={language.code} dir={language.dir||"ltr"} className={`language-card language-card-${index+1}`}>
       <span className="language-flag" aria-hidden="true">{language.flag}</span><span className="language-card-copy"><strong>{language.native}</strong><small>{language.name} · {language.region}</small></span><ArrowUpRight size={18} className="language-card-arrow"/>
-    </a>)}
+    </Link>)}
    </section>
    <p className="language-footnote">PDF · IMAGE · TEXT · CALCULATORS · DEVELOPER TOOLS</p>
   </div>
