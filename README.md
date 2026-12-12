@@ -91,3 +91,8 @@ Six localized calculators are available under `/en/calculators` and `/tr/calcula
 - Compound Interest Calculator
 
 All calculations run in the browser. Compound-interest estimates use a constant nominal annual rate and the selected compounding frequency, with completed compounding periods only. Taxes, fees and additional deposits are excluded.
+
+
+## Tool discovery
+
+The homepage search now filters the 12 released tools by localized name, description and tool slug. The `Ctrl/⌘ + K` shortcut focuses the search field.
