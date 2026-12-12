@@ -1,0 +1,37 @@
+# GGTools
+
+A bilingual collection of fast, privacy-conscious utilities for everyday digital tasks.
+
+> Working product name: **GGTools**. Public brand identity and domain/trademark clearance remain pending.
+
+## Product direction
+
+- Markets: Türkiye and global
+- Languages: Turkish and English
+- Theme: hybrid light and dark
+- Launch scope: 30 utilities across six categories
+- Core principle: tools should work without an account; browser-side processing is preferred for local files.
+
+## Categories
+
+| Category | Tools |
+|---|---|
+| PDF & Documents | PDF Merger, PDF Splitter, PDF Compressor, PDF Rotate, PDF to Image, Image to PDF |
+| Images | Image Compressor, Image Resizer, Image Converter, Image Cropper, Image Rotate & Flip, Color Picker |
+| Text | Word Counter, Case Converter, Text Diff, Remove Extra Spaces, Duplicate Line Remover, Slug Generator |
+| Calculators | Percentage, Discount, VAT, Tip, Date Difference, Compound Interest |
+| Generators | QR Code, Password, UUID |
+| Developer | JSON Formatter, Base64 Encoder/Decoder, URL Encoder/Decoder |
+
+## Development principles
+
+1. Correctness before tool count.
+2. No registration for basic utilities.
+3. Local file processing by default where practical.
+4. Clear limits, errors and privacy disclosures.
+5. Every tool gets a unique, indexable route and useful localized guidance.
+6. Turkish and English experiences must be complete, not placeholder translations.
+
+## Status
+
+Initial repository foundation and product specification. See `docs/PRD.md`, `docs/ARCHITECTURE.md` and `docs/ROADMAP.md`.
