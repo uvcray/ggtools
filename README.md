@@ -1,8 +1,8 @@
-# GGTools
+# Explore
 
 A bilingual collection of fast, privacy-conscious utilities for everyday digital tasks.
 
-> Working product name: **GGTools**. Public brand identity and domain/trademark clearance remain pending.
+> Working product name: **Explore**. Public brand identity and domain/trademark clearance remain pending.
 
 ## Product direction
 
