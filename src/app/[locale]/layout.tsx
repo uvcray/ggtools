@@ -6,13 +6,15 @@ import { routing } from "@/i18n/routing";
 import { ThemeProvider } from "@/components/theme-provider";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import "../globals.css";
+
 export const metadata: Metadata = {
-  alternates: { languages: { en: "/en", tr: "/tr", es: "/es", ar: "/ar", ru: "/ru" } },
-  openGraph: { type: "website", siteName: "ggtools", title: "ggtools | Useful online tools", description: "Fast, privacy-conscious online tools for everyday digital work.", url: "https://gunestools.vercel.app" },
-  twitter: { card: "summary", title: "ggtools | Useful online tools", description: "Fast, privacy-conscious online tools for everyday digital work." },
+  metadataBase: new URL("https://gunestools.vercel.app"),
   title: { default: "ggtools | Useful online tools", template: "%s | ggtools" },
-  description: "A growing collection of practical online tools for everyday digital work.",
-  applicationName: "ggtools"
+  description: "Fast, privacy-conscious online tools for everyday digital work.",
+  applicationName: "ggtools",
+  openGraph: { type: "website", siteName: "ggtools" },
+  twitter: { card: "summary" }
 };
 export function generateStaticParams() { return routing.locales.map((locale) => ({ locale })); }
 export default async function LocaleLayout({ children, params }: Readonly<{children:React.ReactNode;params:Promise<{locale:string}>}>) {
@@ -20,5 +22,5 @@ export default async function LocaleLayout({ children, params }: Readonly<{child
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const messages = await getMessages();
-  return <div lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}><NextIntlClientProvider messages={messages}><ThemeProvider><SiteHeader /><main>{children}</main><SiteFooter /></ThemeProvider></NextIntlClientProvider></div>;
+  return <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} className="dark" suppressHydrationWarning><body><NextIntlClientProvider messages={messages}><ThemeProvider><SiteHeader /><main>{children}</main><SiteFooter /></ThemeProvider></NextIntlClientProvider></body></html>;
 }
