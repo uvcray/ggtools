@@ -35,3 +35,31 @@ A bilingual collection of fast, privacy-conscious utilities for everyday digital
 ## Status
 
 Initial repository foundation and product specification. See `docs/PRD.md`, `docs/ARCHITECTURE.md` and `docs/ROADMAP.md`.
+
+
+## Current implementation status
+
+The first application shell is now committed:
+- Next.js App Router with strict TypeScript configuration
+- English and Turkish locale routing
+- Light, dark and system theme support
+- Responsive Explore homepage and six-category overview
+- Tool categories are explicitly marked as in development; no unavailable tool is presented as functional
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+The local development server redirects the root route to the default English locale. Open `/tr` for Turkish.
+
+Available checks:
+```bash
+npm run lint
+npm run typecheck
+npm run build
+```
+
+These checks have not yet been run in a local environment for this commit.
