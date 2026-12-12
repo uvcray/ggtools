@@ -142,3 +142,15 @@
 .legal-content p:last-child{margin-bottom:0}
 .legal-updated{margin-top:18px;color:var(--muted);font-size:12px}
 @media(max-width:640px){.footer-legal{order:3;width:100%;margin:10px 0 0;gap:16px}.legal-content{padding:20px 18px}}
+
+
+/* Homepage: consolidate the three product principles into the lower feature panel */
+.principles-panel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:0;padding:34px 28px}
+.principle-item{position:relative;z-index:1;display:flex;align-items:center;gap:16px;min-width:0;padding:12px 24px}
+.principle-item+.principle-item{border-left:1px solid var(--line)}
+.principle-item-icon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:14px;background:var(--blue-soft);color:var(--blue)}
+.principle-item h2{margin:0 0 7px;font-size:15px;letter-spacing:-.035em;line-height:1.25}
+.principle-item p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
+.principles-panel .privacy-decoration,.principles-panel .privacy-stamp{display:none}
+@media(max-width:800px){.principles-panel{padding:25px 18px}.principle-item{gap:11px;padding:10px 14px}.principle-item-icon{width:42px;height:42px;flex-basis:42px}.principle-item h2{font-size:13px}.principle-item p{font-size:10px}}
+@media(max-width:600px){.principles-panel{grid-template-columns:1fr;padding:14px 18px}.principle-item{padding:15px 7px}.principle-item+.principle-item{border-left:0;border-top:1px solid var(--line)}.principle-item h2{font-size:14px}.principle-item p{font-size:11px}}
