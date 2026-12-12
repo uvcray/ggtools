@@ -7,5 +7,5 @@ export const metadata: Metadata = {
   applicationName: "ggtools"
 };
 export default function RootLayout({children}:{children:React.ReactNode}) {
-  return <html lang="en" suppressHydrationWarning><body>{children}</body></html>;
+  return <html lang="en" className="dark" suppressHydrationWarning><body>{children}</body></html>;
 }
