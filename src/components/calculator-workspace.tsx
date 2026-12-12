@@ -22,7 +22,6 @@ export function CalculatorWorkspace({slug,locale}:Props) {
  const [people,setPeople]=useState("2"); const [start,setStart]=useState(""); const [end,setEnd]=useState("");
  const [years,setYears]=useState("5"); const [frequency,setFrequency]=useState<keyof typeof frequencies>("monthly");
  const fmt=(n:number)=>Number.isFinite(n)?new Intl.NumberFormat(locale==="tr"?"tr-TR":"en-US",{maximumFractionDigits:2,minimumFractionDigits:2}).format(n):"—";
- const num=(s:string)=>s.trim()===""?NaN:Number(s);
  const data=useMemo<{valid:boolean;items:[string,number][]}>(()=>{
   const x=parseNumber(a), y=parseNumber(b), p=parseNumber(people);
   if(slug==="percentage-calculator") return {valid:Number.isFinite(x)&&Number.isFinite(y),items:[["ofValue",x*y/100]]};
