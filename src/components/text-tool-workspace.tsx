@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Copy, Check, RotateCcw } from "lucide-react";
+import { Copy, RotateCcw } from "lucide-react";
 
 type Props = { slug: string; locale: "en" | "tr" };
 const copy = {
