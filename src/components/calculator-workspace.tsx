@@ -18,7 +18,7 @@ function Result({label,value,primary=false}:{label:string;value:string;primary?:
 }
 export function CalculatorWorkspace({slug,locale}:Props) {
  const t=labels[locale];
- const [a,setA]=useState("15"); const [b,setB]=useState("100"); const [c,setC]=useState("net");
+ const [a,setA]=useState(slug==="percentage-calculator"?"15":slug==="tip-calculator"?"100":"100"); const [b,setB]=useState(slug==="percentage-calculator"?"100":slug==="discount-calculator"?"10":slug==="tip-calculator"?"10":slug==="compound-interest-calculator"?"5":""); const [c,setC]=useState("net");
  const [people,setPeople]=useState("2"); const [start,setStart]=useState(""); const [end,setEnd]=useState("");
  const [years,setYears]=useState("5"); const [frequency,setFrequency]=useState<keyof typeof frequencies>("monthly");
  const fmt=(n:number)=>Number.isFinite(n)?new Intl.NumberFormat(locale==="tr"?"tr-TR":"en-US",{maximumFractionDigits:2,minimumFractionDigits:2}).format(n):"—";
