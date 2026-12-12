@@ -101,7 +101,7 @@ The homepage search now filters the 18 released tools by localized name, descrip
 
 ## Continuous integration
 
-GitHub Actions runs dependency installation, TypeScript validation, ESLint and a production build on pushes and pull requests to `main`. The pipeline completed successfully on commit `3a57a6ebb8ed3296660571493af2eaa0a1ad3ad6`, including the image utilities.
+GitHub Actions runs dependency installation, TypeScript validation, ESLint and a production build on pushes and pull requests to `main`. The pipeline completed successfully on commit `9f390c14b9adefedcfc33e1a9dfd963889ab8478`, including the image utilities.
 
 
 ## Released tools: Images
