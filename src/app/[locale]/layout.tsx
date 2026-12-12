@@ -8,7 +8,11 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import "../globals.css";
 
-export const metadata: Metadata = {\n  metadataBase: new URL("https://gunestools.vercel.app"),\n  alternates: { languages: { en: "/", tr: "/tr" } },\n  openGraph: { type: "website", siteName: "ggtools", title: "ggtools | Useful online tools", description: "Fast, privacy-conscious online tools for everyday digital work.", url: "https://gunestools.vercel.app" },\n  twitter: { card: "summary", title: "ggtools | Useful online tools", description: "Fast, privacy-conscious online tools for everyday digital work." },
+export const metadata: Metadata = {
+  metadataBase: new URL("https://gunestools.vercel.app"),
+  alternates: { languages: { en: "/", tr: "/tr" } },
+  openGraph: { type: "website", siteName: "ggtools", title: "ggtools | Useful online tools", description: "Fast, privacy-conscious online tools for everyday digital work.", url: "https://gunestools.vercel.app" },
+  twitter: { card: "summary", title: "ggtools | Useful online tools", description: "Fast, privacy-conscious online tools for everyday digital work." },
   title: { default: "ggtools | Useful online tools", template: "%s | ggtools" },
   description: "A growing collection of practical online tools for everyday digital work.",
   applicationName: "ggtools"
