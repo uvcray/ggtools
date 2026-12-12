@@ -19,7 +19,7 @@
     "privacyBadge": "Tasarımın merkezinde gizlilik",
     "footer": "Günlük işler için kullanışlı araçlar.",
     "comingSoon": "Diğer araçlar geliştiriliyor ve test edildikten sonra yayınlanacak.",
-    "availableTools": "18 araç kullanıma hazır",
+    "availableTools": "24 araç kullanıma hazır",
     "privacyMeta": "Gizlilik odaklı yaklaşım",
     "noSearchResults": "Eşleşen araç bulunamadı."
   },
@@ -54,7 +54,8 @@
     "description": "Şu anda kullanıma hazır araçlara göz at. Yeni kategoriler geliştiriliyor.",
     "text": "Metin araçları",
     "calculators": "Hesap makineleri",
-    "images": "Görsel araçları"
+    "images": "Görsel araçları",
+    "pdf": "PDF ve belge araçları"
   },
   "ImagePage": {
     "back": "Görsel araçlarına dön",
@@ -63,5 +64,13 @@
     "title": "Görsel araçları",
     "description": "Görselleri doğrudan tarayıcında boyutlandır, sıkıştır, dönüştür ve incele.",
     "localBadge": "Görseller tarayıcında yerel olarak işlenir"
+  },
+  "PdfPage": {
+    "back": "PDF araçlarına dön",
+    "backHome": "Ana sayfaya dön",
+    "category": "PDF VE BELGELER",
+    "title": "PDF araçları",
+    "description": "PDF belgelerini sunucuya yüklemeden birleştir, böl, döndür ve dönüştür.",
+    "localBadge": "PDF dosyaları tarayıcında yerel olarak işlenir"
   }
 }
