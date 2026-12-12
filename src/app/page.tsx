@@ -16,7 +16,7 @@ export default function LanguageLandingPage(){
    <div className="language-intro"><span className="language-eyebrow"><Languages size={14}/> YOUR EVERYDAY TOOLKIT</span><h1>Useful tools.<br/><span>Your language.</span></h1><p>Choose your language to continue. You can change it anytime.</p></div>
    <section className="language-cards" aria-label="Choose your language">
     {languages.map((language,index)=><Link key={language.code} href={`/${language.code}`} lang={language.code} dir="ltr" className={`language-card language-card-${index+1}`}>
-      <span className="language-flag" aria-hidden="true">{language.flag}</span><span className="language-card-copy" dir={language.dir||"ltr"}><strong>{language.native}</strong><small>{language.name} · {language.region}</small></span><ArrowUpRight size={18} className="language-card-arrow"/>
+      <span className="language-flag" aria-hidden="true">{language.flag}</span><span className="language-card-copy" dir={language.dir||"ltr"}><strong>{language.native}</strong></span><ArrowUpRight size={18} className="language-card-arrow"/>
     </Link>)}
    </section>
    <p className="language-footnote">PDF · IMAGE · TEXT · CALCULATORS · DEVELOPER TOOLS</p>
