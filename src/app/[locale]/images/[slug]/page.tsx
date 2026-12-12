@@ -4,7 +4,8 @@ import { ArrowLeft, CheckCircle2 } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getImageTool, imageTools } from "@/config/image-tools";
-import { ImageToolWorkspace } from "@/components/image-tool-workspace";\nimport { QrScannerWorkspace } from "@/components/qr-scanner-workspace";
+import { ImageToolWorkspace } from "@/components/image-tool-workspace";
+import { QrScannerWorkspace } from "@/components/qr-scanner-workspace";
 export function generateStaticParams(){return ["en","tr"].flatMap(locale=>imageTools.map(tool=>({locale,slug:tool.slug})));}
 export async function generateMetadata({params}:{params:Promise<{locale:string;slug:string}>}):Promise<Metadata>{
  const {locale,slug}=await params;const tool=getImageTool(slug);if(!tool)return {};
