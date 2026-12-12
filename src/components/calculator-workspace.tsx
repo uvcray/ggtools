@@ -17,14 +17,14 @@ function Result({label,value,primary=false}:{label:string;value:string;primary?:
 }
 export function CalculatorWorkspace({slug,locale}:Props) {
  const t=labels[locale];
- const [a,setA]=useState("100"); const [b,setB]=useState("15"); const [c,setC]=useState("20");
+ const [a,setA]=useState("100"); const [b,setB]=useState("15"); const [c,setC]=useState("net");
  const [people,setPeople]=useState("2"); const [start,setStart]=useState("2026-01-01"); const [end,setEnd]=useState("2026-12-31");
  const [years,setYears]=useState("5"); const [frequency,setFrequency]=useState<keyof typeof frequencies>("monthly");
  const fmt=(n:number)=>Number.isFinite(n)?new Intl.NumberFormat(locale==="tr"?"tr-TR":"en-US",{maximumFractionDigits:2,minimumFractionDigits:2}).format(n):"—";
  const num=(s:string)=>s.trim()===""?NaN:Number(s);
  const data=useMemo(()=>{
   const x=num(a), y=num(b), z=num(c), p=num(people);
-  if(slug==="percentage-calculator") return {valid:Number.isFinite(x)&&Number.isFinite(y),items:[["ofValue",x*y/100],["share",y===0?NaN:x/y*100]]};
+  if(slug==="percentage-calculator") return {valid:Number.isFinite(x)&&Number.isFinite(y),items:[["ofValue",x*y/100]]};
   if(slug==="discount-calculator") return {valid:Number.isFinite(x)&&Number.isFinite(y)&&x>=0&&y>=0&&y<=100,items:[["savings",x*y/100],["finalPrice",x*(1-y/100)]]};
   if(slug==="vat-calculator") {
     const vatRate=num(b);
@@ -39,7 +39,7 @@ export function CalculatorWorkspace({slug,locale}:Props) {
  const field=(key:string)=>t[key as keyof typeof t]??key;
  return <div className="workspace-card calculator-card">
   <div className="calc-fields">
-   {slug==="percentage-calculator"?<><Field label={t.first} value={a} onChange={setA}/><Field label={t.second+" (%)"} value={b} onChange={setB}/></>:null}
+   {slug==="percentage-calculator"?<><Field label={t.second+" (%)"} value={a} onChange={setA}/><Field label={t.base} value={b} onChange={setB}/></>:null}
    {slug==="discount-calculator"?<><Field label={t.price} value={a} onChange={setA}/><Field label={t.discount} value={b} onChange={setB}/></>:null}
    {slug==="vat-calculator"?<><Field label={c==="gross"?t.gross:t.net} value={a} onChange={setA}/><Field label={t.rate} value={b} onChange={setB}/><label className="calc-field"><span>{t.result}</span><select value={c} onChange={e=>setC(e.target.value)}><option value="net">{locale==="tr"?"KDV ekle":"Add VAT"}</option><option value="gross">{locale==="tr"?"KDV ayır":"Extract VAT"}</option></select></label></>:null}
    {slug==="tip-calculator"?<><Field label={t.bill} value={a} onChange={setA}/><Field label={t.tip} value={b} onChange={setB}/><Field label={t.people} value={people} onChange={setPeople} min={1} step="1"/></>:null}
