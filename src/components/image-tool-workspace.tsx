@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Download, ImagePlus, Copy, Check, RotateCw, FlipHorizontal, FlipVertical } from "lucide-react";
+import { Download, ImagePlus, Copy, Check, FlipHorizontal, FlipVertical } from "lucide-react";
 
 type Props={slug:string;locale:"en"|"tr"};
 const text={
