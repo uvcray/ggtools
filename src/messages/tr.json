@@ -19,7 +19,7 @@
     "privacyBadge": "Tasarımın merkezinde gizlilik",
     "footer": "Günlük işler için kullanışlı araçlar.",
     "comingSoon": "Diğer araçlar geliştiriliyor ve test edildikten sonra yayınlanacak.",
-    "availableTools": "12 araç kullanıma hazır",
+    "availableTools": "18 araç kullanıma hazır",
     "privacyMeta": "Gizlilik odaklı yaklaşım",
     "noSearchResults": "Eşleşen araç bulunamadı."
   },
@@ -53,6 +53,15 @@
     "title": "Tüm araçları keşfet",
     "description": "Şu anda kullanıma hazır araçlara göz at. Yeni kategoriler geliştiriliyor.",
     "text": "Metin araçları",
-    "calculators": "Hesap makineleri"
+    "calculators": "Hesap makineleri",
+    "images": "Görsel araçları"
+  },
+  "ImagePage": {
+    "back": "Görsel araçlarına dön",
+    "backHome": "Ana sayfaya dön",
+    "category": "GÖRSEL ARAÇLARI",
+    "title": "Görsel araçları",
+    "description": "Görselleri doğrudan tarayıcında boyutlandır, sıkıştır, dönüştür ve incele.",
+    "localBadge": "Görseller tarayıcında yerel olarak işlenir"
   }
 }
