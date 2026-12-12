@@ -18,7 +18,9 @@
     "privacyDescription": "Explore is being built around privacy-first processing. The goal is to handle files directly in your browser wherever practical, without unnecessary uploads.",
     "privacyBadge": "Privacy-first by design",
     "footer": "Useful tools for everyday work.",
-    "comingSoon": "Tools are being built and tested. The first releases will appear here soon."
+    "comingSoon": "More tools are in development and will be released after testing.",
+    "availableTools": "12 tools available",
+    "privacyMeta": "Privacy-first approach"
   },
   "Categories": {
     "pdf": "PDF & Documents",
