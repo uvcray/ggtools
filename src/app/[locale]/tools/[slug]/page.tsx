@@ -4,7 +4,8 @@ import { ArrowLeft, CheckCircle2 } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getTextTool, textTools } from "@/config/text-tools";
-import { TextToolWorkspace } from "@/components/text-tool-workspace";\nimport { MarkdownEditorWorkspace } from "@/components/markdown-editor-workspace";
+import { TextToolWorkspace } from "@/components/text-tool-workspace";
+import { MarkdownEditorWorkspace } from "@/components/markdown-editor-workspace";
 
 export function generateStaticParams() {
   return ["en","tr"].flatMap((locale) => textTools.map((tool) => ({ locale, slug: tool.slug })));
