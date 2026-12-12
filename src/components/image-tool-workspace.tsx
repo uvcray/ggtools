@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { Download, ImagePlus, Copy, Check, FlipHorizontal, FlipVertical } from "lucide-react";
 
 type Props={slug:string;locale:"en"|"tr"};
@@ -63,7 +63,7 @@ export function ImageToolWorkspace({slug,locale}:Props) {
    const blob=await canvasBlob(canvas,mime,q);const url=URL.createObjectURL(blob);setOutput(url);setOutputSize(blob.size);setStatus(t.success);
   }catch{setError(t.errorProcess);}finally{setBusy(false);}
  };
- const pickColor=(event:React.MouseEvent<HTMLImageElement>)=>{
+ const pickColor=(event:MouseEvent<HTMLImageElement>)=>{
   const img=imageRef.current;if(!img)return;const rect=img.getBoundingClientRect();const x=Math.min(width-1,Math.max(0,Math.floor((event.clientX-rect.left)/rect.width*width)));const y=Math.min(height-1,Math.max(0,Math.floor((event.clientY-rect.top)/rect.height*height)));
   const canvas=document.createElement("canvas");canvas.width=width;canvas.height=height;const ctx=canvas.getContext("2d",{willReadFrequently:true});if(!ctx)return;ctx.drawImage(img,0,0,width,height);const [r,g,b,a]=ctx.getImageData(x,y,1,1).data;const hex="#"+[r,g,b].map(v=>v.toString(16).padStart(2,"0")).join("").toUpperCase();setColor({hex,rgb:`rgb(${r}, ${g}, ${b})${a<255?` / ${(a/255).toFixed(2)}`:""}`});
  };
