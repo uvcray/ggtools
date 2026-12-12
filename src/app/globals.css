@@ -207,3 +207,16 @@
  .principle-item h2{font-size:15px}
  .principle-item p{font-size:12px}
 }
+
+/* Updated animated category palette: brighter jewel tones */
+.visual-card-1{--category-accent:#a78bfa}
+.visual-card-2{--category-accent:#fb7185}
+.visual-card-3{--category-accent:#38bdf8}
+.visual-card-4{--category-accent:#a3e635}
+.visual-card-5{--category-accent:#f59e0b}
+.visual-card-6{--category-accent:#2dd4bf}
+.visual-card-link{border-color:color-mix(in srgb,var(--category-accent) 30%,var(--line));background:color-mix(in srgb,var(--surface) 95%,var(--category-accent) 5%)}
+.visual-card-link::before{width:3px;opacity:.9;box-shadow:0 0 12px color-mix(in srgb,var(--category-accent) 48%,transparent)}
+.visual-card-link .visual-icon{background:color-mix(in srgb,var(--category-accent) 17%,var(--surface));color:var(--category-accent)}
+@media(hover:hover) and (pointer:fine){.visual-card-link:hover{background:color-mix(in srgb,var(--surface) 90%,var(--category-accent) 10%);box-shadow:0 20px 46px color-mix(in srgb,var(--category-accent) 24%,transparent)}}
+.text-transform-fields{margin-top:16px}
