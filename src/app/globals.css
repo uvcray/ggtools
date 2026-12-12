@@ -248,3 +248,5 @@
 [dir="rtl"] .language-card-arrow{transform:scaleX(-1)}
 @media(max-width:650px){.language-landing{padding:35px 20px}.language-intro{margin:62px auto 32px}.language-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.language-card{min-height:100px;padding:14px;gap:10px}.language-card:nth-child(4){grid-column:auto}.language-flag{width:37px;height:37px;flex-basis:37px}.language-card-copy strong{font-size:14px}.language-card-copy small{font-size:9px}.language-footnote{font-size:8px;line-height:1.7}}
 @media(max-width:390px){.language-cards{grid-template-columns:1fr}.language-card{min-height:82px}.language-intro h1{font-size:50px}}
+
+.language-switch-button{border:0;background:transparent;font-family:inherit;cursor:pointer}
