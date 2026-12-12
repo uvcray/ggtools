@@ -5,7 +5,7 @@ import { ArrowUpRight, FileText } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { textTools } from "@/config/text-tools";
 
-export async function generateMetadata({params}:{params:Promise<{locale:string}>}):Promise<Metadata>{const {locale}=await params;const t=await getTranslations("ToolPage");return pageMetadata(locale,"/tools/text",t("textToolsTitle"),t("textToolsDescription"),["en","tr","es","ar","ru","fr"]);}
+export async function generateMetadata({params}:{params:Promise<{locale:string}>}):Promise<Metadata>{const {locale}=await params;const t=await getTranslations("ToolPage");return pageMetadata(locale,"/tools/text",t("textToolsTitle"),t("textToolsDescription"));}
 export default async function TextToolsPage({params}:{params:Promise<{locale:string}>}) {
  const {locale}=await params; setRequestLocale(locale); const t=await getTranslations("ToolPage");
  const lang=locale==="tr"?"tr":"en";
