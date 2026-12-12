@@ -13,7 +13,6 @@ export default async function HomePage({params}:{params:Promise<{locale:string}>
   <div className="hero-glow hero-glow-one"/><div className="hero-glow hero-glow-two"/>
   <div className="hero-inner-v2">
    <div className="hero-content hero-copy-v2">
-    <div className="eyebrow hero-enter"><span className="eyebrow-dot"/>{t("eyebrow")}</div>
     <h1 className="hero-enter delay-1">{t("titleStart")}<br/><span>{t("titleAccent")}</span></h1>
     <p className="hero-description hero-enter delay-2">{t("description")}</p>
    </div>
