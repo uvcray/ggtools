@@ -6,11 +6,8 @@ import { routing } from "@/i18n/routing";
 import { ThemeProvider } from "@/components/theme-provider";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import "../globals.css";
-
 export const metadata: Metadata = {
-  metadataBase: new URL("https://gunestools.vercel.app"),
-  alternates: { languages: { en: "/", tr: "/tr" } },
+  alternates: { languages: { en: "/en", tr: "/tr", es: "/es", ar: "/ar", ru: "/ru" } },
   openGraph: { type: "website", siteName: "ggtools", title: "ggtools | Useful online tools", description: "Fast, privacy-conscious online tools for everyday digital work.", url: "https://gunestools.vercel.app" },
   twitter: { card: "summary", title: "ggtools | Useful online tools", description: "Fast, privacy-conscious online tools for everyday digital work." },
   title: { default: "ggtools | Useful online tools", template: "%s | ggtools" },
@@ -18,11 +15,10 @@ export const metadata: Metadata = {
   applicationName: "ggtools"
 };
 export function generateStaticParams() { return routing.locales.map((locale) => ({ locale })); }
-
 export default async function LocaleLayout({ children, params }: Readonly<{children:React.ReactNode;params:Promise<{locale:string}>}>) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const messages = await getMessages();
-  return <html lang={locale} suppressHydrationWarning><body><NextIntlClientProvider messages={messages}><ThemeProvider><SiteHeader /><main>{children}</main><SiteFooter /></ThemeProvider></NextIntlClientProvider></body></html>;
+  return <div lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}><NextIntlClientProvider messages={messages}><ThemeProvider><SiteHeader /><main>{children}</main><SiteFooter /></ThemeProvider></NextIntlClientProvider></div>;
 }
