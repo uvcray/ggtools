@@ -34,8 +34,9 @@ function makeSlug(value: string) {
     .replace(/ş/g, "s").replace(/ö/g, "o").replace(/ç/g, "c")
     .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 }
-function titleCase(value: string) {
-  return value.toLocaleLowerCase().replace(/(^|[\s-])([\p{L}\p{N}])/gu, (m) => m.toLocaleUpperCase());
+function titleCase(value: string, locale: "en" | "tr") {
+  const language = locale === "tr" ? "tr-TR" : "en-US";
+  return value.toLocaleLowerCase(language).replace(/(^|[\\s-])([\\p{L}\\p{N}])/gu, (m) => m.toLocaleUpperCase(language));
 }
 function diffLines(a: string, b: string) {
   const left = a.split("\n"); const right = b.split("\n");
@@ -61,8 +62,8 @@ export function TextToolWorkspace({ slug, locale }: Props) {
     const trimmed = value.trim();
     return {
       words: trimmed ? (trimmed.match(/\S+/g) || []).length : 0,
-      chars: value.length,
-      noSpaces: value.replace(/\s/g, "").length,
+      chars: Array.from(value).length,
+      noSpaces: Array.from(value.replace(/\\s/g, "")).length,
       sentences: (value.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || []).filter((s) => s.trim()).length,
       paragraphs: trimmed ? trimmed.split(/\n\s*\n/).filter((s) => s.trim()).length : 0
     };
@@ -72,7 +73,7 @@ export function TextToolWorkspace({ slug, locale }: Props) {
     if (slug === "case-converter") {
       if (mode === "upper") return value.toLocaleUpperCase(locale === "tr" ? "tr-TR" : "en-US");
       if (mode === "lower") return value.toLocaleLowerCase(locale === "tr" ? "tr-TR" : "en-US");
-      if (mode === "title") return titleCase(value);
+      if (mode === "title") return titleCase(value, locale);
       return value.replace(/(^\s*\p{L}|[.!?]\s+\p{L})/gu, (m) => m.toLocaleUpperCase());
     }
     if (slug === "remove-extra-spaces") return value.split("\n").map((line) => line.replace(/[\t ]+/g, " ").trim()).join("\n").replace(/\n{3,}/g, "\n\n");
