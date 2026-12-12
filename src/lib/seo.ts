@@ -10,6 +10,8 @@ export function pageMetadata(locale:string,path:string,title:string,description:
         "x-default": `/en${path}`
       }
     },
+    openGraph: { type: "website", siteName: "ggtools", title, description, url: canonical, locale },
+    twitter: { card: "summary", title, description },
     robots: indexable ? { index: true, follow: true } : { index: false, follow: true }
   };
 }
