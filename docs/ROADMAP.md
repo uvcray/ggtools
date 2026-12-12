@@ -1,51 +1,50 @@
-# Development Roadmap
+# ggtools Development Roadmap
 
-## Milestone 0: Repository foundation
-- [x] Product direction and scope documented.
-- [ ] Establish Next.js project and lockfile.
-- [ ] Configure TypeScript strict mode and linting.
-- [ ] Add CI checks.
-- [ ] Add environment variable example and contribution guidance.
+## Phase 0: Stabilization
 
-## Milestone 1: Brand and design system
-- [ ] Confirm public brand after domain/trademark screening.
-- [ ] Create wordmark and favicon.
-- [ ] Define semantic color tokens for light/dark.
-- [ ] Select typography and spacing scale.
-- [ ] Build accessible UI primitives.
-- [ ] Validate contrast and keyboard focus.
+- [x] Correct PDF compressor TypeScript typed-array compatibility.
+- [x] Correct category counts and displayed tool total (48).
+- [x] Align README with the implemented tool inventory and known limitations.
+- [x] Add CI concurrency so newer commits cancel superseded runs.
+- [ ] Achieve a green typecheck, lint and production build on the latest commit.
+- [ ] Investigate and resolve npm audit vulnerabilities.
+- [ ] Commit a dependency lockfile and switch CI to deterministic installation.
+- [ ] Add automated unit tests for core calculations and transformations.
 
-## Milestone 2: Core platform
-- [ ] Locale routing (en/tr).
-- [ ] Responsive header, footer and mobile navigation.
-- [ ] Tool registry and category configuration.
-- [ ] Homepage and tool directory.
-- [ ] Search and category filters.
-- [ ] Reusable tool page template.
-- [ ] Theme switcher (light/dark/system).
+## Phase 1: Reliability and security
 
-## Milestone 3: Tool implementation
-1. Calculators and text tools.
-2. Generators and developer tools.
-3. Image tools.
-4. PDF tools.
+- [ ] Add a shared file validation layer for format, signature, size, pages and pixels.
+- [ ] Review PDF object manipulation against representative complex documents.
+- [ ] Add robust cancellation and memory cleanup to long-running tasks.
+- [ ] Add boundary and malformed-input tests for all calculators and converters.
+- [ ] Review browser capability detection and graceful fallback behavior.
+- [ ] Complete accessibility checks for keyboard and screen readers.
 
-For every tool: implementation, localized instructions, validation, tests, empty/loading/success/error states and accessibility review.
+## Phase 2: Maintainable architecture
 
-## Milestone 4: SEO, privacy and QA
-- [ ] Per-route metadata and canonical/hreflang.
-- [ ] Sitemap and robots.
-- [ ] Structured data only where appropriate.
-- [ ] Privacy and terms reflect actual behavior.
-- [ ] Performance and bundle review.
-- [ ] Cross-browser, responsive and accessibility testing.
+- [ ] Gradually move category workspaces into feature-based modules.
+- [ ] Create shared file upload, processing status and download components.
+- [ ] Centralize tool metadata and derive counts, sitemap entries and search from registries.
+- [ ] Add common error types and localized error mapping.
+- [ ] Dynamically load heavy processing dependencies and move CPU-heavy tasks to workers.
 
-## Milestone 5: Launch
-- [ ] Production deployment.
-- [ ] Custom domain and HTTPS.
-- [ ] Search Console and privacy-conscious analytics.
-- [ ] Error monitoring without sensitive payload capture.
-- [ ] Smoke test and rollback plan.
+## Phase 3: Product experience
+
+- [ ] Improve search with task-intent synonyms and aliases.
+- [ ] Standardize before/after result comparisons.
+- [ ] Add related tools and contextual next steps.
+- [ ] Improve mobile file selection and large-file feedback.
+- [ ] Add cancellation and retry where appropriate.
+
+## Phase 4: SEO and growth
+
+- [ ] Complete tool translations for es, ar, ru and fr.
+- [ ] Verify RTL layouts across every relevant workspace.
+- [ ] Add unique tool instructions, FAQs and examples.
+- [ ] Validate canonical, hreflang, sitemap and robots behavior.
+- [ ] Add accurate structured data where eligible.
+- [ ] Measure Core Web Vitals and privacy-conscious aggregate usage.
 
 ## Release gate
-No tool is complete until its core function passes tests, localized content is reviewed, error paths work and mobile use is verified.
+
+Do not consider a release complete until typecheck, lint, tests and production build pass. Manually verify changed workflows on representative desktop and mobile browsers. Never claim a feature is tested or deployed unless that verification actually occurred.
