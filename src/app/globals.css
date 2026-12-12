@@ -97,3 +97,24 @@
  .visual-card-link:hover .visual-card-arrow{color:var(--category-accent)}
 }
 .visual-card-link:focus-visible{outline-color:var(--category-accent)}
+
+
+/* Carry the homepage category palette into the all-tools directory */
+.all-tools-group{--tool-accent:#8295b8;scroll-margin-top:95px}
+.all-tools-group h2{color:var(--text)}
+.all-tools-group h2 svg{color:var(--tool-accent)}
+.all-tools-group .text-tool-card{border-color:color-mix(in srgb,var(--tool-accent) 20%,var(--line));transition:transform .2s,border-color .2s,box-shadow .2s}
+.all-tools-group .text-tool-card>svg{color:var(--tool-accent);transition:transform .2s}
+@media(hover:hover) and (pointer:fine){
+ .all-tools-group .text-tool-card:hover{border-color:color-mix(in srgb,var(--tool-accent) 65%,var(--line));box-shadow:0 10px 26px color-mix(in srgb,var(--tool-accent) 12%,transparent)}
+ .all-tools-group .text-tool-card:hover>svg{transform:translate(2px,-2px);color:var(--tool-accent)}
+}
+.tools-accent-pdf{--tool-accent:#8b7ce8}
+.tools-accent-image{--tool-accent:#32a99d}
+.tools-accent-text{--tool-accent:#d59a55}
+.tools-accent-calculators{--tool-accent:#5d94d5}
+.tools-accent-generators{--tool-accent:#c8799f}
+.tools-accent-developer{--tool-accent:#69a985}
+.nav-link-discover{position:relative}
+.nav-link-discover::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:2px;border-radius:2px;background:linear-gradient(90deg,#8b7ce8 0 17%,#32a99d 17% 34%,#d59a55 34% 51%,#5d94d5 51% 68%,#c8799f 68% 84%,#69a985 84%);opacity:.75;transform:scaleX(.58);transform-origin:left;transition:transform .22s,opacity .22s}
+.nav-link-discover:hover::after,.nav-link-discover:focus-visible::after{transform:scaleX(1);opacity:1}
