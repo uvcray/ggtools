@@ -1,5 +1,5 @@
 import { getTranslations,setRequestLocale } from "next-intl/server";
-import { ShieldCheck,Sparkles } from "lucide-react";
+import { ShieldCheck,Sparkles,UserRoundCheck,Zap } from "lucide-react";
 import { categories } from "@/config/categories";
 import { Link } from "@/i18n/navigation";
 
@@ -16,8 +16,6 @@ export default async function HomePage({params}:{params:Promise<{locale:string}>
     <div className="eyebrow hero-enter"><span className="eyebrow-dot"/>{t("eyebrow")}</div>
     <h1 className="hero-enter delay-1">{t("titleStart")}<br/><span>{t("titleAccent")}</span></h1>
     <p className="hero-description hero-enter delay-2">{t("description")}</p>
-    <div className="hero-meta hero-enter delay-3"><span><Sparkles size={15}/>{t("availableTools")}</span><span className="meta-divider"/><span><ShieldCheck size={15}/>{t("privacyMeta")}</span></div>
-    <div className="principles-strip hero-enter delay-3"><span><ShieldCheck size={15}/><b>{t("principlePrivacy")}</b><small>{t("principlePrivacySub")}</small></span><span><span className="principle-icon">0</span><b>{t("principleNoAccount")}</b><small>{t("principleNoAccountSub")}</small></span><span><Sparkles size={15}/><b>{t("principleFast")}</b><small>{t("principleFastSub")}</small></span></div>
    </div>
    <div className="hero-visual" aria-label={locale==="tr"?"Araç kategorilerini seç":"Select a tool category"}>
     <div className="visual-orbit visual-orbit-one"/><div className="visual-orbit visual-orbit-two"/>
@@ -34,6 +32,6 @@ export default async function HomePage({params}:{params:Promise<{locale:string}>
   </div>
   <div className="hero-bottom-note"><span/><span>TOOLS FOR EVERYDAY WORK</span><span/></div>
  </section>
- <section className="privacy-section section-wrap"><div className="privacy-panel privacy-panel-v2"><div className="privacy-icon"><ShieldCheck size={24}/></div><div className="privacy-copy"><span className="section-eyebrow">{t("privacyBadge")}</span><h2>{t("privacyTitle")}</h2><p>{t("privacyDescription")}</p></div><div className="privacy-decoration"><span/><span/><span/></div><div className="privacy-stamp"><ShieldCheck size={15}/> LOCAL-FIRST</div></div></section>
+ <section className="privacy-section section-wrap" aria-label={locale==="tr"?"ggtools kullanım ilkeleri":"ggtools principles"}><div className="privacy-panel privacy-panel-v2 principles-panel"><article className="principle-item"><span className="principle-item-icon"><ShieldCheck size={22}/></span><div><h2>{t("principlePrivacy")}</h2><p>{t("principlePrivacySub")}</p></div></article><article className="principle-item"><span className="principle-item-icon"><UserRoundCheck size={22}/></span><div><h2>{t("principleNoAccount")}</h2><p>{t("principleNoAccountSub")}</p></div></article><article className="principle-item"><span className="principle-item-icon"><Zap size={22}/></span><div><h2>{t("principleFast")}</h2><p>{t("principleFastSub")}</p></div></article></div></section>
  </>;
 }
