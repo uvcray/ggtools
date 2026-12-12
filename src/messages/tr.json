@@ -27,7 +27,10 @@
     "principleNoAccount": "Üyelik gerektirmez",
     "principleNoAccountSub": "Kayıt olmadan kullan",
     "principleFast": "Hızlı ve sade",
-    "principleFastSub": "Tek iş. Tek pratik araç."
+    "principleFastSub": "Tek iş. Tek pratik araç.",
+    "footerAbout": "Hakkında",
+    "footerPrivacy": "Gizlilik",
+    "footerTerms": "Koşullar"
   },
   "Categories": {
     "pdf": "PDF ve Belgeler",
@@ -96,5 +99,18 @@
     "title": "Geliştirici araçları",
     "description": "Hafif, tarayıcı tabanlı araçlarla verileri biçimlendir ve kodla.",
     "localBadge": "Veriler tarayıcında yerel olarak işlenir"
+  },
+  "Legal": {
+    "aboutTitle": "ggtools Hakkında",
+    "aboutIntro": "Günlük dijital işleri kolaylaştırmak için tasarlanmış, tarayıcı tabanlı pratik araçlar koleksiyonu.",
+    "aboutBody": "ggtools; belgeler, görseller, metinler, hesaplamalar ve geliştirici iş akışları için odaklı araçları tek yerde toplar. Ürün ilkelerimiz gizlilik öncelikli işlem, temel araçlarda üyelik gerektirmemesi ve hızlı, sade deneyimdir.",
+    "privacyTitle": "Gizlilik Politikası",
+    "privacyIntro": "Gizliliğin önemlidir. ggtools, desteklenen içerikleri mümkün olduğunda doğrudan tarayıcında işlemeyi hedefler.",
+    "privacyBody": "Yerel işlem: Yerel işlem bildirimi gösteren araçlar tarayıcında çalışır. Bu araçlarda kullanılan dosya ve metinler ggtools uygulama sunucularına bilerek yüklenmez.\\n\\nAltyapı: Web sitesi Vercel üzerinde barındırılır. Çoğu barındırma sağlayıcısı gibi altyapı; hizmet sunumu, güvenlik ve güvenilirlik amacıyla IP adresi, tarayıcı bilgisi ve istek kayıtları gibi temel verileri işleyebilir.\\n\\nKamera: QR tarama özelliği, yalnızca kamera tarayıcısını başlattığında kamera izni isteyebilir. Kamera akışı QR kodlarını algılamak için tarayıcında kullanılır.\\n\\nDepolama: Temel araçlar üyelik gerektirmez. Tema tercihi gibi bazı ayarlar tarayıcında saklanabilir.\\n\\nHarici hizmetler: Üçüncü taraf sitelere verilen bağlantılar kendi gizlilik politikalarına tabidir.\\n\\nBu metin başlangıç niteliğinde bir ürün bilgilendirmesidir, hukuki danışmanlık değildir. Analitik, reklam, üyelik, ödeme veya başka veri toplama özellikleri eklenirse güncellenmelidir.",
+    "termsTitle": "Kullanım Koşulları",
+    "termsIntro": "ggtools'u sorumlu şekilde kullan ve önemli sonuçları kullanmadan önce doğrula.",
+    "termsBody": "ggtools, mevcut olduğu ölçüde sunulur. Araçları kullanışlı ve doğru tutmak için çalışırız ancak kesintisiz erişim veya hatasız sonuç garantisi vermeyiz.\\n\\nOluşturulan dosyaları, hesaplamaları, dönüşümleri ve diğer çıktıları kullanmadan önce kontrol etmek senin sorumluluğundadır. Hesap makineleri genel tahminler sunar; profesyonel finans, vergi veya hukuk danışmanlığı değildir.\\n\\nHizmeti yasa dışı faaliyetlerde kullanma, başkalarının haklarını ihlal etme veya web sitesinin çalışmasını bozmaya çalışma.\\n\\nAraçlar ve özellikler değiştirilebilir veya kaldırılabilir. Yürürlükteki mevzuatın izin verdiği ölçüde ggtools, hizmetin kullanımından doğan dolaylı veya sonuçsal zararlardan sorumlu değildir.\\n\\nBu koşullar başlangıç niteliğinde bir ürün metnidir ve ticari lansman öncesinde yetkin bir hukuk uzmanı tarafından incelenmelidir.",
+    "backHome": "Ana sayfa",
+    "lastUpdated": "Son güncelleme: 12 Aralık 2026"
   }
 }
