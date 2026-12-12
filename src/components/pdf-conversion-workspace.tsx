@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable @typescript-eslint/no-explicit-any -- PDF.js text item transforms are exposed through a dynamic page-content API. */
 import {useState} from "react";
 import {Download,FilePlus2,LoaderCircle} from "lucide-react";
 import notoSansLatinExt from "@fontsource/noto-sans/files/noto-sans-latin-ext-400-normal.woff2";
