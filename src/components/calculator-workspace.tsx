@@ -23,18 +23,18 @@ export function CalculatorWorkspace({slug,locale}:Props) {
  const [years,setYears]=useState("5"); const [frequency,setFrequency]=useState<keyof typeof frequencies>("monthly");
  const fmt=(n:number)=>Number.isFinite(n)?new Intl.NumberFormat(locale==="tr"?"tr-TR":"en-US",{maximumFractionDigits:2,minimumFractionDigits:2}).format(n):"—";
  const num=(s:string)=>s.trim()===""?NaN:Number(s);
- const data=useMemo(()=>{
-  const x=parseNumber(a), y=parseNumber(b), z=num(c), p=parseNumber(people);
+ const data=useMemo<{valid:boolean;items:[string,number][]}>(()=>{
+  const x=parseNumber(a), y=parseNumber(b), p=parseNumber(people);
   if(slug==="percentage-calculator") return {valid:Number.isFinite(x)&&Number.isFinite(y),items:[["ofValue",x*y/100]]};
   if(slug==="discount-calculator") return {valid:Number.isFinite(x)&&Number.isFinite(y)&&x>=0&&y>=0&&y<=100,items:[["savings",x*y/100],["finalPrice",x*(1-y/100)]]};
   if(slug==="vat-calculator") {
-    const vatRate=num(b);
+    const vatRate=parseNumber(b);
     if(c==="gross") {const net=x/(1+vatRate/100);return {valid:Number.isFinite(x)&&Number.isFinite(vatRate)&&vatRate>=0&&x>=0,items:[["vatAmount",x-net],["net",net]]};}
     return {valid:Number.isFinite(x)&&Number.isFinite(vatRate)&&vatRate>=0&&x>=0,items:[["vatAmount",x*vatRate/100],["total",x*(1+vatRate/100)]]};
   }
   if(slug==="tip-calculator") return {valid:Number.isFinite(x)&&Number.isFinite(y)&&Number.isFinite(p)&&x>=0&&y>=0&&p>=1&&Number.isInteger(p),items:[["tipAmount",x*y/100],["total",x*(1+y/100)],["perPerson",x*(1+y/100)/p]]};
   if(slug==="date-difference-calculator") {const d1=Date.parse(start+"T00:00:00Z"),d2=Date.parse(end+"T00:00:00Z");return {valid:Number.isFinite(d1)&&Number.isFinite(d2),items:[["days",Math.abs(d2-d1)/86400000]]};}
-  if(slug==="compound-interest-calculator") {const n=frequencies[frequency],periods=n*parseNumber(years),rate=num(b)/100;const completedPeriods=Math.floor(periods);const total=x*Math.pow(1+rate/n,completedPeriods);return {valid:Number.isFinite(x)&&Number.isFinite(rate)&&Number.isFinite(periods)&&x>=0&&rate>=0&&periods>=0,items:[["finalAmount",total],["interest",total-x]]};}
+  if(slug==="compound-interest-calculator") {const n=frequencies[frequency],periods=n*parseNumber(years),rate=parseNumber(b)/100;const completedPeriods=Math.floor(periods);const total=x*Math.pow(1+rate/n,completedPeriods);return {valid:Number.isFinite(x)&&Number.isFinite(rate)&&Number.isFinite(periods)&&x>=0&&rate>=0&&periods>=0,items:[["finalAmount",total],["interest",total-x]]};}
   return {valid:false,items:[]};
  },[slug,a,b,c,people,start,end,years,frequency]);
  const field=(key:string)=>t[key as keyof typeof t]??key;
