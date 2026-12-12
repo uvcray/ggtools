@@ -35,5 +35,13 @@
     "localBadge": "Tarayıcında yerel olarak işlenir",
     "textToolsTitle": "Metin araçları",
     "textToolsDescription": "Metinleri temizlemek, karşılaştırmak ve dönüştürmek için pratik araçlar. Metinlerin bu tarayıcıda kalır."
+  },
+  "CalculatorPage": {
+    "back": "Hesap makinelerine dön",
+    "backHome": "Ana sayfaya dön",
+    "category": "HESAPLAMA ARAÇLARI",
+    "title": "Hesap makineleri",
+    "description": "Günlük finansal işlemler, yüzdeler, tarihler ve planlama için pratik hesaplama araçları.",
+    "localBadge": "Hesaplama tarayıcında yapılır"
   }
 }
