@@ -74,7 +74,7 @@ export function TextToolWorkspace({ slug, locale }: Props) {
       if (mode === "upper") return value.toLocaleUpperCase(locale === "tr" ? "tr-TR" : "en-US");
       if (mode === "lower") return value.toLocaleLowerCase(locale === "tr" ? "tr-TR" : "en-US");
       if (mode === "title") return titleCase(value, locale);
-      return value.replace(/(^\s*\p{L}|[.!?]\s+\p{L})/gu, (m) => m.toLocaleUpperCase());
+      return value.toLocaleLowerCase(locale === "tr" ? "tr-TR" : "en-US").replace(/(^\s*\p{L}|[.!?]\s+\p{L})/gu, (m) => m.toLocaleUpperCase(locale === "tr" ? "tr-TR" : "en-US"));
     }
     if (slug === "remove-extra-spaces") return value.split("\n").map((line) => line.replace(/[\t ]+/g, " ").trim()).join("\n").replace(/\n{3,}/g, "\n\n");
     if (slug === "duplicate-line-remover") {
