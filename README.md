@@ -44,8 +44,8 @@ The first application shell is now committed:
 - English and Turkish locale routing
 - Light, dark and system theme support
 - Responsive Explore homepage with localized tool search
-- Six text utilities and six calculators released in English and Turkish
-- PDF, image and generator categories remain in development; unavailable tools are not presented as functional
+- Six text utilities, six calculators and six image utilities released in English and Turkish
+- PDF and generator categories remain in development; unavailable tools are not presented as functional
 
 ## Run locally
 
@@ -96,12 +96,12 @@ All calculations run in the browser. Compound-interest estimates use a constant 
 
 ## Tool discovery
 
-The homepage search now filters the 12 released tools by localized name, description and tool slug. The `Ctrl/⌘ + K` shortcut focuses the search field.
+The homepage search now filters the 18 released tools by localized name, description and tool slug. The `Ctrl/⌘ + K` shortcut focuses the search field.
 
 
 ## Continuous integration
 
-GitHub Actions runs dependency installation, TypeScript validation, ESLint and a production build on pushes and pull requests to `main`. The pipeline completed successfully on commit `3d94751060775c005cbec515374e30890f6b641a`.
+GitHub Actions runs dependency installation, TypeScript validation, ESLint and a production build on pushes and pull requests to `main`. The pipeline completed successfully on commit `3a57a6ebb8ed3296660571493af2eaa0a1ad3ad6`, including the image utilities.
 
 
 ## Released tools: Images
