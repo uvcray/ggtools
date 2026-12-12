@@ -43,8 +43,9 @@ The first application shell is now committed:
 - Next.js App Router with strict TypeScript configuration
 - English and Turkish locale routing
 - Light, dark and system theme support
-- Responsive Explore homepage and six-category overview
-- Tool categories are explicitly marked as in development; no unavailable tool is presented as functional
+- Responsive Explore homepage with localized tool search
+- Six text utilities and six calculators released in English and Turkish
+- PDF, image and generator categories remain in development; unavailable tools are not presented as functional
 
 ## Run locally
 
