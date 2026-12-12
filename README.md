@@ -77,3 +77,17 @@ The first six browser-side text utilities now have localized routes under `/en/t
 - Slug Generator
 
 The text workspace runs in the browser. It does not upload the entered text to an application server. The text-diff view currently uses positional line comparison; a more advanced diff algorithm and automated test coverage are follow-up work.
+
+
+## Released tools: Calculators
+
+Six localized calculators are available under `/en/calculators` and `/tr/calculators`:
+
+- Percentage Calculator
+- Discount Calculator
+- VAT Calculator (the VAT rate is entered by the user, not assumed)
+- Tip Calculator
+- Date Difference Calculator
+- Compound Interest Calculator
+
+All calculations run in the browser. Compound-interest estimates use a constant nominal annual rate and the selected compounding frequency, with completed compounding periods only. Taxes, fees and additional deposits are excluded.
