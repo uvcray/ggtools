@@ -36,7 +36,7 @@ function makeSlug(value: string) {
 }
 function titleCase(value: string, locale: "en" | "tr") {
   const language = locale === "tr" ? "tr-TR" : "en-US";
-  return value.toLocaleLowerCase(language).replace(/(^|[\\s-])([\\p{L}\\p{N}])/gu, (m) => m.toLocaleUpperCase(language));
+  return value.toLocaleLowerCase(language).replace(/(^|[\s-])([\p{L}\p{N}])/gu, (m) => m.toLocaleUpperCase(language));
 }
 function diffLines(a: string, b: string) {
   const left = a.split("\n"); const right = b.split("\n");
