@@ -44,8 +44,8 @@ The first application shell is now committed:
 - English and Turkish locale routing
 - Light, dark and system theme support
 - Responsive Explore homepage with localized tool search
-- Six text utilities, six calculators and six image utilities released in English and Turkish
-- PDF and generator categories remain in development; unavailable tools are not presented as functional
+- Six text utilities, six calculators, six image utilities and six PDF utilities released in English and Turkish
+- Generator and developer categories remain in development; unavailable tools are not presented as functional
 
 ## Run locally
 
@@ -96,7 +96,7 @@ All calculations run in the browser. Compound-interest estimates use a constant 
 
 ## Tool discovery
 
-The homepage search now filters the 18 released tools by localized name, description and tool slug. The `Ctrl/⌘ + K` shortcut focuses the search field.
+The homepage search now filters the 24 released tools by localized name, description and tool slug. The `Ctrl/⌘ + K` shortcut focuses the search field.
 
 
 ## Continuous integration
@@ -116,3 +116,17 @@ Six image utilities are available under `/en/images` and `/tr/images`:
 - Color Picker
 
 Image files are processed in the browser using the Canvas API. The workspace accepts PNG, JPEG, WebP and GIF files up to 20 MB and 40 megapixels. GIF input is processed as a still image using the browser's decoded frame.
+
+
+## Released tools: PDF & Documents
+
+Six PDF utilities are available under `/en/pdf` and `/tr/pdf`:
+
+- PDF Merger: combines multiple PDFs.
+- PDF Splitter: exports each page as an individual PDF inside a ZIP archive.
+- PDF Compressor: performs lossless structural optimization with PDF object streams. It does not downsample or recompress embedded images, so image-heavy documents may not become smaller.
+- PDF Rotate: rotates every page by 90 degrees.
+- PDF to Image: renders up to 30 pages as PNG or JPEG images in a ZIP archive.
+- Image to PDF: combines PNG, JPEG and WebP images into one PDF.
+
+PDF processing uses pdf-lib, PDF.js and JSZip in the browser. Files are not uploaded. Input is limited to 20 files, 50 MB per file and 100 MB total; PDF-to-image rendering is limited to 30 pages per document.
