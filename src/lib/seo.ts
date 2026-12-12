@@ -1,5 +1,5 @@
 export const SITE_URL = "https://gunestools.vercel.app";
-export function pageMetadata(locale:string,path:string,title:string,description:string) {
+export function pageMetadata(locale:string,path:string,title:string,description:string,locales:string[] = ["en","tr"]) {
   const canonical = `/${locale}${path}`;
   const indexable = locale === "en" || locale === "tr";
   return {
@@ -7,8 +7,7 @@ export function pageMetadata(locale:string,path:string,title:string,description:
     alternates: {
       canonical,
       languages: {
-        en: `/en${path}`,
-        tr: `/tr${path}`,
+        ...Object.fromEntries(locales.map((code) => [code, `/${code}${path}`])),
         "x-default": `/en${path}`
       }
     },
