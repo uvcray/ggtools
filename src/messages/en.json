@@ -20,7 +20,8 @@
     "footer": "Useful tools for everyday work.",
     "comingSoon": "More tools are in development and will be released after testing.",
     "availableTools": "12 tools available",
-    "privacyMeta": "Privacy-first approach"
+    "privacyMeta": "Privacy-first approach",
+    "noSearchResults": "No matching tools found."
   },
   "Categories": {
     "pdf": "PDF & Documents",
