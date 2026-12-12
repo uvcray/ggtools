@@ -18,7 +18,9 @@
     "privacyDescription": "Explore, gizlilik odaklı bir yaklaşımla geliştiriliyor. Uygun işlemlerin doğrudan tarayıcıda yapılması ve gereksiz dosya yüklemelerinden kaçınılması hedefleniyor.",
     "privacyBadge": "Tasarımın merkezinde gizlilik",
     "footer": "Günlük işler için kullanışlı araçlar.",
-    "comingSoon": "Araçlar geliştiriliyor ve test ediliyor. İlk sürümler yakında burada yayınlanacak."
+    "comingSoon": "Diğer araçlar geliştiriliyor ve test edildikten sonra yayınlanacak.",
+    "availableTools": "12 araç kullanıma hazır",
+    "privacyMeta": "Gizlilik odaklı yaklaşım"
   },
   "Categories": {
     "pdf": "PDF ve Belgeler",
