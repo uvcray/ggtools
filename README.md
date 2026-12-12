@@ -1,27 +1,79 @@
 # ggtools
 
-A bilingual collection of fast, privacy-conscious utilities for everyday digital tasks.
-
-> Public brand: **ggtools**. Domain and trademark clearance should be verified before broader commercial use.
+A privacy-conscious collection of browser-based utilities for everyday digital tasks.
 
 ## Product direction
 
 - Markets: Türkiye and global
-- Languages: Turkish and English
-- Theme: hybrid light and dark
-- Launch scope: 35 utilities across six categories
-- Core principle: tools should work without an account; browser-side processing is preferred for local files.
+- Fully supported interface languages: Turkish and English
+- Additional locale routes: Spanish, Arabic, Russian and French (tool content is not yet fully translated in these locales)
+- Themes: light, dark and system
+- Core principle: no account required for basic tools; local browser processing is preferred for files and text.
 
-## Categories
+## Current tool inventory
 
-| Category | Tools |
-|---|---|
-| PDF & Documents | PDF Merger, PDF Splitter, PDF Compressor, PDF Rotate, PDF to Image, Image to PDF |
-| Images | Image Compressor, Image Resizer, Image Converter, Image Cropper, Image Rotate & Flip, Color Picker, QR Code Scanner |
-| Text | Word Counter, Case Converter, Text Diff, Remove Extra Spaces, Duplicate Line Remover, Slug Generator, Markdown Editor |
-| Calculators | Percentage, Discount, VAT, Tip, Date Difference, Compound Interest, Unit Converter |
-| Generators | QR Code, Password, UUID |
-| Developer | JSON Formatter, Base64 Encoder/Decoder, URL Encoder/Decoder, CSV to JSON, JSON to CSV |
+The application currently contains **48 tools across six categories**.
+
+| Category | Count | Tools |
+|---|---:|---|
+| PDF & Documents | 11 | PDF Merger, PDF Splitter, PDF Compressor, PDF Editor, PDF to Word, PDF to Excel, Word to PDF, Excel to PDF, PDF Rotate, PDF to Image, Image to PDF |
+| Images | 8 | Image Compressor, Image Resizer, Image Converter, Image Cropper, PSD & AI Viewer, Image Rotate & Flip, Color Picker, QR Code Scanner |
+| Text | 10 | Word Counter, Case Converter, Text Diff, Remove Extra Spaces, Duplicate Line Remover, Slug Generator, Markdown Editor, Find & Replace, Line Sorter, Text Reverser |
+| Calculators | 11 | Percentage, Discount, VAT, Tip, Date Difference, Compound Interest, Unit Converter, Age, Loan, Business Days, Time Duration |
+| Generators | 3 | QR Code, Password, UUID |
+| Developer | 5 | JSON Formatter, Base64 Encoder/Decoder, URL Encoder/Decoder, CSV to JSON, JSON to CSV |
+
+The tool registries in `src/config/*-tools.ts` are the source of truth for tool slugs, titles and descriptions.
+
+## Technology
+
+- Next.js App Router and React
+- TypeScript strict mode
+- Tailwind CSS
+- next-intl localization
+- pdf-lib and PDF.js for PDF operations
+- Canvas APIs for image operations
+- ExcelJS Community and docx tooling for document conversion
+- Vercel deployment target
+
+## Development
+
+Requirements: Node.js 22 or a compatible supported version.
+
+```bash
+npm install
+npm run dev
+```
+
+Quality checks:
+
+```bash
+npm run typecheck
+npm run lint
+npm run build
+```
+
+GitHub Actions runs the quality checks on pushes and pull requests to `main`. A successful typecheck, lint and production build are required before considering a commit release-ready.
+
+## Privacy and file handling
+
+- Supported text and file operations are designed to run in the browser.
+- Files are not intentionally uploaded to ggtools application servers by these client-side tools.
+- Hosting infrastructure may process basic request metadata for delivery, security and reliability.
+- Camera access is requested only when the QR scanner's live-camera mode is started.
+- File size, format, browser capability and processing limits vary by tool. Check each tool's page before using it for important work.
+- Do not enter passwords, confidential information or sensitive documents into any online service unless you understand its privacy and security properties.
+
+## Known product limitations
+
+- PDF-to-Word and PDF-to-Excel currently extract text; they do not guarantee preservation of original page layout or table structure.
+- Word-to-PDF and Excel-to-PDF are text-oriented conversions and may not preserve the source document's formatting.
+- PDF compression targets eligible embedded images and may not reduce every document's size.
+- QR live scanning depends on browser support for the Barcode Detection API.
+- Illustrator AI preview depends on a PDF-compatible embedded preview.
+- GIF input in the image workspace is handled as a still image, not as an animated sequence.
+- Text Diff currently uses positional line comparison rather than a full semantic diff algorithm.
+- Spanish, Arabic, Russian and French routes exist, but complete tool-level translations are not yet available. These incomplete tool pages should remain excluded from search indexing until translations are complete.
 
 ## Development principles
 
@@ -29,134 +81,16 @@ A bilingual collection of fast, privacy-conscious utilities for everyday digital
 2. No registration for basic utilities.
 3. Local file processing by default where practical.
 4. Clear limits, errors and privacy disclosures.
-5. Every tool gets a unique, indexable route and useful localized guidance.
-6. Turkish and English experiences must be complete, not placeholder translations.
+5. Every published tool must have meaningful localized guidance.
+6. Automated tests must cover core transformations, calculations and file-processing boundaries.
+7. Do not claim full-fidelity document conversion unless it is verified.
 
-## Status
+## Project documentation
 
-Initial repository foundation and product specification. See `docs/PRD.md`, `docs/ARCHITECTURE.md` and `docs/ROADMAP.md`.
+- `docs/PRD.md`: product requirements and scope
+- `docs/ARCHITECTURE.md`: technical architecture
+- `docs/ROADMAP.md`: implementation priorities
 
+## Brand and domain
 
-## Current implementation status
-
-The first application shell is now committed:
-- Next.js App Router with strict TypeScript configuration
-- English and Turkish locale routing
-- Light, dark and system theme support
-- Responsive interactive ggtools homepage with localized category navigation
-- All 35 utilities across six categories are implemented with English and Turkish routes
-
-## Run locally
-
-```bash
-npm install
-npm run dev
-```
-
-The local development server redirects the root route to the default English locale. Open `/tr` for Turkish.
-
-Available checks:
-```bash
-npm run lint
-npm run typecheck
-npm run build
-```
-
-These checks have not yet been run in a local environment for this commit.
-
-
-## Released tools: Text
-
-The first six browser-side text utilities now have localized routes under `/en/tools` and `/tr/tools`:
-
-- Word Counter
-- Case Converter
-- Text Diff
-- Remove Extra Spaces
-- Duplicate Line Remover
-- Slug Generator
-
-The text workspace runs in the browser. It does not upload the entered text to an application server. The text-diff view currently uses positional line comparison; a more advanced diff algorithm and automated test coverage are follow-up work.
-
-
-## Released tools: Calculators
-
-Six localized calculators are available under `/en/calculators` and `/tr/calculators`:
-
-- Percentage Calculator
-- Discount Calculator
-- VAT Calculator (the VAT rate is entered by the user, not assumed)
-- Tip Calculator
-- Date Difference Calculator
-- Compound Interest Calculator
-
-All calculations run in the browser. Compound-interest estimates use a constant nominal annual rate and the selected compounding frequency, with completed compounding periods only. Taxes, fees and additional deposits are excluded.
-
-
-## Tool discovery
-
-The homepage uses six interactive category cards instead of a search-first hero. The product principles are privacy-first processing, no account required for core tools, and fast, focused utilities.
-
-
-## Continuous integration
-
-GitHub Actions runs dependency installation, TypeScript validation, ESLint and a production build on pushes and pull requests to `main`. The pipeline completed successfully on commit `4adefa0644b8e7a60d34207dcf7f65ddbca55c6e`, including the PDF utilities.
-
-
-## Released tools: Images
-
-Six image utilities are available under `/en/images` and `/tr/images`:
-
-- Image Compressor
-- Image Resizer
-- Image Converter
-- Image Cropper
-- Image Rotate & Flip
-- Color Picker
-
-Image files are processed in the browser using the Canvas API. The workspace accepts PNG, JPEG, WebP and GIF files up to 20 MB and 40 megapixels. GIF input is processed as a still image using the browser's decoded frame.
-
-
-## Released tools: PDF & Documents
-
-Six PDF utilities are available under `/en/pdf` and `/tr/pdf`:
-
-- PDF Merger: combines multiple PDFs.
-- PDF Splitter: exports each page as an individual PDF inside a ZIP archive.
-- PDF Compressor: performs lossless structural optimization with PDF object streams. It does not downsample or recompress embedded images, so image-heavy documents may not become smaller.
-- PDF Rotate: rotates every page by 90 degrees.
-- PDF to Image: renders up to 30 pages as PNG or JPEG images in a ZIP archive.
-- Image to PDF: combines PNG, JPEG and WebP images into one PDF.
-
-PDF processing uses pdf-lib, PDF.js and JSZip in the browser. Files are not uploaded. Input is limited to 20 files, 50 MB per file and 100 MB total; PDF-to-image rendering is limited to 30 pages per document.
-
-
-## Released tools: Generators
-
-Three browser-based generators are available under `/en/generators` and `/tr/generators`:
-- QR Code Generator: creates a downloadable PNG QR code from text or a URL.
-- Password Generator: uses the Web Crypto API with rejection sampling and a cryptographically shuffled character sequence. Passwords are generated locally and never transmitted.
-- UUID Generator: creates UUID v4 identifiers using the browser cryptographic API.
-
-## Released tools: Developer
-
-Three developer utilities are available under `/en/developer` and `/tr/developer`:
-- JSON Formatter: parses, validates, pretty-prints and minifies JSON without evaluating it.
-- Base64 Encoder/Decoder: converts UTF-8 text to and from Base64.
-- URL Encoder/Decoder: encodes and decodes URL components.
-
-All six tools are processed locally in the browser. QR codes are generated with the qrcode library; no input is sent to an application server.
-
-
-## Product principles
-
-- **Privacy-first:** Files and input stay in the browser wherever practical.
-- **No account:** Core utilities are available without registration.
-- **Fast and focused:** Each tool is designed to complete one task with minimal friction.
-
-## Newly added utilities
-
-- Markdown Editor: Markdown writing, preview, copy and .md export. Preview supports headings, lists, blockquotes, emphasis, inline code and safe HTTP(S) links.
-- Unit Converter: length, weight, volume, area, speed and decimal/binary digital storage conversions.
-- QR Code Scanner: scans an image or live camera stream using the browser Barcode Detection API. Browser support varies; a compatible browser and camera permission are required for live scanning.
-- CSV to JSON and JSON to CSV: local conversion for CSV data with quoted fields and JSON arrays of objects.
+The public brand used in the application is **ggtools**. Verify domain ownership, trademark availability and legal requirements before broader commercial use.
