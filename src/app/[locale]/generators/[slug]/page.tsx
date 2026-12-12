@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { ArrowLeft,CheckCircle2 } from "lucide-react";
 import { getTranslations,setRequestLocale } from "next-intl/server";
@@ -6,5 +7,5 @@ import { Link } from "@/i18n/navigation";
 import { generatorTools,getGeneratorTool } from "@/config/generator-tools";
 import { GeneratorDeveloperWorkspace } from "@/components/generator-developer-workspace";
 export function generateStaticParams(){return ["en","tr"].flatMap(locale=>generatorTools.map(tool=>({locale,slug:tool.slug})));}
-export async function generateMetadata({params}:{params:Promise<{locale:string;slug:string}>}):Promise<Metadata>{const {locale,slug}=await params;const tool=getGeneratorTool(slug);return tool?{title:tool.title[locale as "en"|"tr"],description:tool.description[locale as "en"|"tr"]}:{};}
+export async function generateMetadata({params}:{params:Promise<{locale:string;slug:string}>}):Promise<Metadata>{const {locale,slug}=await params;const tool=getGeneratorTool(slug);if(!tool)return {};const lang=locale==="tr"?"tr":"en";return pageMetadata(locale,`/generators/${slug}`,tool.title[lang],tool.description[lang]);}
 export default async function GeneratorToolPage({params}:{params:Promise<{locale:string;slug:string}>}){const {locale,slug}=await params;const tool=getGeneratorTool(slug);if(!tool)notFound();setRequestLocale(locale);const t=await getTranslations("GeneratorPage");const lang=locale==="tr"?"tr":"en";return <section className="tool-page section-wrap"><Link href="/generators" className="back-link"><ArrowLeft size={15}/>{t("back")}</Link><div className="tool-page-heading"><span className="section-eyebrow">{t("category")}</span><h1>{tool.title[lang]}</h1><p>{tool.description[lang]}</p><div className="local-badge"><CheckCircle2 size={14}/>{t("localBadge")}</div></div><GeneratorDeveloperWorkspace slug={slug} locale={lang}/></section>;}
