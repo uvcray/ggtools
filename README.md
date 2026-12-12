@@ -44,8 +44,7 @@ The first application shell is now committed:
 - English and Turkish locale routing
 - Light, dark and system theme support
 - Responsive Explore homepage with localized tool search
-- Six text utilities, six calculators, six image utilities and six PDF utilities released in English and Turkish
-- Generator and developer categories remain in development; unavailable tools are not presented as functional
+- All 30 utilities across six categories are implemented with English and Turkish routes
 
 ## Run locally
 
@@ -96,7 +95,7 @@ All calculations run in the browser. Compound-interest estimates use a constant 
 
 ## Tool discovery
 
-The homepage search now filters the 24 released tools by localized name, description and tool slug. The `Ctrl/⌘ + K` shortcut focuses the search field.
+The homepage search now filters all 30 released tools by localized name, description and tool slug. The `Ctrl/⌘ + K` shortcut focuses the search field.
 
 
 ## Continuous integration
@@ -130,3 +129,20 @@ Six PDF utilities are available under `/en/pdf` and `/tr/pdf`:
 - Image to PDF: combines PNG, JPEG and WebP images into one PDF.
 
 PDF processing uses pdf-lib, PDF.js and JSZip in the browser. Files are not uploaded. Input is limited to 20 files, 50 MB per file and 100 MB total; PDF-to-image rendering is limited to 30 pages per document.
+
+
+## Released tools: Generators
+
+Three browser-based generators are available under `/en/generators` and `/tr/generators`:
+- QR Code Generator: creates a downloadable PNG QR code from text or a URL.
+- Password Generator: uses the Web Crypto API with rejection sampling and a cryptographically shuffled character sequence. Passwords are generated locally and never transmitted.
+- UUID Generator: creates UUID v4 identifiers using the browser cryptographic API.
+
+## Released tools: Developer
+
+Three developer utilities are available under `/en/developer` and `/tr/developer`:
+- JSON Formatter: parses, validates, pretty-prints and minifies JSON without evaluating it.
+- Base64 Encoder/Decoder: converts UTF-8 text to and from Base64.
+- URL Encoder/Decoder: encodes and decodes URL components.
+
+All six tools are processed locally in the browser. QR codes are generated with the qrcode library; no input is sent to an application server.
