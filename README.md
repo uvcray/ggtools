@@ -102,3 +102,17 @@ The homepage search now filters the 12 released tools by localized name, descrip
 ## Continuous integration
 
 GitHub Actions runs dependency installation, TypeScript validation, ESLint and a production build on pushes and pull requests to `main`. The pipeline completed successfully on commit `3d94751060775c005cbec515374e30890f6b641a`.
+
+
+## Released tools: Images
+
+Six image utilities are available under `/en/images` and `/tr/images`:
+
+- Image Compressor
+- Image Resizer
+- Image Converter
+- Image Cropper
+- Image Rotate & Flip
+- Color Picker
+
+Image files are processed in the browser using the Canvas API. The workspace accepts PNG, JPEG, WebP and GIF files up to 20 MB and 40 megapixels. GIF input is processed as a still image using the browser's decoded frame.
