@@ -28,7 +28,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   })));
   const listings = toolListingPaths.flatMap((path) => (["en", "tr"] as const).map((locale) => ({
     url: base + "/" + locale + path,
-    lastModified: new Date(),
     changeFrequency: "monthly" as const,
     priority: 0.8,
     alternates: { languages: { en: base + "/en" + path, tr: base + "/tr" + path, "x-default": base + "/en" + path } }
