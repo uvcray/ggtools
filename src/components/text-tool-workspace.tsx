@@ -13,7 +13,8 @@ const copy = {
     upper: "UPPERCASE", lower: "lowercase", title: "Title Case", sentence: "Sentence case",
     removed: "Duplicate lines removed", changed: "Changed lines are highlighted below.",
     added: "Added", deleted: "Removed", empty: "Your result will appear here.",
-    slugHint: "Use the result in page URLs, filenames or content management systems."
+    slugHint: "Use the result in page URLs, filenames or content management systems.",
+    find: "Find", replaceWith: "Replace with", ascending: "A to Z", descending: "Z to A", charactersMode: "Characters", wordsMode: "Words", linesMode: "Lines"
   },
   tr: {
     input: "Giriş metni", output: "Sonuç", placeholder: "Metnini buraya yaz veya yapıştır…",
@@ -23,7 +24,8 @@ const copy = {
     upper: "BÜYÜK HARF", lower: "küçük harf", title: "Başlık Biçimi", sentence: "Cümle biçimi",
     removed: "Tekrarlanan satır silindi", changed: "Değişen satırlar aşağıda vurgulanır.",
     added: "Eklendi", deleted: "Silindi", empty: "Sonuç burada görünecek.",
-    slugHint: "Sonucu sayfa URL'lerinde, dosya adlarında veya içerik yönetim sistemlerinde kullan."
+    slugHint: "Sonucu sayfa URL'lerinde, dosya adlarında veya içerik yönetim sistemlerinde kullan.",
+    find: "Aranacak metin", replaceWith: "Yeni metin", ascending: "A'dan Z'ye", descending: "Z'den A'ya", charactersMode: "Karakterler", wordsMode: "Kelimeler", linesMode: "Satırlar"
   }
 };
 
@@ -58,6 +60,10 @@ export function TextToolWorkspace({ slug, locale }: Props) {
   const [second, setSecond] = useState("");
   const [mode, setMode] = useState<"upper" | "lower" | "title" | "sentence">("upper");
   const [copied, setCopied] = useState(false);
+  const [findText, setFindText] = useState("");
+  const [replaceText, setReplaceText] = useState("");
+  const [descending, setDescending] = useState(false);
+  const [reverseMode, setReverseMode] = useState<"characters"|"words"|"lines">("characters");
   const stats = useMemo(() => {
     const trimmed = value.trim();
     return {
@@ -86,8 +92,15 @@ export function TextToolWorkspace({ slug, locale }: Props) {
       }).join("\n");
     }
     if (slug === "slug-generator") return makeSlug(value);
+    if (slug === "find-replace") return findText ? value.split(findText).join(replaceText) : value;
+    if (slug === "line-sorter") return value.split("\n").sort((a,b) => a.localeCompare(b, locale==="tr"?"tr":"en",{sensitivity:"base"}) * (descending ? -1 : 1)).join("\n");
+    if (slug === "text-reverser") {
+      if (reverseMode === "words") return value.split(/(\s+)/).filter(Boolean).reverse().join("");
+      if (reverseMode === "lines") return value.split("\n").reverse().join("\n");
+      return Array.from(value).reverse().join("");
+    }
     return value;
-  }, [slug, value, mode, locale]);
+  }, [slug, value, mode, locale, findText, replaceText, descending, reverseMode]);
 
   const handleCopy = async () => {
     const text = slug === "text-diff" ? diffLines(value, second).map((r) => (r.kind === "added" ? "+ " : r.kind === "removed" ? "- " : "  ") + r.text).join("\n") : result;
@@ -106,6 +119,9 @@ export function TextToolWorkspace({ slug, locale }: Props) {
     </> : null}
     {slug === "word-counter" ? <div className="stats-grid">{[[t.words,stats.words],[t.characters,stats.chars],[t.charactersNoSpaces,stats.noSpaces],[t.sentences,stats.sentences],[t.paragraphs,stats.paragraphs]].map(([label,n])=><div className="stat-box" key={label}><strong>{n}</strong><span>{label}</span></div>)}</div> : null}
     {slug === "case-converter" ? <div className="mode-row">{(["upper","lower","title","sentence"] as const).map((m)=><button key={m} className={mode===m?"mode-button active":"mode-button"} onClick={()=>setMode(m)}>{t[m]}</button>)}</div> : null}
+    {slug === "find-replace" ? <div className="calc-fields text-transform-fields"><label className="calc-field"><span>{t.find}</span><input value={findText} onChange={e=>setFindText(e.target.value)}/></label><label className="calc-field"><span>{t.replaceWith}</span><input value={replaceText} onChange={e=>setReplaceText(e.target.value)}/></label></div> : null}
+    {slug === "line-sorter" ? <div className="mode-row"><button className={!descending?"mode-button active":"mode-button"} onClick={()=>setDescending(false)}>{t.ascending}</button><button className={descending?"mode-button active":"mode-button"} onClick={()=>setDescending(true)}>{t.descending}</button></div> : null}
+    {slug === "text-reverser" ? <div className="mode-row">{(["characters","words","lines"] as const).map(m=><button key={m} className={reverseMode===m?"mode-button active":"mode-button"} onClick={()=>setReverseMode(m)}>{t[m+"Mode"]}</button>)}</div> : null}
     {slug !== "word-counter" && slug !== "text-diff" ? <div className="result-area"><div className="workspace-heading"><span className="workspace-label">{t.output}</span><button className="text-button" onClick={handleCopy}><Copy size={14}/>{copied?t.copied:t.copy}</button></div><pre className="result-text">{result || t.empty}</pre>{slug==="slug-generator"?<p className="tool-hint">{t.slugHint}</p>:null}</div> : null}
     {slug === "text-diff" ? <div className="workspace-actions"><button className="primary-button" onClick={handleCopy}><Copy size={15}/>{copied?t.copied:t.copy}</button></div> : null}
   </div>;
