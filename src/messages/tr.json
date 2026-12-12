@@ -1,12 +1,100 @@
 {
- "Navigation":{"home":"Ana sayfa","allTools":"Araçları keşfet"},
- "Home":{"eyebrow":"İşlerini daha kolay tamamla","titleStart":"Küçük işler.","titleAccent":"Daha az uğraş.","description":"Dosyalar, görseller, metinler, hesaplamalar ve günlük dijital işler için pratik çevrim içi araçlar.","searchPlaceholder":"Ne yapmak istiyorsun?","searchHint":"Araçları adına veya yapmak istediğin işe göre ara","categoriesEyebrow":"ARAÇ KUTUSU","categoriesTitle":"İhtiyacın olan araçlar, tek yerde.","categoriesDescription":"İş akışını bölen küçük işleri hızlıca tamamlaman için tek bir alan.","planned":"Geliştiriliyor","privacyTitle":"Dosyaların sana ait kalır.","privacyDescription":"Explore gizlilik odaklı geliştirilir. Uygun araçlar gereksiz dosya yüklemesi olmadan doğrudan tarayıcında çalışır.","privacyBadge":"Tasarımın merkezinde gizlilik","footer":"Günlük işler için kullanışlı araçlar.","comingSoon":"Yeni iyileştirmeler ve araçlar geliştirilmeye devam ediyor.","availableTools":"30 araç kullanıma hazır","privacyMeta":"Gizlilik odaklı yaklaşım","noSearchResults":"Eşleşen araç bulunamadı."},
- "Categories":{"pdf":"PDF ve Belgeler","image":"Görsel Araçları","text":"Metin Araçları","calculators":"Hesap Makineleri","generators":"Oluşturucular","developer":"Geliştirici Araçları"},
- "ToolPage":{"back":"Metin araçlarına dön","backHome":"Ana sayfaya dön","category":"METİN ARAÇLARI","localBadge":"Tarayıcında yerel olarak işlenir","textToolsTitle":"Metin araçları","textToolsDescription":"Metinleri temizlemek, karşılaştırmak ve dönüştürmek için pratik araçlar. Metinlerin bu tarayıcıda kalır."},
- "CalculatorPage":{"back":"Hesap makinelerine dön","backHome":"Ana sayfaya dön","category":"HESAPLAMA ARAÇLARI","title":"Hesap makineleri","description":"Günlük finansal işlemler, yüzdeler, tarihler ve planlama için pratik hesaplama araçları.","localBadge":"Hesaplama tarayıcında yapılır"},
- "AllToolsPage":{"backHome":"Ana sayfaya dön","eyebrow":"ARAÇ KUTUSU","title":"Tüm araçları keşfet","description":"Altı kategorideki 30 kullanıma hazır araca göz at.","text":"Metin araçları","calculators":"Hesap makineleri","images":"Görsel araçları","pdf":"PDF ve belge araçları","generators":"Oluşturucular","developer":"Geliştirici araçları"},
- "ImagePage":{"back":"Görsel araçlarına dön","backHome":"Ana sayfaya dön","category":"GÖRSEL ARAÇLARI","title":"Görsel araçları","description":"Görselleri doğrudan tarayıcında boyutlandır, sıkıştır, dönüştür ve incele.","localBadge":"Görseller tarayıcında yerel olarak işlenir"},
- "PdfPage":{"back":"PDF araçlarına dön","backHome":"Ana sayfaya dön","category":"PDF VE BELGELER","title":"PDF araçları","description":"PDF belgelerini sunucuya yüklemeden birleştir, böl, döndür ve dönüştür.","localBadge":"PDF dosyaları tarayıcında yerel olarak işlenir"},
- "GeneratorPage":{"backHome":"Ana sayfaya dön","back":"Oluşturuculara dön","category":"OLUŞTURUCULAR","title":"Oluşturucular","description":"Tarayıcında kullanışlı kodlar ve kimlikler oluştur.","localBadge":"Tarayıcında yerel olarak oluşturulur"},
- "DeveloperPage":{"backHome":"Ana sayfaya dön","back":"Geliştirici araçlarına dön","category":"GELİŞTİRİCİ ARAÇLARI","title":"Geliştirici araçları","description":"Hafif, tarayıcı tabanlı araçlarla verileri biçimlendir ve kodla.","localBadge":"Veriler tarayıcında yerel olarak işlenir"}
+  "Navigation": {
+    "home": "Ana sayfa",
+    "allTools": "Araçları keşfet"
+  },
+  "Home": {
+    "eyebrow": "İşlerini daha kolay tamamla",
+    "titleStart": "Küçük işler.",
+    "titleAccent": "Daha az uğraş.",
+    "description": "Dosyalar, görseller, metinler, hesaplamalar ve günlük dijital işler için pratik çevrim içi araçlar.",
+    "searchPlaceholder": "Ne yapmak istiyorsun?",
+    "searchHint": "Araçları adına veya yapmak istediğin işe göre ara",
+    "categoriesEyebrow": "ARAÇ KUTUSU",
+    "categoriesTitle": "İhtiyacın olan araçlar, tek yerde.",
+    "categoriesDescription": "İş akışını bölen küçük işleri hızlıca tamamlaman için tek bir alan.",
+    "planned": "Geliştiriliyor",
+    "privacyTitle": "Dosyaların sana ait kalır.",
+    "privacyDescription": "ggtools gizlilik öncelikli geliştirilir. Uygun araçlar gereksiz dosya yüklemesi olmadan doğrudan tarayıcında çalışır.",
+    "privacyBadge": "Tasarımın merkezinde gizlilik",
+    "footer": "Günlük işler için kullanışlı araçlar.",
+    "comingSoon": "Yeni iyileştirmeler ve araçlar geliştirilmeye devam ediyor.",
+    "availableTools": "35 araç kullanıma hazır",
+    "privacyMeta": "Gizlilik odaklı yaklaşım",
+    "noSearchResults": "Eşleşen araç bulunamadı.",
+    "principlePrivacy": "Gizlilik öncelikli",
+    "principlePrivacySub": "Dosyaların cihazında kalır",
+    "principleNoAccount": "Üyelik gerektirmez",
+    "principleNoAccountSub": "Kayıt olmadan kullan",
+    "principleFast": "Hızlı ve sade",
+    "principleFastSub": "Tek iş. Tek pratik araç."
+  },
+  "Categories": {
+    "pdf": "PDF ve Belgeler",
+    "image": "Görsel Araçları",
+    "text": "Metin Araçları",
+    "calculators": "Hesap Makineleri",
+    "generators": "Oluşturucular",
+    "developer": "Geliştirici Araçları"
+  },
+  "ToolPage": {
+    "back": "Metin araçlarına dön",
+    "backHome": "Ana sayfaya dön",
+    "category": "METİN ARAÇLARI",
+    "localBadge": "Tarayıcında yerel olarak işlenir",
+    "textToolsTitle": "Metin araçları",
+    "textToolsDescription": "Metinleri temizlemek, karşılaştırmak, yazmak ve dönüştürmek için pratik araçlar. Metinlerin bu tarayıcıda kalır."
+  },
+  "CalculatorPage": {
+    "back": "Hesap makinelerine dön",
+    "backHome": "Ana sayfaya dön",
+    "category": "HESAPLAMA ARAÇLARI",
+    "title": "Hesap makineleri",
+    "description": "Günlük finansal işlemler, yüzdeler, tarihler ve planlama için pratik hesaplama araçları.",
+    "localBadge": "Hesaplama tarayıcında yapılır"
+  },
+  "AllToolsPage": {
+    "backHome": "Ana sayfaya dön",
+    "eyebrow": "ARAÇ KUTUSU",
+    "title": "Tüm araçları keşfet",
+    "description": "Altı kategorideki 35 kullanıma hazır araca göz at.",
+    "text": "Metin araçları",
+    "calculators": "Hesap makineleri",
+    "images": "Görsel araçları",
+    "pdf": "PDF ve belge araçları",
+    "generators": "Oluşturucular",
+    "developer": "Geliştirici araçları"
+  },
+  "ImagePage": {
+    "back": "Görsel araçlarına dön",
+    "backHome": "Ana sayfaya dön",
+    "category": "GÖRSEL ARAÇLARI",
+    "title": "Görsel araçları",
+    "description": "Görselleri doğrudan tarayıcında boyutlandır, sıkıştır, dönüştür ve incele.",
+    "localBadge": "Görseller tarayıcında yerel olarak işlenir"
+  },
+  "PdfPage": {
+    "back": "PDF araçlarına dön",
+    "backHome": "Ana sayfaya dön",
+    "category": "PDF VE BELGELER",
+    "title": "PDF araçları",
+    "description": "PDF belgelerini sunucuya yüklemeden birleştir, böl, döndür ve dönüştür.",
+    "localBadge": "PDF dosyaları tarayıcında yerel olarak işlenir"
+  },
+  "GeneratorPage": {
+    "backHome": "Ana sayfaya dön",
+    "back": "Oluşturuculara dön",
+    "category": "OLUŞTURUCULAR",
+    "title": "Oluşturucular",
+    "description": "Tarayıcında kullanışlı kodlar ve kimlikler oluştur.",
+    "localBadge": "Tarayıcında yerel olarak oluşturulur"
+  },
+  "DeveloperPage": {
+    "backHome": "Ana sayfaya dön",
+    "back": "Geliştirici araçlarına dön",
+    "category": "GELİŞTİRİCİ ARAÇLARI",
+    "title": "Geliştirici araçları",
+    "description": "Hafif, tarayıcı tabanlı araçlarla verileri biçimlendir ve kodla.",
+    "localBadge": "Veriler tarayıcında yerel olarak işlenir"
+  }
 }
