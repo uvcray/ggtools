@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { ArrowLeft, CheckCircle2 } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -11,7 +12,7 @@ import { QrScannerWorkspace } from "@/components/qr-scanner-workspace";
 export function generateStaticParams(){return ["en","tr"].flatMap(locale=>imageTools.map(tool=>({locale,slug:tool.slug})));}
 export async function generateMetadata({params}:{params:Promise<{locale:string;slug:string}>}):Promise<Metadata>{
  const {locale,slug}=await params;const tool=getImageTool(slug);if(!tool)return {};
- return {title:tool.title[locale as "en"|"tr"],description:tool.description[locale as "en"|"tr"]};
+ const lang=locale==="tr"?"tr":"en";return pageMetadata(locale,`/images/${slug}`,tool.title[lang],tool.description[lang]);
 }
 export default async function ImageToolPage({params}:{params:Promise<{locale:string;slug:string}>}){
  const {locale,slug}=await params;const tool=getImageTool(slug);if(!tool)notFound();setRequestLocale(locale);
