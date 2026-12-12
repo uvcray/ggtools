@@ -45,5 +45,13 @@
     "title": "Calculators",
     "description": "Straightforward calculators for everyday money, percentages, dates and planning.",
     "localBadge": "Calculated locally in your browser"
+  },
+  "AllToolsPage": {
+    "backHome": "Back to home",
+    "eyebrow": "THE TOOLBOX",
+    "title": "Explore all tools",
+    "description": "Browse the tools currently available. More categories are being developed.",
+    "text": "Text tools",
+    "calculators": "Calculators"
   }
 }
