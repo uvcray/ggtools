@@ -24,7 +24,7 @@ export function CalculatorWorkspace({slug,locale}:Props) {
  const fmt=(n:number)=>Number.isFinite(n)?new Intl.NumberFormat(locale==="tr"?"tr-TR":"en-US",{maximumFractionDigits:2,minimumFractionDigits:2}).format(n):"—";
  const data=useMemo<{valid:boolean;items:[string,number][]}>(()=>{
   const x=parseNumber(a), y=parseNumber(b), p=parseNumber(people);
-  if(slug==="percentage-calculator") return {valid:Number.isFinite(x)&&Number.isFinite(y),items:[["ofValue",x*y/100]]};
+  if(slug==="percentage-calculator") return {valid:Number.isFinite(x)&&Number.isFinite(y)&&x>=0&&y>=0,items:[["ofValue",x*y/100]]};
   if(slug==="discount-calculator") return {valid:Number.isFinite(x)&&Number.isFinite(y)&&x>=0&&y>=0&&y<=100,items:[["savings",x*y/100],["finalPrice",x*(1-y/100)]]};
   if(slug==="vat-calculator") {
     const vatRate=parseNumber(b);
