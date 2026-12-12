@@ -27,7 +27,10 @@
     "principleNoAccount": "No account",
     "principleNoAccountSub": "Use tools without signing up",
     "principleFast": "Fast & focused",
-    "principleFastSub": "One task. One simple tool."
+    "principleFastSub": "One task. One simple tool.",
+    "footerAbout": "About",
+    "footerPrivacy": "Privacy",
+    "footerTerms": "Terms"
   },
   "Categories": {
     "pdf": "PDF & Documents",
@@ -96,5 +99,18 @@
     "title": "Developer tools",
     "description": "Format and encode data with lightweight browser-based utilities.",
     "localBadge": "Data is processed locally in your browser"
+  },
+  "Legal": {
+    "aboutTitle": "About ggtools",
+    "aboutIntro": "A practical collection of browser-based tools designed to make everyday digital tasks simpler.",
+    "aboutBody": "ggtools brings focused utilities for documents, images, text, calculations and developer workflows into one place. Our product principles are privacy-first processing, no account for core tools, and fast, focused experiences.",
+    "privacyTitle": "Privacy Policy",
+    "privacyIntro": "Your privacy matters. ggtools is designed to process supported content directly in your browser wherever practical.",
+    "privacyBody": "Local processing: tools that display a local-processing notice work in your browser. Files and text used by those tools are not intentionally uploaded to ggtools application servers.\\n\\nInfrastructure: the website is hosted on Vercel. Like most hosting providers, infrastructure may process basic request data such as IP address, browser information and request logs for delivery, security and reliability.\\n\\nCamera: QR scanning may request camera permission only when you start the camera scanner. The stream is used in your browser to detect QR codes.\\n\\nStorage: core tools do not require an account. Some preferences, such as theme settings, may be stored in your browser.\\n\\nExternal services: links to third-party websites are governed by their own privacy policies.\\n\\nThis policy is an initial product disclosure, not legal advice. Update it if analytics, advertising, accounts, payments or other data collection are introduced.",
+    "termsTitle": "Terms of Use",
+    "termsIntro": "Use ggtools responsibly and verify important outputs before relying on them.",
+    "termsBody": "ggtools is provided on an as-available basis. We work to keep tools useful and accurate, but do not guarantee uninterrupted availability or error-free results.\\n\\nYou are responsible for checking generated files, calculations, conversions and other outputs before using them. Calculators provide general estimates and are not professional financial, tax or legal advice.\\n\\nDo not use the service for unlawful activity, infringe others' rights, or attempt to disrupt the website.\\n\\nTools and features may change or be withdrawn. To the extent permitted by applicable law, ggtools is not liable for indirect or consequential losses arising from use of the service.\\n\\nThese terms are an initial product notice and should be reviewed by a qualified legal professional before commercial launch.",
+    "backHome": "Home",
+    "lastUpdated": "Last updated: 12 December 2026"
   }
 }
