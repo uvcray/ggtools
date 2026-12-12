@@ -1,7 +1,8 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Search, ArrowUpRight, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowUpRight, ShieldCheck, Sparkles } from "lucide-react";
 import { categories } from "@/config/categories";
 import { Link } from "@/i18n/navigation";
+import { ToolSearch } from "@/components/tool-search";
 export default async function HomePage({params}:{params:Promise<{locale:string}>}) {
  const {locale}=await params; setRequestLocale(locale);
  const t=await getTranslations("Home"); const c=await getTranslations("Categories");
@@ -10,7 +11,7 @@ export default async function HomePage({params}:{params:Promise<{locale:string}>
  <div className="eyebrow"><span className="eyebrow-dot"/>{t("eyebrow")}</div>
  <h1>{t("titleStart")}<br/><span>{t("titleAccent")}</span></h1>
  <p className="hero-description">{t("description")}</p>
- <div className="search-shell"><Search size={19}/><input aria-label={t("searchPlaceholder")} placeholder={t("searchPlaceholder")} disabled/><kbd>⌘ K</kbd></div><p className="search-hint">{t("searchHint")}</p>
+ <ToolSearch/>
  <div className="hero-meta"><span><Sparkles size={15}/>{t("availableTools")}</span><span className="meta-divider"/><span><ShieldCheck size={15}/>{t("privacyMeta")}</span></div>
  </div><div className="hero-orbit orbit-a"/><div className="hero-orbit orbit-b"/><div className="hero-cross cross-a">+</div><div className="hero-cross cross-b">+</div></section>
  <section className="toolbox-section section-wrap" id="toolbox"><div className="section-heading"><div><span className="section-eyebrow">{t("categoriesEyebrow")}</span><h2>{t("categoriesTitle")}</h2><p>{t("categoriesDescription")}</p></div><span className="planned-count">6 categories <ArrowUpRight size={15}/></span></div>
