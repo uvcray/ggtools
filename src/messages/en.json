@@ -1,12 +1,100 @@
 {
- "Navigation":{"home":"Home","allTools":"Explore tools"},
- "Home":{"eyebrow":"A clearer way to get things done","titleStart":"Small tasks.","titleAccent":"Less friction.","description":"A growing collection of practical online tools for files, images, text, calculations and everyday digital work.","searchPlaceholder":"What do you need to do?","searchHint":"Search tools by name or task","categoriesEyebrow":"THE TOOLBOX","categoriesTitle":"Useful tools, thoughtfully made.","categoriesDescription":"One focused place for the small tasks that interrupt your flow.","planned":"In development","privacyTitle":"Your files stay yours.","privacyDescription":"Explore is built around privacy-first processing. Tools run locally in your browser wherever practical, without unnecessary uploads.","privacyBadge":"Privacy-first by design","footer":"Useful tools for everyday work.","comingSoon":"More improvements and utilities are in development.","availableTools":"30 tools available","privacyMeta":"Privacy-first approach","noSearchResults":"No matching tools found."},
- "Categories":{"pdf":"PDF & Documents","image":"Image Tools","text":"Text Tools","calculators":"Calculators","generators":"Generators","developer":"Developer Tools"},
- "ToolPage":{"back":"Back to text tools","backHome":"Back to home","category":"TEXT TOOLS","localBadge":"Processed locally in your browser","textToolsTitle":"Text tools","textToolsDescription":"Simple, focused tools to clean, compare and transform text. Your text stays in this browser."},
- "CalculatorPage":{"back":"Back to calculators","backHome":"Back to home","category":"CALCULATORS","title":"Calculators","description":"Straightforward calculators for everyday money, percentages, dates and planning.","localBadge":"Calculated locally in your browser"},
- "AllToolsPage":{"backHome":"Back to home","eyebrow":"THE TOOLBOX","title":"Explore all tools","description":"Browse all 30 available tools across six categories.","text":"Text tools","calculators":"Calculators","images":"Image tools","pdf":"PDF & document tools","generators":"Generators","developer":"Developer tools"},
- "ImagePage":{"back":"Back to image tools","backHome":"Back to home","category":"IMAGE TOOLS","title":"Image tools","description":"Resize, compress, convert and inspect images directly in your browser.","localBadge":"Images are processed locally in your browser"},
- "PdfPage":{"back":"Back to PDF tools","backHome":"Back to home","category":"PDF & DOCUMENTS","title":"PDF tools","description":"Merge, split, rotate and convert PDF documents without uploading them.","localBadge":"PDFs are processed locally in your browser"},
- "GeneratorPage":{"backHome":"Back to home","back":"Back to generators","category":"GENERATORS","title":"Generators","description":"Create useful codes and identifiers directly in your browser.","localBadge":"Generated locally in your browser"},
- "DeveloperPage":{"backHome":"Back to home","back":"Back to developer tools","category":"DEVELOPER TOOLS","title":"Developer tools","description":"Format and encode data with lightweight browser-based utilities.","localBadge":"Data is processed locally in your browser"}
+  "Navigation": {
+    "home": "Home",
+    "allTools": "Explore tools"
+  },
+  "Home": {
+    "eyebrow": "A clearer way to get things done",
+    "titleStart": "Small tasks.",
+    "titleAccent": "Less friction.",
+    "description": "A growing collection of practical online tools for files, images, text, calculations and everyday digital work.",
+    "searchPlaceholder": "What do you need to do?",
+    "searchHint": "Search tools by name or task",
+    "categoriesEyebrow": "THE TOOLBOX",
+    "categoriesTitle": "Useful tools, thoughtfully made.",
+    "categoriesDescription": "One focused place for the small tasks that interrupt your flow.",
+    "planned": "In development",
+    "privacyTitle": "Your files stay yours.",
+    "privacyDescription": "ggtools is built around privacy-first processing. Tools run locally in your browser wherever practical, without unnecessary uploads.",
+    "privacyBadge": "Privacy-first by design",
+    "footer": "Useful tools for everyday work.",
+    "comingSoon": "More improvements and utilities are in development.",
+    "availableTools": "35 tools available",
+    "privacyMeta": "Privacy-first approach",
+    "noSearchResults": "No matching tools found.",
+    "principlePrivacy": "Privacy-first",
+    "principlePrivacySub": "Your files stay on your device",
+    "principleNoAccount": "No account",
+    "principleNoAccountSub": "Use tools without signing up",
+    "principleFast": "Fast & focused",
+    "principleFastSub": "One task. One simple tool."
+  },
+  "Categories": {
+    "pdf": "PDF & Documents",
+    "image": "Image Tools",
+    "text": "Text Tools",
+    "calculators": "Calculators",
+    "generators": "Generators",
+    "developer": "Developer Tools"
+  },
+  "ToolPage": {
+    "back": "Back to text tools",
+    "backHome": "Back to home",
+    "category": "TEXT TOOLS",
+    "localBadge": "Processed locally in your browser",
+    "textToolsTitle": "Text tools",
+    "textToolsDescription": "Simple, focused tools to clean, compare, write and transform text. Your text stays in this browser."
+  },
+  "CalculatorPage": {
+    "back": "Back to calculators",
+    "backHome": "Back to home",
+    "category": "CALCULATORS",
+    "title": "Calculators",
+    "description": "Straightforward calculators for everyday money, percentages, dates and planning.",
+    "localBadge": "Calculated locally in your browser"
+  },
+  "AllToolsPage": {
+    "backHome": "Back to home",
+    "eyebrow": "THE TOOLBOX",
+    "title": "Explore all tools",
+    "description": "Browse all 35 available tools across six categories.",
+    "text": "Text tools",
+    "calculators": "Calculators",
+    "images": "Image tools",
+    "pdf": "PDF & document tools",
+    "generators": "Generators",
+    "developer": "Developer tools"
+  },
+  "ImagePage": {
+    "back": "Back to image tools",
+    "backHome": "Back to home",
+    "category": "IMAGE TOOLS",
+    "title": "Image tools",
+    "description": "Resize, compress, convert and inspect images directly in your browser.",
+    "localBadge": "Images are processed locally in your browser"
+  },
+  "PdfPage": {
+    "back": "Back to PDF tools",
+    "backHome": "Back to home",
+    "category": "PDF & DOCUMENTS",
+    "title": "PDF tools",
+    "description": "Merge, split, rotate and convert PDF documents without uploading them.",
+    "localBadge": "PDFs are processed locally in your browser"
+  },
+  "GeneratorPage": {
+    "backHome": "Back to home",
+    "back": "Back to generators",
+    "category": "GENERATORS",
+    "title": "Generators",
+    "description": "Create useful codes and identifiers directly in your browser.",
+    "localBadge": "Generated locally in your browser"
+  },
+  "DeveloperPage": {
+    "backHome": "Back to home",
+    "back": "Back to developer tools",
+    "category": "DEVELOPER TOOLS",
+    "title": "Developer tools",
+    "description": "Format and encode data with lightweight browser-based utilities.",
+    "localBadge": "Data is processed locally in your browser"
+  }
 }
