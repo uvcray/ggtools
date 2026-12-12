@@ -20,7 +20,8 @@
     "footer": "Günlük işler için kullanışlı araçlar.",
     "comingSoon": "Diğer araçlar geliştiriliyor ve test edildikten sonra yayınlanacak.",
     "availableTools": "12 araç kullanıma hazır",
-    "privacyMeta": "Gizlilik odaklı yaklaşım"
+    "privacyMeta": "Gizlilik odaklı yaklaşım",
+    "noSearchResults": "Eşleşen araç bulunamadı."
   },
   "Categories": {
     "pdf": "PDF ve Belgeler",
