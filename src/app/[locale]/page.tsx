@@ -1,5 +1,5 @@
 import { getTranslations,setRequestLocale } from "next-intl/server";
-import { ShieldCheck,Sparkles,UserRoundCheck,Zap } from "lucide-react";
+import { ShieldCheck,UserRoundCheck,Zap } from "lucide-react";
 import { categories } from "@/config/categories";
 import { Link } from "@/i18n/navigation";
 
