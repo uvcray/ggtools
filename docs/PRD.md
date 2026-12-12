@@ -1,4 +1,4 @@
-# GGTools Product Requirements Document
+# Explore Product Requirements Document
 
 **Version:** 1.1  
 **Status:** Build baseline  
@@ -8,9 +8,9 @@
 
 ## 1. Product vision
 
-GGTools is a practical, privacy-conscious web utility platform. A visitor should be able to discover a tool, complete a task and retrieve the result with minimal friction, ideally without creating an account or uploading files to a remote server.
+Explore is a practical, privacy-conscious web utility platform. A visitor should be able to discover a tool, complete a task and retrieve the result with minimal friction, ideally without creating an account or uploading files to a remote server.
 
-The repository name is GGTools. It is not confirmation that the public brand name, domain or trademark is cleared. Keep public brand identity configurable until clearance is completed.
+The repository slug is `ggtools`. The selected working public brand is Explore. This is not confirmation that the domain or trademark is available; complete domain and trademark screening before public launch.
 
 ## 2. Audiences and jobs to be done
 
