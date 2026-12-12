@@ -9,9 +9,9 @@ import { SiteFooter } from "@/components/site-footer";
 import "../globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "Explore | Useful online tools", template: "%s | Explore" },
+  title: { default: "ggtools | Useful online tools", template: "%s | ggtools" },
   description: "A growing collection of practical online tools for everyday digital work.",
-  applicationName: "Explore"
+  applicationName: "ggtools"
 };
 export function generateStaticParams() { return routing.locales.map((locale) => ({ locale })); }
 
