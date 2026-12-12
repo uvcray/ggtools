@@ -19,7 +19,7 @@
     "privacyBadge": "Privacy-first by design",
     "footer": "Useful tools for everyday work.",
     "comingSoon": "More tools are in development and will be released after testing.",
-    "availableTools": "12 tools available",
+    "availableTools": "18 tools available",
     "privacyMeta": "Privacy-first approach",
     "noSearchResults": "No matching tools found."
   },
@@ -53,6 +53,15 @@
     "title": "Explore all tools",
     "description": "Browse the tools currently available. More categories are being developed.",
     "text": "Text tools",
-    "calculators": "Calculators"
+    "calculators": "Calculators",
+    "images": "Image tools"
+  },
+  "ImagePage": {
+    "back": "Back to image tools",
+    "backHome": "Back to home",
+    "category": "IMAGE TOOLS",
+    "title": "Image tools",
+    "description": "Resize, compress, convert and inspect images directly in your browser.",
+    "localBadge": "Images are processed locally in your browser"
   }
 }
