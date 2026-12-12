@@ -1,7 +1,7 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
 import {Download,FileArchive,FilePlus2,LoaderCircle,Trash2} from "lucide-react";
-type Entry={id:number;file:File;url:string;blob?:Blob;outName?:string;status:string};
+type Entry={id:string;file:File;url:string;blob?:Blob;outName?:string;status:string};
 type Props={locale:"en"|"tr"};
 const words={en:{upload:"Drop images or a ZIP file here, or click to choose",hint:"JPEG, PNG, WebP, GIF, BMP and ZIP archives",target:"Target size",force:"Process files already below the target",start:"Start compression",zip:"Download all as ZIP",clear:"Clear list",wait:"Processing…",pending:"Waiting",done:"Done",small:"Smallest possible result",download:"Download",local:"All processing happens in your browser. Files are never uploaded.",error:"Could not read this file or ZIP archive."},tr:{upload:"Görselleri veya ZIP dosyasını buraya bırak ya da seç",hint:"JPEG, PNG, WebP, GIF, BMP ve ZIP arşivleri",target:"Hedef boyut",force:"Hedef boyutun altındaki dosyaları da işle",start:"Sıkıştırmayı başlat",zip:"Tümünü ZIP indir",clear:"Listeyi temizle",wait:"İşleniyor…",pending:"Bekliyor",done:"Tamamlandı",small:"En düşük boyut",download:"İndir",local:"Tüm işlemler tarayıcında yapılır. Dosyalar sunucuya yüklenmez.",error:"Dosya veya ZIP arşivi okunamadı."}};
 const fmt=(n:number)=>n<1048576?Math.round(n/1024)+" KB":(n/1048576).toFixed(2)+" MB";
