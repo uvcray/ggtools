@@ -1,15 +1,15 @@
-# Explore
+# ggtools
 
 A bilingual collection of fast, privacy-conscious utilities for everyday digital tasks.
 
-> Working product name: **Explore**. Public brand identity and domain/trademark clearance remain pending.
+> Public brand: **ggtools**. Domain and trademark clearance should be verified before broader commercial use.
 
 ## Product direction
 
 - Markets: Türkiye and global
 - Languages: Turkish and English
 - Theme: hybrid light and dark
-- Launch scope: 30 utilities across six categories
+- Launch scope: 35 utilities across six categories
 - Core principle: tools should work without an account; browser-side processing is preferred for local files.
 
 ## Categories
@@ -17,11 +17,11 @@ A bilingual collection of fast, privacy-conscious utilities for everyday digital
 | Category | Tools |
 |---|---|
 | PDF & Documents | PDF Merger, PDF Splitter, PDF Compressor, PDF Rotate, PDF to Image, Image to PDF |
-| Images | Image Compressor, Image Resizer, Image Converter, Image Cropper, Image Rotate & Flip, Color Picker |
-| Text | Word Counter, Case Converter, Text Diff, Remove Extra Spaces, Duplicate Line Remover, Slug Generator |
-| Calculators | Percentage, Discount, VAT, Tip, Date Difference, Compound Interest |
+| Images | Image Compressor, Image Resizer, Image Converter, Image Cropper, Image Rotate & Flip, Color Picker, QR Code Scanner |
+| Text | Word Counter, Case Converter, Text Diff, Remove Extra Spaces, Duplicate Line Remover, Slug Generator, Markdown Editor |
+| Calculators | Percentage, Discount, VAT, Tip, Date Difference, Compound Interest, Unit Converter |
 | Generators | QR Code, Password, UUID |
-| Developer | JSON Formatter, Base64 Encoder/Decoder, URL Encoder/Decoder |
+| Developer | JSON Formatter, Base64 Encoder/Decoder, URL Encoder/Decoder, CSV to JSON, JSON to CSV |
 
 ## Development principles
 
@@ -43,8 +43,8 @@ The first application shell is now committed:
 - Next.js App Router with strict TypeScript configuration
 - English and Turkish locale routing
 - Light, dark and system theme support
-- Responsive Explore homepage with localized tool search
-- All 30 utilities across six categories are implemented with English and Turkish routes
+- Responsive interactive ggtools homepage with localized category navigation
+- All 35 utilities across six categories are implemented with English and Turkish routes
 
 ## Run locally
 
@@ -95,7 +95,7 @@ All calculations run in the browser. Compound-interest estimates use a constant 
 
 ## Tool discovery
 
-The homepage search now filters all 30 released tools by localized name, description and tool slug. The `Ctrl/⌘ + K` shortcut focuses the search field.
+The homepage uses six interactive category cards instead of a search-first hero. The product principles are privacy-first processing, no account required for core tools, and fast, focused utilities.
 
 
 ## Continuous integration
@@ -146,3 +146,17 @@ Three developer utilities are available under `/en/developer` and `/tr/developer
 - URL Encoder/Decoder: encodes and decodes URL components.
 
 All six tools are processed locally in the browser. QR codes are generated with the qrcode library; no input is sent to an application server.
+
+
+## Product principles
+
+- **Privacy-first:** Files and input stay in the browser wherever practical.
+- **No account:** Core utilities are available without registration.
+- **Fast and focused:** Each tool is designed to complete one task with minimal friction.
+
+## Newly added utilities
+
+- Markdown Editor: Markdown writing, preview, copy and .md export. Preview supports headings, lists, blockquotes, emphasis, inline code and safe HTTP(S) links.
+- Unit Converter: length, weight, volume, area, speed and decimal/binary digital storage conversions.
+- QR Code Scanner: scans an image or live camera stream using the browser Barcode Detection API. Browser support varies; a compatible browser and camera permission are required for live scanning.
+- CSV to JSON and JSON to CSV: local conversion for CSV data with quoted fields and JSON arrays of objects.
