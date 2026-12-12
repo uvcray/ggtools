@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { textTools } from "@/config/text-tools";
 import { calculatorTools } from "@/config/calculator-tools";
+import { imageTools } from "@/config/image-tools";
 
 export function ToolSearch() {
   const locale = useLocale() === "tr" ? "tr" : "en";
@@ -15,7 +16,8 @@ export function ToolSearch() {
   const inputRef = useRef<HTMLInputElement>(null);
   const tools = useMemo(() => [
     ...textTools.map((tool) => ({ ...tool, href: `/tools/${tool.slug}` })),
-    ...calculatorTools.map((tool) => ({ ...tool, href: `/calculators/${tool.slug}` }))
+    ...calculatorTools.map((tool) => ({ ...tool, href: `/calculators/${tool.slug}` })),
+    ...imageTools.map((tool) => ({ ...tool, href: `/images/${tool.slug}` }))
   ], []);
   const results = useMemo(() => {
     const normalized = query.trim().toLocaleLowerCase(locale === "tr" ? "tr-TR" : "en-US");
