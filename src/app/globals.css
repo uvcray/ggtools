@@ -232,8 +232,8 @@
 .language-intro h1 span{color:var(--blue)}
 .language-intro p{margin:0;color:var(--muted);font-size:15px;line-height:1.7}
 .language-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
-.language-card{min-height:112px;position:relative;display:flex;align-items:center;gap:15px;padding:20px;border:1px solid var(--line);border-radius:17px;background:var(--surface);box-shadow:0 12px 32px #14264a0a;transition:transform .2s,border-color .2s,box-shadow .2s}
-.language-card:nth-child(4){grid-column:2}
+.language-card{min-height:112px;position:relative;display:flex;flex-direction:row;align-items:center;gap:15px;padding:20px;border:1px solid var(--line);border-radius:17px;background:var(--surface);box-shadow:0 12px 32px #14264a0a;transition:transform .2s,border-color .2s,box-shadow .2s}
+.language-card:nth-child(4){grid-column:auto}
 .language-flag{width:43px;height:43px;flex:0 0 43px;display:grid;place-items:center;border-radius:13px;background:var(--soft);font-size:23px}
 .language-card-copy{display:flex;min-width:0;flex:1;flex-direction:column;gap:6px}
 .language-card-copy strong{font-size:16px;font-weight:800}
@@ -250,3 +250,9 @@
 @media(max-width:390px){.language-cards{grid-template-columns:1fr}.language-card{min-height:82px}.language-intro h1{font-size:50px}}
 
 .language-switch-button{border:0;background:transparent;font-family:inherit;cursor:pointer}
+
+/* Six language options: balanced two-row grid; keep Arabic flag on the left */
+.language-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.language-card{direction:ltr}
+.language-card-copy[dir="rtl"]{text-align:right}
+@media(max-width:650px){.language-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.language-card:nth-child(4){grid-column:auto}}
