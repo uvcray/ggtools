@@ -1,5 +1,8 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { getTranslations,setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+export async function generateMetadata({params}:{params:Promise<{locale:string}>}):Promise<Metadata>{const {locale}=await params;const t=await getTranslations("Legal");return pageMetadata(locale,"/about",t("aboutTitle"),t("aboutIntro"));}
 export default async function LegalPage({params}:{params:Promise<{locale:string}>}){
  const {locale}=await params;setRequestLocale(locale);const t=await getTranslations("Legal");
  const title=t("aboutTitle");const intro=t("aboutIntro");const body=t("aboutBody");
