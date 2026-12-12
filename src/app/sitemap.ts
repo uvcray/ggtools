@@ -22,10 +22,9 @@ const toolPaths = [
 export default function sitemap(): MetadataRoute.Sitemap {
   const translated = translatedPaths.flatMap((path) => routing.locales.map((locale) => ({
     url: base + "/" + locale + path,
-    lastModified: new Date(),
     changeFrequency: "monthly" as const,
     priority: path === "" ? 1 : path.split("/").length <= 2 ? 0.8 : 0.65,
-    alternates: { languages: Object.fromEntries(routing.locales.map((code) => [code, base + "/" + code + path])) }
+    alternates: { languages: { ...Object.fromEntries(routing.locales.map((code) => [code, base + "/" + code + path])), "x-default": base + "/en" + path } }
   })));
   const listings = toolListingPaths.flatMap((path) => (["en", "tr"] as const).map((locale) => ({
     url: base + "/" + locale + path,
