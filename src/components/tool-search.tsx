@@ -7,6 +7,7 @@ import { Link } from "@/i18n/navigation";
 import { textTools } from "@/config/text-tools";
 import { calculatorTools } from "@/config/calculator-tools";
 import { imageTools } from "@/config/image-tools";
+import { pdfTools } from "@/config/pdf-tools";
 
 export function ToolSearch() {
   const locale = useLocale() === "tr" ? "tr" : "en";
@@ -17,7 +18,8 @@ export function ToolSearch() {
   const tools = useMemo(() => [
     ...textTools.map((tool) => ({ ...tool, href: `/tools/${tool.slug}` })),
     ...calculatorTools.map((tool) => ({ ...tool, href: `/calculators/${tool.slug}` })),
-    ...imageTools.map((tool) => ({ ...tool, href: `/images/${tool.slug}` }))
+    ...imageTools.map((tool) => ({ ...tool, href: `/images/${tool.slug}` })),
+    ...pdfTools.map((tool) => ({ ...tool, href: `/pdf/${tool.slug}` }))
   ], []);
   const results = useMemo(() => {
     const normalized = query.trim().toLocaleLowerCase(locale === "tr" ? "tr-TR" : "en-US");
