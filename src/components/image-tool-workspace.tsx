@@ -65,7 +65,7 @@ export function ImageToolWorkspace({slug,locale}:Props) {
  };
  const pickColor=(event:MouseEvent<HTMLImageElement>)=>{
   const img=imageRef.current;if(!img)return;const rect=img.getBoundingClientRect();const x=Math.min(width-1,Math.max(0,Math.floor((event.clientX-rect.left)/rect.width*width)));const y=Math.min(height-1,Math.max(0,Math.floor((event.clientY-rect.top)/rect.height*height)));
-  const canvas=document.createElement("canvas");canvas.width=width;canvas.height=height;const ctx=canvas.getContext("2d",{willReadFrequently:true});if(!ctx)return;ctx.drawImage(img,0,0,width,height);const [r,g,b,a]=ctx.getImageData(x,y,1,1).data;const hex="#"+[r,g,b].map(v=>v.toString(16).padStart(2,"0")).join("").toUpperCase();setColor({hex,rgb:`rgb(${r}, ${g}, ${b})${a<255?` / ${(a/255).toFixed(2)}`:""}`});
+  const canvas=document.createElement("canvas");canvas.width=width;canvas.height=height;const ctx=canvas.getContext("2d",{willReadFrequently:true});if(!ctx)return;ctx.drawImage(img,0,0,width,height);const [r,g,b,a]=ctx.getImageData(x,y,1,1).data;const hex="#"+[r,g,b].map(v=>v.toString(16).padStart(2,"0")).join("").toUpperCase();setColor({hex,rgb:a<255?`rgba(${r}, ${g}, ${b}, ${(a/255).toFixed(2)})`: `rgb(${r}, ${g}, ${b})`});
  };
  const copyValue=async(value:string,key:string)=>{try{await navigator.clipboard.writeText(value);setCopied(key);window.setTimeout(()=>setCopied(""),1400);}catch{setError(t.errorProcess);}};
  const download=()=>{if(!output)return;const ext=formats[format].ext;const link=document.createElement("a");link.href=output;link.download=`${name}-explore.${ext}`;link.click();};
