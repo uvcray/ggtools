@@ -16,7 +16,8 @@ export default async function HomePage({params}:{params:Promise<{locale:string}>
     <div className="eyebrow hero-enter"><span className="eyebrow-dot"/>{t("eyebrow")}</div>
     <h1 className="hero-enter delay-1">{t("titleStart")}<br/><span>{t("titleAccent")}</span></h1>
     <p className="hero-description hero-enter delay-2">{t("description")}</p>
-    <div className="hero-meta hero-enter delay-3"><span><Sparkles size={15}/>{t("availableTools")}</span><span className="meta-divider"/><span><ShieldCheck size={15}/>{t("privacyMeta")}</span></div>\n    <div className="principles-strip hero-enter delay-3"><span><ShieldCheck size={15}/><b>{t("principlePrivacy")}</b><small>{t("principlePrivacySub")}</small></span><span><span className="principle-icon">0</span><b>{t("principleNoAccount")}</b><small>{t("principleNoAccountSub")}</small></span><span><Sparkles size={15}/><b>{t("principleFast")}</b><small>{t("principleFastSub")}</small></span></div>
+    <div className="hero-meta hero-enter delay-3"><span><Sparkles size={15}/>{t("availableTools")}</span><span className="meta-divider"/><span><ShieldCheck size={15}/>{t("privacyMeta")}</span></div>
+    <div className="principles-strip hero-enter delay-3"><span><ShieldCheck size={15}/><b>{t("principlePrivacy")}</b><small>{t("principlePrivacySub")}</small></span><span><span className="principle-icon">0</span><b>{t("principleNoAccount")}</b><small>{t("principleNoAccountSub")}</small></span><span><Sparkles size={15}/><b>{t("principleFast")}</b><small>{t("principleFastSub")}</small></span></div>
    </div>
    <div className="hero-visual" aria-label={locale==="tr"?"Araç kategorilerini seç":"Select a tool category"}>
     <div className="visual-orbit visual-orbit-one"/><div className="visual-orbit visual-orbit-two"/>
