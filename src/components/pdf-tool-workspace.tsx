@@ -38,12 +38,12 @@ export function PdfToolWorkspace({slug,locale}:Props){
    let blob:Blob;let filename="explore-result.pdf";
    if(slug==="pdf-merger"){
     if(files.length<2)throw new Error("files");
-    const merged=await PDFDocument.create();
-    for(const file of files){if(cancelRef.current)throw new Error("cancelled");const bytes=new Uint8Array(await file.arrayBuffer());if(!isPdf(bytes))throw new Error("format");const source=await PDFDocument.load(bytes);const pages=await merged.copyPages(source,source.getPageIndices());pages.forEach(p=>merged.addPage(p));}
+    const merged=await PDFDocument.create();let mergedPageCount=0;
+    for(const file of files){if(cancelRef.current)throw new Error("cancelled");const bytes=new Uint8Array(await file.arrayBuffer());if(!isPdf(bytes))throw new Error("format");const source=await PDFDocument.load(bytes);mergedPageCount+=source.getPageCount();if(mergedPageCount>FILE_LIMITS.pdfPages)throw new Error("pages");const pages=await merged.copyPages(source,source.getPageIndices());pages.forEach(p=>merged.addPage(p));}
     const bytes=await merged.save({useObjectStreams:true});blob=new Blob([bytes.slice().buffer as ArrayBuffer],{type:"application/pdf"});
    }else if(slug==="pdf-splitter"){
-    const JSZip=(await import("jszip")).default;const zip=new JSZip();
-    for(let f=0;f<files.length;f++){const bytes=new Uint8Array(await files[f].arrayBuffer());if(!isPdf(bytes))throw new Error("format");const source=await PDFDocument.load(bytes);for(let i=0;i<source.getPageCount();i++){if(cancelRef.current)throw new Error("cancelled");const part=await PDFDocument.create();const [page]=await part.copyPages(source,[i]);part.addPage(page);const out=await part.save({useObjectStreams:true});zip.file(`${files[f].name.replace(/\.pdf$/i,"")}-page-${i+1}.pdf`,out);}}
+    const JSZip=(await import("jszip")).default;const zip=new JSZip();let splitPageCount=0;
+    for(let f=0;f<files.length;f++){if(cancelRef.current)throw new Error("cancelled");const bytes=new Uint8Array(await files[f].arrayBuffer());if(!isPdf(bytes))throw new Error("format");const source=await PDFDocument.load(bytes);for(let i=0;i<source.getPageCount();i++){if(cancelRef.current)throw new Error("cancelled");splitPageCount++;if(splitPageCount>FILE_LIMITS.zipEntries)throw new Error("pages");const part=await PDFDocument.create();const [page]=await part.copyPages(source,[i]);part.addPage(page);const out=await part.save({useObjectStreams:true});zip.file(`${files[f].name.replace(/\.pdf$/i,"")}-page-${i+1}.pdf`,out);}}
     blob=await zip.generateAsync({type:"blob"});filename="explore-split-pages.zip";
    
    }else if(slug==="pdf-rotate"){
