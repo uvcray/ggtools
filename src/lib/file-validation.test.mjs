@@ -21,7 +21,18 @@ test("file collections enforce count and aggregate size limits", () => {
   assert.equal(validateFileCount([file("a.pdf", FILE_LIMITS.totalBytes)]).reason, "too-large");
 });
 
-test("PDF signature is checked from the initial file bytes", async () => {\n  assert.equal(await hasPdfSignature(new Blob(["%PDF-1.7\\nbody"])), true);\n  assert.equal(await hasPdfSignature(new Blob(["not a PDF"])), false);\n});\n\ntest("common image formats are checked by file signature", async () => {\n  const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);\n  assert.equal(await hasCommonImageSignature(new Blob([png])), true);\n  assert.equal(await hasCommonImageSignature(new Blob(["not an image"])), false);\n});\n\ntest("PDF page counts reject empty, invalid and excessive documents", () => {
+test("PDF signature is checked from the initial file bytes", async () => {
+  assert.equal(await hasPdfSignature(new Blob(["%PDF-1.7\\nbody"])), true);
+  assert.equal(await hasPdfSignature(new Blob(["not a PDF"])), false);
+});
+
+test("common image formats are checked by file signature", async () => {
+  const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+  assert.equal(await hasCommonImageSignature(new Blob([png])), true);
+  assert.equal(await hasCommonImageSignature(new Blob(["not an image"])), false);
+});
+
+test("PDF page counts reject empty, invalid and excessive documents", () => {
   assert.deepEqual(validatePdfPageCount(1), { ok: true });
   assert.equal(validatePdfPageCount(0).reason, "empty");
   assert.equal(validatePdfPageCount(501).reason, "too-many-pages");
