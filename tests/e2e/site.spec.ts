@@ -48,3 +48,13 @@ test("mobile homepage has no horizontal document overflow", async ({ page }) => 
   }));
   expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport + 1);
 });
+
+test("QR generation falls back to the main thread when Web Workers are unavailable", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, "Worker", { configurable: true, value: undefined });
+  });
+  await page.goto("/tr/developer/qr-code-generator");
+  await page.locator("textarea").fill("fallback-check");
+  await page.locator("button.primary-button").click();
+  await expect(page.locator("img.qr-preview")).toBeVisible();
+});
