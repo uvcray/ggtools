@@ -283,3 +283,4 @@
 .language-current-mark{margin-left:auto;color:var(--blue);font-weight:800}
 .language-switch-button{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line);border-radius:11px;background:var(--surface)}
 .language-switch-flag{font-size:19px;line-height:1}
+\n\n/* Global keyboard focus and reduced-motion support */\n:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid var(--blue);outline-offset:3px}\n@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}\n
