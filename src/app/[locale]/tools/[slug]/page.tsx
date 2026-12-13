@@ -23,9 +23,9 @@ export default async function TextToolPage({params}:{params:Promise<{locale:stri
   setRequestLocale(locale);
   const t=await getTranslations("ToolPage");
   const safeLocale=locale==="tr"?"tr":locale==="ru"?"ru":"en";
-  return <><ToolStructuredData name={tool.title[lang]} description={tool.description[lang]} locale={locale} path={"/tools/"+slug} category="UtilitiesApplication" /><section className="tool-page section-wrap">
+  return <><ToolStructuredData name={tool.title[safeLocale]} description={tool.description[safeLocale]} locale={locale} path={"/tools/"+slug} category="UtilitiesApplication" /><section className="tool-page section-wrap">
     <Link href="/tools/text" className="back-link"><ArrowLeft size={15}/>{t("back")}</Link>
     <div className="tool-page-heading"><span className="section-eyebrow">{t("category")}</span><h1>{tool.title[safeLocale]}</h1><p>{tool.description[safeLocale]}</p><div className="local-badge"><CheckCircle2 size={14}/>{t("localBadge")}</div></div>
     <TextToolWorkspace slug={slug} locale={safeLocale}/>
-  </section>;
+  </section></>;
 }
