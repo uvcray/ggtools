@@ -45,7 +45,7 @@
     "category": "TEXT TOOLS",
     "localBadge": "Processed locally in your browser",
     "textToolsTitle": "Text tools",
-    "textToolsDescription": "Simple, focused tools to clean, compare, write and transform text. Your text stays in this browser."
+    "textToolsDescription": "Focused tools to count, transform and compare text. Your text stays in this browser."
   },
   "CalculatorPage": {
     "back": "Back to calculators",
