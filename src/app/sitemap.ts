@@ -9,7 +9,7 @@ import { routing } from "@/i18n/routing";
 
 const base = "https://gunestools.vercel.app";
 const translatedPaths = ["", "/about", "/privacy", "/terms"];
-const toolListingPaths = ["/tools", "/tools/text", "/calculators", "/images", "/pdf", "/generators", "/developer"];
+const toolListingPaths = ["/tools", "/calculators", "/images", "/pdf", "/generators", "/developer"];
 const toolPaths = [
   ...textTools.map((x) => "/tools/" + x.slug),
   ...calculatorTools.map((x) => "/calculators/" + x.slug),
@@ -20,7 +20,7 @@ const toolPaths = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const translated = translatedPaths.flatMap((path) => routing.locales.map((locale) => ({
+  const translated = translatedPaths.flatMap((path) => (["en", "tr", "es", "ru"] as const).map((locale) => ({
     url: base + "/" + locale + path,
     changeFrequency: "monthly" as const,
     priority: path === "" ? 1 : path.split("/").length <= 2 ? 0.8 : 0.65,
@@ -36,7 +36,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Other locales are deliberately noindex and excluded until their translations ship.
   const tools = toolPaths.flatMap((path) => (["en", "tr"] as const).map((locale) => ({
     url: base + "/" + locale + path,
-    lastModified: new Date(),
     changeFrequency: "monthly" as const,
     priority: 0.65,
     alternates: { languages: { en: base + "/en" + path, tr: base + "/tr" + path, "x-default": base + "/en" + path } }
