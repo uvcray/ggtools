@@ -4,10 +4,10 @@
     "allTools": "Araçları keşfet"
   },
   "Home": {
-    "eyebrow": "Günlük işler için daha iyi bir araç seti",
-    "titleStart": "İşine odaklan.",
-    "titleAccent": "Gerisini Raykit'e bırak.",
-    "description": "PDF, görsel, metin, hesaplama ve geliştirici iş akışları için hızlı ve pratik araçlar. İhtiyacını seç, doğrudan işe koyul.",
+    "eyebrow": "İşlerini daha kolay tamamla",
+    "titleStart": "Günlük işler.",
+    "titleAccent": "Daha hızlı. Daha kolay.",
+    "description": "PDF, görsel, metin ve hesaplama araçları. İhtiyacını seç, işini kolayca tamamla.",
     "searchPlaceholder": "Ne yapmak istiyorsun?",
     "searchHint": "Araçları adına veya yapmak istediğin işe göre ara",
     "categoriesEyebrow": "ARAÇ KUTUSU",
@@ -15,9 +15,9 @@
     "categoriesDescription": "İş akışını bölen küçük işleri hızlıca tamamlaman için tek bir alan.",
     "planned": "Geliştiriliyor",
     "privacyTitle": "Dosyaların sana ait kalır.",
-    "privacyDescription": "Raykit gizliliği ön planda tutar. Uygun araçlar dosyalarını gereksiz yükleme olmadan doğrudan tarayıcında işler.",
+    "privacyDescription": "Raykit gizlilik öncelikli geliştirilir. Uygun araçlar gereksiz dosya yüklemesi olmadan doğrudan tarayıcında çalışır.",
     "privacyBadge": "Tasarımın merkezinde gizlilik",
-    "footer": "Günlük işler için daha güçlü bir araç seti.",
+    "footer": "Günlük işler için kullanışlı araçlar.",
     "comingSoon": "Yeni iyileştirmeler ve araçlar geliştirilmeye devam ediyor.",
     "availableTools": "40 araç kullanıma hazır",
     "privacyMeta": "Gizlilik odaklı yaklaşım",
@@ -30,9 +30,7 @@
     "principleFastSub": "Tek iş. Tek pratik araç.",
     "footerAbout": "Hakkında",
     "footerPrivacy": "Gizlilik",
-    "footerTerms": "Koşullar",
-    "heroCta": "Tüm araçları keşfet",
-    "heroNote": "TEK BİR ARAÇ SETİ. SINIRSIZ İHTİMAL."
+    "footerTerms": "Koşullar"
   },
   "Categories": {
     "pdf": "PDF ve Belgeler",
