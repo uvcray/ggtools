@@ -36,7 +36,8 @@
 
 ## Phase 3: Product experience
 
-- [x] Connect localized tool search to the homepage with keyboard navigation and diacritic-insensitive matching.\n- [ ] Improve search with task-intent synonyms and aliases.
+- [x] Connect localized tool search to the homepage with keyboard navigation and diacritic-insensitive matching.
+- [ ] Improve search with task-intent synonyms and aliases.
 - [ ] Standardize before/after result comparisons.
 - [ ] Add related tools and contextual next steps.
 - [ ] Improve mobile file selection and large-file feedback.
