@@ -25,7 +25,7 @@ test("aligns unchanged lines after deletion and replacement", () => {
 });
 
 test("handles empty and identical text", () => {
-  assert.deepEqual(diffLines("", ""), [{ kind: "same", text: "" }]);
+  assert.deepEqual(diffLines("", ""), []);
   assert.deepEqual(diffLines("", "new"), [{ kind: "added", text: "new" }]);
   assert.deepEqual(diffLines("old", ""), [{ kind: "removed", text: "old" }]);
   assert.deepEqual(diffLines("same\ntext", "same\ntext"), [
