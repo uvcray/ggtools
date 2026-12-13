@@ -7,7 +7,7 @@ import { developerTools } from "./developer-tools";
 
 export type Category = { id:"pdf"|"image"|"text"|"calculators"|"developer"; count:number; icon:LucideIcon; accent:string };
 export const categories:Category[]=[
-  {id:"pdf",count:pdfTools.length,icon:FileText,accent:"blue"},
+  {id:"pdf",count:pdfTools.length,icon:FileText,accent:"red"},
   {id:"image",count:imageTools.length,icon:ImageIcon,accent:"violet"},
   {id:"text",count:textTools.length,icon:FileText,accent:"cyan"},
   {id:"calculators",count:calculatorTools.length,icon:Calculator,accent:"amber"},
