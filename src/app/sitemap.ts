@@ -19,6 +19,7 @@ const toolPaths = [
   ...developerTools.map((x) => "/developer/" + x.slug)
 ];
 
+export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
   const translated = translatedPaths.flatMap((path) => (["en", "tr", "es", "ru"] as const).map((locale) => ({
     url: base + "/" + locale + path,
