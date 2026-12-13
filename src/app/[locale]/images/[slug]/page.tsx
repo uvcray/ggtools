@@ -9,6 +9,7 @@ import { ImageToolWorkspace } from "@/components/image-tool-workspace";
 import { ImageCompressorWorkspace } from "@/components/image-compressor-workspace";
 import { PsdAiViewerWorkspace } from "@/components/psd-ai-viewer-workspace";
 import { QrScannerWorkspace } from "@/components/qr-scanner-workspace";
+export const dynamic = "force-static";
 export function generateStaticParams(){return ["en","tr"].flatMap(locale=>imageTools.map(tool=>({locale,slug:tool.slug})));}
 export async function generateMetadata({params}:{params:Promise<{locale:string;slug:string}>}):Promise<Metadata>{
  const {locale,slug}=await params;const tool=getImageTool(slug);if(!tool)return {};
