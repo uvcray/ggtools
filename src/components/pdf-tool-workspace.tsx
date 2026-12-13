@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { FILE_LIMITS, validateFileCount, validatePdfMetadata, hasPdfSignature, validatePdfPageCount, validateImageDimensions } from "@/lib/file-validation";
+import { FILE_LIMITS, validateFileCount, validatePdfMetadata, hasPdfSignature, validatePdfPageCount, validateImageDimensions, hasCommonImageSignature } from "@/lib/file-validation";
 import { Download, FilePlus2, FileText, LoaderCircle, Trash2 } from "lucide-react";
 
 type Props={slug:string;locale:"en"|"tr"|"ru"};
@@ -20,11 +20,11 @@ export function PdfToolWorkspace({slug,locale}:Props){
  const [files,setFiles]=useState<File[]>([]);const [busy,setBusy]=useState(false);const [error,setError]=useState("");const [status,setStatus]=useState("");const [result,setResult]=useState<Blob|null>(null);const [resultName,setResultName]=useState("");
  const [angle,setAngle]=useState(90);const [format,setFormat]=useState<"png"|"jpeg">("png");const [quality,setQuality]=useState(88);
  const total=files.reduce((n,f)=>n+f.size,0);
- const addFiles=(incoming:FileList|null)=>{
+ const addFiles=async(incoming:FileList|null)=>{
   if(!incoming)return;setError("");setStatus("");setResult(null);
   const list=Array.from(incoming);const next=[...files,...list];
   if(!validateFileCount(next,MAX_FILES,MAX_TOTAL).ok){setError(t.errorSize);return;}
-  const allowed=list.every(f=>imageMode?["image/png","image/jpeg","image/webp"].includes(f.type)&&f.size<=FILE_LIMITS.imageBytes:validatePdfMetadata(f).ok);
+  const allowed=(await Promise.all(list.map(async f=>imageMode?["image/png","image/jpeg","image/webp"].includes(f.type)&&f.size<=FILE_LIMITS.imageBytes&&await hasCommonImageSignature(f):validatePdfMetadata(f).ok))).every(Boolean);
   if(!allowed){setError(t.errorType);return;}
   setFiles(next);
  };
@@ -74,7 +74,7 @@ export function PdfToolWorkspace({slug,locale}:Props){
  const isMulti=slug==="pdf-merger"||slug==="pdf-splitter"||imageMode;
  const canRun=files.length>0&&(isMulti||files.length===1);
  return <div className="workspace-card pdf-workspace">
-  <label className="pdf-upload"><FilePlus2 size={27}/><strong>{files.length?t.addMore:imageMode?t.selectImages:t.selectPdf}</strong><span>{imageMode?t.imageHint:t.pdfHint}</span><input type="file" multiple={isMulti} accept={imageMode?"image/png,image/jpeg,image/webp":"application/pdf,.pdf"} onChange={e=>addFiles(e.target.files)}/></label>
+  <label className="pdf-upload"><FilePlus2 size={27}/><strong>{files.length?t.addMore:imageMode?t.selectImages:t.selectPdf}</strong><span>{imageMode?t.imageHint:t.pdfHint}</span><input type="file" multiple={isMulti} accept={imageMode?"image/png,image/jpeg,image/webp":"application/pdf,.pdf"} onChange={e=>{void addFiles(e.target.files);}}/></label>
   {files.length?<div className="pdf-file-list"><div className="pdf-list-heading"><strong>{t.input} ({files.length})</strong><span>{t.total}: {sizeLabel(total)}</span></div>{files.map((file,index)=><div className="pdf-file-row" key={`${file.name}-${index}`}><FileText size={17}/><span>{file.name}</span><small>{sizeLabel(file.size)}</small><button type="button" onClick={()=>removeFile(index)} aria-label={t.remove}><Trash2 size={15}/></button></div>)}</div>:<p className="pdf-empty">{t.empty}</p>}
   {slug==="pdf-splitter"?<p className="pdf-note">{t.splitHint}</p>:null}
   {slug==="pdf-compressor"?<p className="pdf-note">{t.compressHint}</p>:null}
