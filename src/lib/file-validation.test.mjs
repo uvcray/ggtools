@@ -73,7 +73,7 @@ test("image signature validation recognizes JPEG, GIF, WebP, BMP and TIFF header
 test("image dimension validation rejects unsafe integer and zero dimensions",()=>{
   assert.equal(validateImageDimensions(Number.MAX_SAFE_INTEGER+1,1).reason,"invalid-type");
   assert.equal(validateImageDimensions(100,0).reason,"invalid-type");
-  assert.equal(validateImageDimensions(8000,5000).reason,"ok");
+  assert.deepEqual(validateImageDimensions(8000,5000),{ok:true});
 });
 
 test("ZIP validation rejects negative and non-integer metadata",()=>{
