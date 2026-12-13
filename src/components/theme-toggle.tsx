@@ -16,10 +16,12 @@ export function ThemeToggle() {
   if (!mounted) return <div className="theme-toggle" aria-hidden="true" />;
 
   const next = theme === "dark" ? "light" : "dark";
+  const currentLabel = locale === "tr" ? (theme === "dark" ? "koyu" : "açık") : locale === "ru" ? (theme === "dark" ? "тёмная" : "светлая") : theme;
+  const nextLabel = locale === "tr" ? (next === "dark" ? "koyu" : "açık") : locale === "ru" ? (next === "dark" ? "тёмная" : "светлая") : next;
   const Icon = theme === "dark" ? Moon : Sun;
   return (
     <button className="theme-toggle" type="button" onClick={() => setTheme(next)}
-      aria-label={locale==="tr"?`Tema: ${theme}. ${next} temaya geç.`:locale==="ru"?`Тема: ${theme}. Переключить на тему «${next}».`:`Theme: ${theme}. Switch to ${next} theme.`} title={locale==="tr"?`Tema: ${theme}`:locale==="ru"?`Тема: ${theme}`:`Theme: ${theme}`}>
+      aria-label={locale==="tr"?`Tema: ${currentLabel}. ${nextLabel} temaya geç.`:locale==="ru"?`Тема: ${currentLabel}. Переключить на ${nextLabel} тему.`:`Theme: ${currentLabel}. Switch to ${nextLabel} theme.`} title={locale==="tr"?`Tema: ${currentLabel}`:locale==="ru"?`Тема: ${currentLabel}`:`Theme: ${currentLabel}`}>
       <Icon size={17} strokeWidth={1.8} />
     </button>
   );
