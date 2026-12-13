@@ -10,10 +10,10 @@ import "../globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://gunestools.vercel.app"),
-  title: { default: "ggtools | Useful online tools", template: "%s | ggtools" },
+  title: { default: "Raykit | Useful online tools", template: "%s | Raykit" },
   description: "Fast, privacy-conscious online tools for everyday digital work.",
-  applicationName: "ggtools",
-  openGraph: { type: "website", siteName: "ggtools" },
+  applicationName: "Raykit",
+  openGraph: { type: "website", siteName: "Raykit" },
   twitter: { card: "summary" }
 };
 export function generateStaticParams() { return routing.locales.map((locale) => ({ locale })); }

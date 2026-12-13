@@ -1,41 +1,10 @@
-import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
-import { getTranslations,setRequestLocale } from "next-intl/server";
-import { ShieldCheck,UserRoundCheck,Zap } from "lucide-react";
-import { categories } from "@/config/categories";
-import { Link } from "@/i18n/navigation";
-
+import type {Metadata} from "next";
+import Image from "next/image";
+import {pageMetadata} from "@/lib/seo";
+import {getTranslations,setRequestLocale} from "next-intl/server";
+import {ShieldCheck,UserRoundCheck,Zap,ArrowUpRight} from "lucide-react";
+import {categories} from "@/config/categories";
+import {Link} from "@/i18n/navigation";
 const categoryHrefs:Record<string,string>={pdf:"/pdf",text:"/tools/text",calculators:"/calculators",image:"/images",developer:"/developer"};
-
 export async function generateMetadata({params}:{params:Promise<{locale:string}>}):Promise<Metadata>{const {locale}=await params;const t=await getTranslations("Home");return pageMetadata(locale,"/",t("titleStart")+" "+t("titleAccent"),t("description"),["en","tr","ru"]);}
-export default async function HomePage({params}:{params:Promise<{locale:string}>}){
- const {locale}=await params;setRequestLocale(locale);const t=await getTranslations("Home");const c=await getTranslations("Categories");
- const structuredData={"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"ggtools","url":"https://gunestools.vercel.app/","description":t("description")},{"@type":"Organization","name":"ggtools","url":"https://gunestools.vercel.app/"}]};
- return <>
- <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(structuredData).replace(/</g,"\\u003c")}} />
- <section className="hero-section hero-v2">
-  <div className="hero-grid" aria-hidden="true"/>
-  <div className="hero-glow hero-glow-one"/><div className="hero-glow hero-glow-two"/>
-  <div className="hero-inner-v2">
-   <div className="hero-content hero-copy-v2">
-    <h1 className="hero-enter delay-1">{t("titleStart")}<br/><span>{t("titleAccent")}</span></h1>
-    <p className="hero-description hero-enter delay-2">{t("description")}</p>
-   </div>
-   <div className="hero-visual" aria-label={locale==="tr"?"Araç kategorisini seç":locale==="ru"?"Выберите категорию инструментов":"Select a tool category"}>
-    <div className="visual-orbit visual-orbit-one"/><div className="visual-orbit visual-orbit-two"/>
-    <div className="visual-core"><span className="core-ring"><span>gg</span></span><small>{locale==="tr"?"ARAÇ KUTUN":locale==="ru"?"ВАШ НАБОР":"YOUR TOOLKIT"}</small></div>
-    {categories.map(({id,count,icon:Icon,accent},index)=>(
-     <Link href={categoryHrefs[id]} key={id} className={`visual-card visual-card-${index+1} visual-card-link accent-${accent}`} aria-label={`${c(id)}: ${count} ${locale==="tr"?"araç":locale==="ru"?"инструментов":"tools"}`}>
-      <span className="visual-icon"><Icon size={18}/></span>
-      <span className="visual-card-copy"><b>{c(id)}</b><small>{String(count).padStart(2,"0")} {locale==="tr"?"ARAÇ":locale==="ru"?"ИНСТР.":"TOOLS"}</small></span>
-      <span className="visual-card-arrow" aria-hidden="true">↗</span>
-     </Link>
-    ))}
-    <div className="visual-spark spark-one">✳</div><div className="visual-spark spark-two">✳</div>
-   </div>
-  </div>
-  <div className="hero-bottom-note"><span/><span>{locale==="tr"?"GÜNLÜK İŞLER İÇİN ARAÇLAR":locale==="ru"?"ИНСТРУМЕНТЫ НА КАЖДЫЙ ДЕНЬ":"TOOLS FOR EVERYDAY WORK"}</span><span/></div>
- </section>
- <section className="privacy-section section-wrap" aria-label={locale==="tr"?"ggtools kullanım ilkeleri":locale==="ru"?"Принципы ggtools":"ggtools principles"}><div className="privacy-panel privacy-panel-v2 principles-panel"><article className="principle-item"><span className="principle-item-icon"><ShieldCheck size={22}/></span><div><h2>{t("principlePrivacy")}</h2><p>{t("principlePrivacySub")}</p></div></article><article className="principle-item"><span className="principle-item-icon"><UserRoundCheck size={22}/></span><div><h2>{t("principleNoAccount")}</h2><p>{t("principleNoAccountSub")}</p></div></article><article className="principle-item"><span className="principle-item-icon"><Zap size={22}/></span><div><h2>{t("principleFast")}</h2><p>{t("principleFastSub")}</p></div></article></div></section>
- </>;
-}
+export default async function HomePage({params}:{params:Promise<{locale:string}>}){const {locale}=await params;setRequestLocale(locale);const t=await getTranslations("Home"),c=await getTranslations("Categories");const structuredData={"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Raykit","url":"https://gunestools.vercel.app/","description":t("description")},{"@type":"Organization","name":"Raykit","url":"https://gunestools.vercel.app/"}]};return <><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(structuredData).replace(/</g,"\\u003c")}}/><section className="raykit-hero"><div className="raykit-hero-grid" aria-hidden="true"/><div className="raykit-ambient raykit-ambient-one"/><div className="raykit-ambient raykit-ambient-two"/><div className="raykit-hero-inner"><div className="raykit-copy"><div className="raykit-kicker"><span className="raykit-kicker-dot"/>{t("eyebrow")}</div><h1>{t("titleStart")}<br/><span>{t("titleAccent")}</span></h1><p className="raykit-description">{t("description")}</p><Link href="/tools" className="raykit-cta">{t("heroCta")}<ArrowUpRight size={17}/></Link><div className="raykit-proof"><span><ShieldCheck size={15}/>{t("privacyMeta")}</span><i/><span>{t("availableTools")}</span></div></div><div className="raykit-showcase" aria-label={locale==="tr"?"Raykit araç kategorileri":locale==="ru"?"Категории инструментов Raykit":"Raykit tool categories"}><div className="raykit-showcase-top"><span>RAYKIT / TOOLKIT</span><span>01 — 05</span></div><div className="raykit-art-stage"><div className="raykit-art-ring raykit-art-ring-one"/><div className="raykit-art-ring raykit-art-ring-two"/><Image src="/raykit-logo.svg" alt="Raykit prism logo" width={440} height={275} priority className="raykit-hero-logo"/><span className="raykit-art-caption">{t("heroNote")}</span></div><div className="raykit-category-grid">{categories.map(({id,count,icon:Icon,accent})=><Link href={categoryHrefs[id]} key={id} className={`raykit-category-link raykit-accent-${accent}`}><span className="raykit-category-icon"><Icon size={17}/></span><span className="raykit-category-copy"><b>{c(id)}</b><small>{String(count).padStart(2,"0")} {locale==="tr"?"ARAÇ":locale==="ru"?"ИНСТР.":"TOOLS"}</small></span><ArrowUpRight className="raykit-category-arrow" size={15}/></Link>)}</div></div></div><div className="raykit-hero-foot"><span/><span>DESIGNED FOR EVERYDAY MOMENTUM</span><span/></div></section><section className="privacy-section section-wrap raykit-principles" aria-label={locale==="tr"?"Raykit kullanım ilkeleri":locale==="ru"?"Принципы Raykit":"Raykit principles"}><div className="privacy-panel privacy-panel-v2 principles-panel"><article className="principle-item"><span className="principle-item-icon"><ShieldCheck size={22}/></span><div><h2>{t("principlePrivacy")}</h2><p>{t("principlePrivacySub")}</p></div></article><article className="principle-item"><span className="principle-item-icon"><UserRoundCheck size={22}/></span><div><h2>{t("principleNoAccount")}</h2><p>{t("principleNoAccountSub")}</p></div></article><article className="principle-item"><span className="principle-item-icon"><Zap size={22}/></span><div><h2>{t("principleFast")}</h2><p>{t("principleFastSub")}</p></div></article></div></section></>;}

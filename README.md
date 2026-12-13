@@ -1,4 +1,4 @@
-# ggtools
+# Raykit
 
 A privacy-first collection of useful tools that process user inputs locally in the browser.
 
@@ -36,7 +36,7 @@ The tool registries in `src/config/*-tools.ts` are the source of truth for tool 
 - ExcelJS Community and docx tooling for document conversion
 - Vercel static hosting target
 
-**No application API routes, database, account system or server-side file processing are used.** The production build is exported as static files. User files, text, passwords, camera frames and calculator inputs are processed in the browser and are not uploaded to a ggtools application server. The hosting provider still handles ordinary connection metadata required to deliver the website.
+**No application API routes, database, account system or server-side file processing are used.** The production build is exported as static files. User files, text, passwords, camera frames and calculator inputs are processed in the browser and are not uploaded to a Raykit application server. The hosting provider still handles ordinary connection metadata required to deliver the website.
 
 ## Development
 
@@ -61,7 +61,7 @@ GitHub Actions runs the dependency audit, unit tests, typecheck, lint and produc
 ## Privacy and file handling
 
 - Tool inputs and generated results remain in the browser.
-- No file, text, password or calculation input is sent to a ggtools application server.
+- No file, text, password or calculation input is sent to a Raykit application server.
 - Hosting infrastructure may process basic request metadata such as IP address, browser information and request logs for delivery, security and reliability.
 - Camera access is requested only when the QR scanner's live-camera mode is started. Camera frames are processed locally.
 - File size, format, browser capability and processing limits vary by tool. Check each tool's page before using it for important work.
@@ -95,4 +95,4 @@ GitHub Actions runs the dependency audit, unit tests, typecheck, lint and produc
 
 ## Brand and domain
 
-The public brand used in the application is **ggtools**. Verify domain ownership, trademark availability and legal requirements before broader commercial use.
+The public brand used in the application is **Raykit**. Verify domain ownership, trademark availability and legal requirements before broader commercial use.
