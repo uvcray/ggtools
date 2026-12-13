@@ -93,7 +93,7 @@ export function PdfConversionWorkspace({slug,locale}:Props){
           const doc=new Document({sections:[{children:rows.map(row=>new Paragraph(row[0]))}]});
           setResult(await Packer.toBlob(doc));setOutName(base+".docx");
         }else{
-          const ExcelJS=await import("exceljs-community");
+          const ExcelJS=(await import("exceljs-community/dist/exceljs.min.js")).default;
           const workbook=new ExcelJS.Workbook();
           const sheet=workbook.addWorksheet("PDF text");
           rows.forEach(row=>sheet.addRow(row));
@@ -110,7 +110,7 @@ export function PdfConversionWorkspace({slug,locale}:Props){
           const extracted=await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});
           textRows.push(...extracted.value.split(/\r?\n/).filter(Boolean));
         }else{
-          const ExcelJS=await import("exceljs-community");
+          const ExcelJS=(await import("exceljs-community/dist/exceljs.min.js")).default;
           const workbook=new ExcelJS.Workbook();
           await workbook.xlsx.load(await file.arrayBuffer());
           workbook.eachSheet(sheet=>{
