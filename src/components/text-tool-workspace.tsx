@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Copy, RotateCcw } from "lucide-react";
+import { diffLines } from "@/lib/text-diff";
 
 type Props = { slug: string; locale: "en" | "tr" | "ru" };
 const copy = {
@@ -17,19 +18,6 @@ function makeSlug(value: string, locale: "en" | "tr" | "ru") {
     .replace(/ş/g, "s").replace(/ö/g, "o").replace(/ç/g, "c")
     .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 }
-function diffLines(a: string, b: string) {
-  const left = a.split("\n"), right = b.split("\n");
-  const rows: { kind: "same" | "added" | "removed"; text: string }[] = [];
-  for (let i = 0; i < Math.max(left.length, right.length); i++) {
-    if (left[i] === right[i]) { if (left[i] !== undefined) rows.push({ kind: "same", text: left[i] }); }
-    else {
-      if (left[i] !== undefined) rows.push({ kind: "removed", text: left[i] });
-      if (right[i] !== undefined) rows.push({ kind: "added", text: right[i] });
-    }
-  }
-  return rows;
-}
-
 export function TextToolWorkspace({ slug, locale }: Props) {
   const t = copy[locale];
   const [value, setValue] = useState("");
