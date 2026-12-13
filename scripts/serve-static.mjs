@@ -11,6 +11,20 @@ const types = {
   ".jpeg": "image/jpeg", ".webp": "image/webp", ".woff": "font/woff",
   ".woff2": "font/woff2", ".ico": "image/x-icon"
 };
+const deploymentConfig = JSON.parse(await readFile(resolve("vercel.json"), "utf8"));
+const headerRules = deploymentConfig.headers ?? [];
+
+function headersForPath(pathname) {
+  const headers = {};
+  for (const rule of headerRules) {
+    const matches = rule.source === "/(.*)"
+      ? /^\/.*$/.test(pathname)
+      : new RegExp("^" + rule.source.replaceAll("*", ".*") + "$").test(pathname);
+    if (!matches) continue;
+    for (const header of rule.headers ?? []) headers[header.key.toLowerCase()] = header.value;
+  }
+  return headers;
+}
 
 async function resolveFile(pathname) {
   const decoded = decodeURIComponent(pathname);
@@ -29,16 +43,14 @@ async function resolveFile(pathname) {
 createServer(async (request, response) => {
   try {
     const pathname = new URL(request.url || "/", "http://localhost").pathname;
+    for (const [name, value] of Object.entries(headersForPath(pathname))) response.setHeader(name, value);
     const file = await resolveFile(pathname);
     if (!file) {
       response.writeHead(404, { "content-type": "text/plain; charset=utf-8" });
       response.end("Not found");
       return;
     }
-    response.writeHead(200, {
-      "content-type": types[extname(file)] || "application/octet-stream",
-      "x-content-type-options": "nosniff"
-    });
+    response.writeHead(200, { "content-type": types[extname(file)] || "application/octet-stream" });
     response.end(await readFile(file));
   } catch {
     response.writeHead(400, { "content-type": "text/plain; charset=utf-8" });
