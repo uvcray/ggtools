@@ -4,6 +4,7 @@ import { getTranslations,setRequestLocale } from "next-intl/server";
 import { ShieldCheck,UserRoundCheck,Zap } from "lucide-react";
 import { categories } from "@/config/categories";
 import { Link } from "@/i18n/navigation";
+import { ToolSearch } from "@/components/tool-search";
 
 const categoryHrefs:Record<string,string>={pdf:"/pdf",text:"/tools/text",calculators:"/calculators",image:"/images",developer:"/developer"};
 
@@ -19,7 +20,7 @@ export default async function HomePage({params}:{params:Promise<{locale:string}>
   <div className="hero-inner-v2">
    <div className="hero-content hero-copy-v2">
     <h1 className="hero-enter delay-1">{t("titleStart")}<br/><span>{t("titleAccent")}</span></h1>
-    <p className="hero-description hero-enter delay-2">{t("description")}</p>
+    <p className="hero-description hero-enter delay-2">{t("description")}</p>\n   <ToolSearch/>
    </div>
    <div className="hero-visual" aria-label={locale==="tr"?"Araç kategorisini seç":locale==="ru"?"Выберите категорию инструментов":"Select a tool category"}>
     <div className="visual-orbit visual-orbit-one"/><div className="visual-orbit visual-orbit-two"/>
