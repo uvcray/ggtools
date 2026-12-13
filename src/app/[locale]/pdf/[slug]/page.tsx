@@ -6,6 +6,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getPdfTool, pdfTools } from "@/config/pdf-tools";
 import { PdfToolWorkspace } from "@/components/pdf-tool-workspace";
+export const dynamic = "force-static";
 export function generateStaticParams(){return ["en","tr"].flatMap(locale=>pdfTools.map(tool=>({locale,slug:tool.slug})));}
 export async function generateMetadata({params}:{params:Promise<{locale:string;slug:string}>}):Promise<Metadata>{
  const {locale,slug}=await params;const tool=getPdfTool(slug);if(!tool)return {};
