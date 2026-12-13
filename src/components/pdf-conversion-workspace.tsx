@@ -2,6 +2,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- PDF.js text item transforms are exposed through a dynamic page-content API. */
 import {useState} from "react";
 import {Download,FilePlus2,LoaderCircle} from "lucide-react";
+import type {PDFFont} from "pdf-lib";
 import notoSansLatin from "@fontsource/noto-sans/files/noto-sans-latin-400-normal.woff2";
 import notoSansLatinExt from "@fontsource/noto-sans/files/noto-sans-latin-ext-400-normal.woff2";
 import notoSansCyrillic from "@fontsource/noto-sans/files/noto-sans-cyrillic-400-normal.woff2";
@@ -33,8 +34,8 @@ async function inspectOfficeFile(file:File,kind:"docx"|"xlsx"){
   const required=kind==="docx"?"word/document.xml":"xl/workbook.xml";
   if(!archive.file(required))throw new Error("office-structure");
 }
-function fontSegments(text:string,fontSets:{font:Awaited<ReturnType<import("@pdf-lib/fontkit").default["create"]>>;characters:Set<number>}[]){
-  const segments:{text:string;font:typeof fontSets[number]["font"]}[]=[];
+function fontSegments(text:string,fontSets:{font:PDFFont;characters:Set<number>}[]){
+  const segments:{text:string;font:PDFFont}[]=[];
   let currentFont:typeof fontSets[number]["font"]|undefined;
   let currentText="";
   for(const character of Array.from(text)){
