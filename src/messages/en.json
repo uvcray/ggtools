@@ -37,7 +37,6 @@
     "image": "Image Tools",
     "text": "Text Tools",
     "calculators": "Calculators",
-    "generators": "Generators",
     "developer": "Developer Tools"
   },
   "ToolPage": {
@@ -60,12 +59,11 @@
     "backHome": "Back to home",
     "eyebrow": "THE TOOLBOX",
     "title": "Explore all tools",
-    "description": "Browse all 40 available tools across six categories.",
+    "description": "Browse all 40 available tools across five categories.",
     "text": "Text tools",
     "calculators": "Calculators",
     "images": "Image tools",
     "pdf": "PDF & document tools",
-    "generators": "Generators",
     "developer": "Developer tools"
   },
   "ImagePage": {
@@ -84,20 +82,12 @@
     "description": "Merge, split, rotate and convert PDF documents without uploading them.",
     "localBadge": "PDFs are processed locally in your browser"
   },
-  "GeneratorPage": {
-    "backHome": "Back to home",
-    "back": "Back to generators",
-    "category": "GENERATORS",
-    "title": "Generators",
-    "description": "Create useful codes and identifiers directly in your browser.",
-    "localBadge": "Generated locally in your browser"
-  },
   "DeveloperPage": {
     "backHome": "Back to home",
     "back": "Back to developer tools",
     "category": "DEVELOPER TOOLS",
     "title": "Developer tools",
-    "description": "Format and encode data with lightweight browser-based utilities.",
+    "description": "Format, encode and generate developer data with lightweight browser-based utilities.",
     "localBadge": "Data is processed locally in your browser"
   },
   "Legal": {
