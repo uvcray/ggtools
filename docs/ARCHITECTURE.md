@@ -27,7 +27,6 @@ src/
       calculators/
       images/
       pdf/
-      generators/
       developer/
       about/
       privacy/
@@ -46,7 +45,6 @@ src/
     calculator-tools.ts
     image-tools.ts
     pdf-tools.ts
-    generator-tools.ts
     developer-tools.ts
   i18n/
     routing.ts
@@ -58,10 +56,7 @@ src/
   messages/
     en.json
     tr.json
-    es.json
-    ar.json
     ru.json
-    fr.json
   types/
 ```
 
