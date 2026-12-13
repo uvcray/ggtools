@@ -6,6 +6,7 @@ This checklist is the manual verification record for the 40-tool public catalog.
 
 - [x] CI: dependency audit, unit tests, TypeScript, ESLint and static production build.
 - [x] Automated inventory test: exactly 40 unique tool slugs and EN/TR/RU titles and descriptions.
+- [x] Static export smoke test: all 120 localized tool routes, legal pages, PDF Editor route, 6 MB image default, sitemap and robots.
 - [x] Automated file-validation tests: PDF signatures, image signatures, image dimensions, file-count and ZIP metadata limits.
 - [x] Automated CSV tests: quoting, malformed quote placement, formula injection and input-size boundaries.
 - [ ] Real-file browser testing for every workflow.
