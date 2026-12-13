@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { FILE_LIMITS, hasCommonImageSignature, validateImageDimensions } from "@/lib/file-validation";
 import { Download, ImagePlus, Copy, Check } from "lucide-react";
 
 type Props={slug:string;locale:"en"|"tr"|"ru"};
@@ -9,7 +10,7 @@ const text={
  tr:{upload:"Görsel seç",uploadHint:"PNG, JPEG, WebP veya GIF. En fazla 20 MB.",input:"Görsel",output:"İşlenmiş görsel",dimensions:"Boyutlar",fileSize:"Dosya boyutu",width:"Genişlik (px)",height:"Yükseklik (px)",keepRatio:"En-boy oranını koru",quality:"Kalite",format:"Çıktı formatı",compress:"Görseli sıkıştır",convert:"Görseli dönüştür",process:"Görseli işle",download:"Görseli indir",processing:"İşleniyor…",replace:"Başka görsel seç",errorType:"PNG, JPEG, WebP veya GIF formatında bir görsel seç.",errorSize:"Görsel 20 MB ve 40 megapiksel sınırlarının altında olmalı.",errorProcess:"Görsel işlenemedi. Başka bir format veya görsel dene.",success:"Görselin hazır.",cropX:"Kırpma X",cropY:"Kırpma Y",cropWidth:"Kırpma genişliği",cropHeight:"Kırpma yüksekliği",pickColor:"Renk seçmek için görselin üzerine tıkla.",hex:"HEX",rgb:"RGB",copy:"Kopyala",copied:"Kopyalandı",local:"Görselin bu tarayıcıda yerel olarak işlenir. Sunucuya yüklenmez.",cropHint:"Kırpma değerleri görselin sol üst köşesinden itibaren piksel cinsindendir."},
  ru:{upload:"Выберите изображение",uploadHint:"PNG, JPEG, WebP или GIF. Максимальный размер файла 20 МБ.",input:"Изображение",output:"Обработанное изображение",dimensions:"Размеры",fileSize:"Размер файла",width:"Ширина (px)",height:"Высота (px)",keepRatio:"Сохранять пропорции",quality:"Качество",format:"Формат результата",compress:"Сжать изображение",convert:"Преобразовать изображение",process:"Обработать изображение",download:"Скачать изображение",processing:"Обработка…",replace:"Выбрать другое изображение",errorType:"Выберите изображение PNG, JPEG, WebP или GIF.",errorSize:"Размер изображения должен быть меньше 20 МБ и 40 мегапикселей.",errorProcess:"Не удалось обработать изображение. Попробуйте другой формат или файл.",success:"Изображение готово.",cropX:"Обрезка X",cropY:"Обрезка Y",cropWidth:"Ширина обрезки",cropHeight:"Высота обрезки",pickColor:"Нажмите на изображение, чтобы выбрать цвет.",hex:"HEX",rgb:"RGB",copy:"Копировать",copied:"Скопировано",local:"Изображение обрабатывается локально в браузере и не загружается на сервер.",cropHint:"Значения обрезки указаны в пикселях от верхнего левого угла изображения."}
 };
-const allowed=new Set(["image/png","image/jpeg","image/webp","image/gif","image/tiff","image/heic","image/heif","image/svg+xml","image/vnd.adobe.photoshop","image/x-raw"]);
+const allowed=new Set(["image/png","image/jpeg","image/webp","image/gif"]);
 const formats={PNG:{mime:"image/png",ext:"png"},JPEG:{mime:"image/jpeg",ext:"jpg"},WebP:{mime:"image/webp",ext:"webp"},GIF:{mime:"image/gif",ext:"gif"},TIF:{mime:"image/tiff",ext:"tif"},PSD:{mime:"image/vnd.adobe.photoshop",ext:"psd"},SVG:{mime:"image/svg+xml",ext:"svg"},HEIC:{mime:"image/heic",ext:"heic"},RAW:{mime:"image/x-raw",ext:"raw"}};
 const supportedOutput=new Set(["PNG","JPEG","WebP"]);
 function NumberField({label,value,onChange,max}:{label:string;value:number;onChange:(v:number)=>void;max?:number}) {
@@ -38,14 +39,14 @@ export function ImageToolWorkspace({slug,locale}:Props) {
  const imageRef=useRef<HTMLImageElement>(null);const outputRef=useRef<HTMLImageElement>(null);
  useEffect(()=>()=>{if(src)URL.revokeObjectURL(src);},[src]);
  useEffect(()=>()=>{if(output)URL.revokeObjectURL(output);},[output]);
- const onFile=(file?:File)=>{
+ const onFile=async(file?:File)=>{
   setError("");setStatus("");setOutput("");setColor(null);setCopied("");
   if(!file)return;
-  if(!allowed.has(file.type)&&! /\\.(tif|tiff|psd|svg|heic|heif|gif|raw)$/i.test(file.name)){setError(t.errorType);return;}
-  if(file.size>20*1024*1024){setError(t.errorSize);return;}
+  if(!allowed.has(file.type)||file.size<=0||file.size>FILE_LIMITS.imageBytes){setError(file.size>FILE_LIMITS.imageBytes?t.errorSize:t.errorType);return;}
+  if(!(await hasCommonImageSignature(file))){setError(t.errorType);return;}
   const url=URL.createObjectURL(file);const image=new Image();
   image.onload=()=>{
-   if(image.naturalWidth*image.naturalHeight>40_000_000){URL.revokeObjectURL(url);setError(t.errorSize);return;}
+   if(!validateImageDimensions(image.naturalWidth,image.naturalHeight).ok){URL.revokeObjectURL(url);setError(t.errorSize);return;}
    setSrc(url);setName(file.name.replace(/\.[^.]+$/,"")||"image");setSize(file.size);
    setWidth(image.naturalWidth);setHeight(image.naturalHeight);setTargetWidth(image.naturalWidth);setTargetHeight(image.naturalHeight);
    setCrop({x:0,y:0,w:image.naturalWidth,h:image.naturalHeight});setStatus(t.success);
@@ -64,21 +65,21 @@ export function ImageToolWorkspace({slug,locale}:Props) {
   if(!src)return;setBusy(true);setError("");setStatus("");
   try{
    const image=await decodeImage(src);const canvas=document.createElement("canvas");let mime=formats[format].mime;let q=quality/100;
-   if(slug==="image-resizer"){canvas.width=Math.max(1,Math.min(12000,Math.round(targetWidth)));canvas.height=Math.max(1,Math.min(12000,Math.round(targetHeight)));if(canvas.width*canvas.height>40_000_000)throw new Error("size");canvas.getContext("2d")!.drawImage(image,0,0,canvas.width,canvas.height);}
-   else if(slug==="image-cropper"){const x=Math.max(0,Math.min(width-1,Math.round(crop.x))),y=Math.max(0,Math.min(height-1,Math.round(crop.y)));const w=Math.max(1,Math.min(width-x,Math.round(crop.w))),h=Math.max(1,Math.min(height-y,Math.round(crop.h)));canvas.width=w;canvas.height=h;canvas.getContext("2d")!.drawImage(image,x,y,w,h,0,0,w,h);}
-   else {canvas.width=width;canvas.height=height;canvas.getContext("2d")!.drawImage(image,0,0);if(slug==="image-compressor")mime=formats[format].mime;if(slug==="image-converter")q=0.92;}
-   const blob=await canvasBlob(canvas,mime,q);const url=URL.createObjectURL(blob);setOutput(url);setOutputSize(blob.size);setStatus(t.success);
+   if(slug==="image-resizer"){if(!Number.isSafeInteger(targetWidth)||!Number.isSafeInteger(targetHeight)||targetWidth<1||targetHeight<1||targetWidth>12000||targetHeight>12000)throw new Error("size");canvas.width=targetWidth;canvas.height=targetHeight;if(!validateImageDimensions(canvas.width,canvas.height).ok)throw new Error("size");const ctx=canvas.getContext("2d");if(!ctx)throw new Error("canvas");ctx.drawImage(image,0,0,canvas.width,canvas.height);}
+   else if(slug==="image-cropper"){const x=Math.max(0,Math.min(width-1,Math.round(crop.x))),y=Math.max(0,Math.min(height-1,Math.round(crop.y)));const w=Math.max(1,Math.min(width-x,Math.round(crop.w))),h=Math.max(1,Math.min(height-y,Math.round(crop.h)));if(!validateImageDimensions(w,h).ok)throw new Error("size");canvas.width=w;canvas.height=h;const ctx=canvas.getContext("2d");if(!ctx)throw new Error("canvas");ctx.drawImage(image,x,y,w,h,0,0,w,h);}
+   else {canvas.width=width;canvas.height=height;const ctx=canvas.getContext("2d");if(!ctx)throw new Error("canvas");ctx.drawImage(image,0,0);if(slug==="image-compressor")mime=formats[format].mime;if(slug==="image-converter")q=0.92;}
+   const blob=await canvasBlob(canvas,mime,q);canvas.width=0;canvas.height=0;const url=URL.createObjectURL(blob);setOutput(url);setOutputSize(blob.size);setStatus(t.success);
   }catch{setError(t.errorProcess);}finally{setBusy(false);}
  };
  const pickColor=(event:MouseEvent<HTMLImageElement>)=>{
   const img=imageRef.current;if(!img)return;const rect=img.getBoundingClientRect();const x=Math.min(width-1,Math.max(0,Math.floor((event.clientX-rect.left)/rect.width*width)));const y=Math.min(height-1,Math.max(0,Math.floor((event.clientY-rect.top)/rect.height*height)));
-  const canvas=document.createElement("canvas");canvas.width=width;canvas.height=height;const ctx=canvas.getContext("2d",{willReadFrequently:true});if(!ctx)return;ctx.drawImage(img,0,0,width,height);const [r,g,b,a]=ctx.getImageData(x,y,1,1).data;const hex="#"+[r,g,b].map(v=>v.toString(16).padStart(2,"0")).join("").toUpperCase();setColor({hex,rgb:a<255?`rgba(${r}, ${g}, ${b}, ${(a/255).toFixed(2)})`: `rgb(${r}, ${g}, ${b})`});
+  const canvas=document.createElement("canvas");canvas.width=1;canvas.height=1;const ctx=canvas.getContext("2d",{willReadFrequently:true});if(!ctx)return;ctx.drawImage(img,x,y,1,1,0,0,1,1);const [r,g,b,a]=ctx.getImageData(0,0,1,1).data;const hex="#"+[r,g,b].map(v=>v.toString(16).padStart(2,"0")).join("").toUpperCase();setColor({hex,rgb:a<255?`rgba(${r}, ${g}, ${b}, ${(a/255).toFixed(2)})`: `rgb(${r}, ${g}, ${b})`});
  };
  const copyValue=async(value:string,key:string)=>{try{await navigator.clipboard.writeText(value);setCopied(key);window.setTimeout(()=>setCopied(""),1400);}catch{setError(t.errorProcess);}};
  const download=()=>{if(!output)return;const ext=formats[format].ext;const link=document.createElement("a");link.href=output;link.download=`${name}-explore.${ext}`;link.click();};
  const fileSize=(bytes:number)=>bytes<1024*1024?`${(bytes/1024).toFixed(1)} KB`:`${(bytes/1024/1024).toFixed(2)} MB`;
  return <div className="workspace-card image-workspace">
-  {!src?<label className="image-upload"><ImagePlus size={27}/><strong>{t.upload}</strong><span>{t.uploadHint}</span><input type="file" accept="image/*,.tif,.tiff,.psd,.svg,.heic,.heif,.raw" onChange={e=>onFile(e.target.files?.[0])}/></label>:<>
+  {!src?<label className="image-upload"><ImagePlus size={27}/><strong>{t.upload}</strong><span>{t.uploadHint}</span><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={e=>{void onFile(e.target.files?.[0]);}}/></label>:<>
    <div className="image-file-summary"><span>{name}</span><small>{width} × {height} px · {fileSize(size)}</small><label className="image-replace">{t.replace}<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={e=>onFile(e.target.files?.[0])}/></label></div>
    {slug==="image-resizer"?<div className="image-controls"><NumberField label={t.width} value={targetWidth} onChange={updateWidth} max={12000}/><NumberField label={t.height} value={targetHeight} onChange={updateHeight} max={12000}/><label className="image-check"><input type="checkbox" checked={keepRatio} onChange={e=>setKeepRatio(e.target.checked)}/>{t.keepRatio}</label></div>:null}
    {slug==="image-compressor"||slug==="image-converter"?<div className="image-controls"><label className="image-field"><span>{t.format}</span><select value={format} onChange={e=>setFormat(e.target.value as keyof typeof formats)}>{Object.keys(formats).map(f=><option key={f} disabled={!supportedOutput.has(f)}>{f}{supportedOutput.has(f)?"":" (not supported)"}</option>)}</select></label>{slug==="image-compressor"?<label className="image-field"><span>{t.quality}: {quality}%</span><input type="range" min="10" max="100" value={quality} onChange={e=>setQuality(Number(e.target.value))}/></label>:null}</div>:null}
