@@ -15,9 +15,8 @@ export function ThemeToggle() {
   const mounted = useSyncExternalStore(subscribe, getClientSnapshot, getServerSnapshot);
   if (!mounted) return <div className="theme-toggle" aria-hidden="true" />;
 
-  type ThemeChoice = "system" | "light" | "dark";
-  const current: ThemeChoice = theme === "light" || theme === "dark" ? theme : "system";
-  const next: ThemeChoice = current === "system" ? "light" : current === "light" ? "dark" : "system";
+  const current = theme ?? "system";
+  const next = current === "system" ? "light" : current === "light" ? "dark" : "system";
   const labels = {
     tr: { system: "sistem", light: "açık", dark: "koyu" },
     ru: { system: "системная", light: "светлая", dark: "тёмная" },
