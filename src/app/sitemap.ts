@@ -32,11 +32,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     alternates: { languages: { en: base + "/en" + path, tr: base + "/tr" + path, ru: base + "/ru" + path, "x-default": base + "/en" + path } }
   })));
   // Tool detail pages have localized titles, descriptions and workspace copy in all supported locales.
-  const tools = toolPaths.flatMap((path) => (["en", "tr"] as const).map((locale) => ({
+  const tools = toolPaths.flatMap((path) => (["en", "tr", "ru"] as const).map((locale) => ({
     url: base + "/" + locale + path,
     changeFrequency: "monthly" as const,
     priority: 0.65,
-    alternates: { languages: { en: base + "/en" + path, tr: base + "/tr" + path, "x-default": base + "/en" + path } }
+    alternates: { languages: { en: base + "/en" + path, tr: base + "/tr" + path, ru: base + "/ru" + path, "x-default": base + "/en" + path } }
   })));
   return [...translated, ...listings, ...tools];
 }
