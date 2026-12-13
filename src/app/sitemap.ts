@@ -9,7 +9,7 @@ import { routing } from "@/i18n/routing";
 
 const base = "https://gunestools.vercel.app";
 const translatedPaths = ["", "/about", "/privacy", "/terms"];
-const toolListingPaths = ["/tools", "/calculators", "/images", "/pdf", "/generators", "/developer"];
+const toolListingPaths = ["/tools", "/tools/text", "/calculators", "/images", "/pdf", "/generators", "/developer"];
 const toolPaths = [
   ...textTools.map((x) => "/tools/" + x.slug),
   ...calculatorTools.map((x) => "/calculators/" + x.slug),
