@@ -22,7 +22,7 @@ export function CalculatorWorkspace({slug,locale}:Props) {
  const [a,setA]=useState(slug==="percentage-calculator"?"15":slug==="tip-calculator"?"100":"100"); const [b,setB]=useState(slug==="percentage-calculator"?"100":slug==="discount-calculator"?"10":slug==="tip-calculator"?"10":slug==="compound-interest-calculator"?"5":""); const [c,setC]=useState("net");
  const [people,setPeople]=useState("2"); const [start,setStart]=useState(""); const [end,setEnd]=useState("");
  const [years,setYears]=useState("5"); const [frequency,setFrequency]=useState<Frequency>("monthly"); const [birth,setBirth]=useState(""); const [asOf,setAsOf]=useState(new Date().toISOString().slice(0,10)); const [loanMonths,setLoanMonths]=useState("12"); const [startTime,setStartTime]=useState("09:00"); const [endTime,setEndTime]=useState("17:00");
- const fmt=(n:number)=>Number.isFinite(n)?new Intl.NumberFormat(locale==="tr"?"tr-TR":"en-US",{maximumFractionDigits:2,minimumFractionDigits:2}).format(n):"—";
+ const fmt=(n:number)=>Number.isFinite(n)?new Intl.NumberFormat(locale==="tr"?"tr-TR":locale==="ru"?"ru-RU":"en-US",{maximumFractionDigits:2,minimumFractionDigits:2}).format(n):"—";
  const data=useMemo<{valid:boolean;items:[string,number][]}>(()=>{
   const x=parseNumber(a), y=parseNumber(b), p=parseNumber(people);
   if(slug==="percentage-calculator") return {valid:Number.isFinite(x)&&Number.isFinite(y)&&x>=0&&y>=0,items:[["ofValue",percentageOf(x,y)]]};
