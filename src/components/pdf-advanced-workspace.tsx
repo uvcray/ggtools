@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { FILE_LIMITS, validatePdfMetadata, hasPdfSignature, validatePdfPageCount } from "@/lib/file-validation";
+import { validatePdfMetadata, hasPdfSignature, validatePdfPageCount } from "@/lib/file-validation";
 import { Download, FilePlus2, LoaderCircle, Trash2, ArrowUp, ArrowDown } from "lucide-react";
 
 type Props={locale:"en"|"tr"};
