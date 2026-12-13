@@ -69,9 +69,9 @@ The current implementation groups multiple tools into category workspaces. This 
 
 ## Tool inventory
 
-The six files in `src/config/*-tools.ts` define tool slugs, localized titles and descriptions. Category counts are derived from those registries in `src/config/categories.ts`.
+The five category registries in `src/config/*-tools.ts` define tool slugs, localized titles and descriptions. QR, password and UUID generators are part of the developer-tools registry. Category counts are derived from those registries in `src/config/categories.ts`.
 
-Current inventory: **40 tools** across PDF & Documents (11), Images (7), Text (3), Calculators (11), Generators (3) and Developer (5).
+Current inventory: **40 tools** across PDF & Documents (11), Images (7), Text (3), Calculators (11) and Developer Tools (8).
 
 ## Rendering and execution
 
@@ -86,7 +86,7 @@ Current inventory: **40 tools** across PDF & Documents (11), Images (7), Text (3
 
 ## Localization and routing
 
-Supported locale routes are en, tr, es, ar, ru and fr. Tool-level copy is currently complete only in English and Turkish. Until each localized page is genuinely translated, keep incomplete tool pages noindex and exclude them from hreflang and sitemap entries.
+Supported locale routes are en, tr and ru. Every active page, tool title, description and workspace interface must use the selected locale. Spanish routes and message resources have been removed.
 
 The root HTML element must carry the active locale in `lang`; Arabic uses RTL direction. Locale switching should preserve equivalent routes only when the target page exists.
 
