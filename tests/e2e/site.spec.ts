@@ -45,7 +45,7 @@ test("production security headers are served and the page has no CSP violations"
   expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin");
   await page.waitForLoadState("networkidle");
   const violations = await page.evaluate(() => (window as Window & { __cspViolations?: string[] }).__cspViolations ?? []);
-  expect(violations, violations.join("\\n")).toEqual([]);
+  expect(violations, violations.join("\n")).toEqual([]);
 });
 
 test("Word to PDF preserves Turkish and Cyrillic text in the generated PDF", async ({ page }) => {
@@ -106,7 +106,7 @@ test("PDF merger combines two generated PDFs into a two-page download", async ({
 
 test("CSV to JSON converts data and downloads valid JSON", async ({ page }) => {
   await page.goto("/tr/developer/csv-to-json");
-  await page.getByRole("textbox", { name: "Girdi" }).fill("name,city\\nAda,Istanbul");
+  await page.getByRole("textbox", { name: "Girdi" }).fill("name,city\nAda,Istanbul");
   await page.getByRole("button", { name: "Dönüştür" }).click();
   await expect(page.locator(".csv-output")).toContainText('"name": "Ada"');
   await expect(page.locator(".csv-output")).toContainText('"city": "Istanbul"');
@@ -127,7 +127,7 @@ test("QR generation returns an image without leaving the browser", async ({ page
   await page.locator("button.primary-button").click();
   const preview = page.locator("img.qr-preview");
   await expect(preview).toBeVisible();
-  await expect(preview).toHaveAttribute("src", /^data:image\\/(svg\\+xml|png)/);
+  await expect(preview).toHaveAttribute("src", /^data:image\/(svg\+xml|png)/);
 });
 
 test("QR scanner explains unsupported BarcodeDetector browsers", async ({ page }) => {
