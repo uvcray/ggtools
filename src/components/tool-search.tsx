@@ -34,9 +34,9 @@ export function ToolSearch(){
   ],[]);
 
   const results=useMemo(()=>{
-    const normalized=normalizeSearch(query.trim());
+    const normalized=normalizeSearch(query.trim(),locale);
     if(!normalized)return [];
-    return tools.filter(tool=>normalizeSearch(`${tool.title[locale]} ${tool.description[locale]} ${tool.slug}`).includes(normalized)).slice(0,6);
+    return tools.filter(tool=>normalizeSearch(`${tool.title[locale]} ${tool.description[locale]} ${tool.slug}`,locale).includes(normalized)).slice(0,6);
   },[locale,query,tools]);
 
   useEffect(()=>{
