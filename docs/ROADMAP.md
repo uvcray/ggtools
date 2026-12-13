@@ -12,7 +12,8 @@
 - [x] Add CI concurrency so newer commits cancel superseded runs.
 - [x] Commit the npm lockfile and use deterministic `npm ci` installation.
 - [x] Run dependency audit, tests, typecheck, lint and production build in CI.
-- [x] Add shared file-validation limits and unit tests.\n- [x] Add automated checks for the 40-tool inventory, unique slugs and EN/TR/RU tool metadata.\n- [x] Add malformed CSV quoting, formula-injection and input-size regression tests.
+- [x] Add shared file-validation limits and unit tests.\n- [x] Add automated checks for the 40-tool inventory, unique slugs and EN/TR/RU tool metadata.
+- [x] Add a post-build smoke test for all 120 localized tool routes, legal pages, PDF Editor, image-compressor default, sitemap and robots.\n- [x] Add malformed CSV quoting, formula-injection and input-size regression tests.
 
 ## Phase 1: Reliability and security
 
