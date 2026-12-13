@@ -74,7 +74,7 @@ GitHub Actions runs the dependency audit, calculator tests, typecheck, lint and 
 - QR live scanning depends on browser support for the Barcode Detection API.
 - Illustrator AI preview depends on a PDF-compatible embedded preview.
 - GIF input in the image workspace is handled as a still image, not as an animated sequence.
-- Text Diff currently uses positional line comparison rather than a full semantic diff algorithm.
+- Text Diff uses a Myers line-diff algorithm to preserve alignment after insertions and deletions.
 - All public pages and tool interfaces are localized in English, Turkish and Russian. Spanish routes and translation resources have been removed.
 
 ## Development principles
