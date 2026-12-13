@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   percentageOf, discountResult, vatResult, tipResult, dateDifference,
-  compoundInterest, loanResult, ageAt, businessDaysBetween, timeDuration
+  compoundInterest, loanResult, ageAt, businessDaysBetween, timeDuration, convertByFactor, convertTemperature
 } from "./calculations.ts";
 
 test("percentage and discount calculations", () => {
@@ -65,4 +65,12 @@ test("time duration supports overnight periods and validates clock values", () =
   assert.deepEqual(timeDuration("09:00", "17:00"), { hours: 8, minutes: 0 });
   assert.deepEqual(timeDuration("09:00", "09:00"), { hours: 0, minutes: 0 });
   assert.equal(timeDuration("24:00", "01:00"), null);
+});
+
+test("unit conversions cover metric factors and temperature scales", () => {
+  assert.equal(convertByFactor(1, 1000, 1), 1000);
+  assert.equal(convertByFactor(1, 1, 1000), 0.001);
+  assert.equal(convertTemperature(0, "°C", "°F"), 32);
+  assert.equal(convertTemperature(32, "°F", "°C"), 0);
+  assert.ok(Math.abs(convertTemperature(0, "°C", "K") - 273.15) < 1e-10);
 });
