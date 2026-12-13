@@ -32,16 +32,16 @@ The primary job to be done is: “Help me complete this small task safely, witho
 
 ## 4. Current tool scope
 
-The current application contains **40 tools** in five categories. The registries in `src/config/*-tools.ts` are the source of truth; category counts are derived from registry lengths.
+The current application contains **47 tools** in five categories. The registries in `src/config/*-tools.ts` are the source of truth; category counts are derived from registry lengths.
 
 | Category | Count |
 |---|---:|
 | PDF & Documents | 11 |
 | Images | 7 |
-| Text | 3 |
+| Text | 10 |
 | Calculators | 11 |
 | Developer Tools | 8 |
-| **Total** | **40** |
+| **Total** | **47** |
 
 ## 5. Functional requirements
 
@@ -96,7 +96,7 @@ Every tool should have:
 - QR live scanning depends on browser support for the Barcode Detection API.
 - Illustrator AI preview depends on an embedded PDF-compatible preview.
 - GIF input in the image workspace is processed as a still image.
-- Text Diff currently compares lines positionally rather than using a full diff algorithm.
+- Text Diff uses a Myers line-diff algorithm to preserve alignment after insertions and deletions.
 - Spanish has been removed from routing and translation resources. All active routes must provide complete English, Turkish and Russian copy.
 
 ## 7. Privacy and analytics
