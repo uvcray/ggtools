@@ -19,7 +19,7 @@ export type ValidationResult =
 export function validateFileCount(files: readonly File[], maxCount = FILE_LIMITS.fileCount, maxTotalBytes = FILE_LIMITS.totalBytes): ValidationResult {
   if (files.length === 0) return { ok: false, reason: "empty" };
   if (files.length > maxCount) return { ok: false, reason: "too-many" };
-  if (files.some((file) => file.size <= 0 || file.size > FILE_LIMITS.pdfBytes)) return { ok: false, reason: "too-large" };
+  if (files.some((file) => file.size <= 0)) return { ok: false, reason: "too-large" };
   if (files.reduce((sum, file) => sum + file.size, 0) > maxTotalBytes) return { ok: false, reason: "too-large" };
   return { ok: true };
 }

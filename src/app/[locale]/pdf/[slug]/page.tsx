@@ -6,6 +6,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getPdfTool, pdfTools } from "@/config/pdf-tools";
 import { PdfToolWorkspace } from "@/components/pdf-tool-workspace";
+import { PdfConversionWorkspace } from "@/components/pdf-conversion-workspace";
 export const dynamic = "force-static";
 export function generateStaticParams(){return ["en","tr","ru"].flatMap(locale=>pdfTools.map(tool=>({locale,slug:tool.slug})));}
 export async function generateMetadata({params}:{params:Promise<{locale:string;slug:string}>}):Promise<Metadata>{
@@ -15,5 +16,5 @@ export async function generateMetadata({params}:{params:Promise<{locale:string;s
 export default async function PdfToolPage({params}:{params:Promise<{locale:string;slug:string}>}){
  const {locale,slug}=await params;const tool=getPdfTool(slug);if(!tool)notFound();setRequestLocale(locale);
  const t=await getTranslations("PdfPage");const lang=locale==="tr"?"tr":locale==="ru"?"ru":"en";
- return <section className="tool-page section-wrap"><Link href="/pdf" className="back-link"><ArrowLeft size={15}/>{t("back")}</Link><div className="tool-page-heading"><span className="section-eyebrow">{t("category")}</span><h1>{tool.title[lang]}</h1><p>{tool.description[lang]}</p><div className="local-badge"><CheckCircle2 size={14}/>{t("localBadge")}</div></div><PdfToolWorkspace slug={slug} locale={lang}/></section>;
+ return <section className="tool-page section-wrap"><Link href="/pdf" className="back-link"><ArrowLeft size={15}/>{t("back")}</Link><div className="tool-page-heading"><span className="section-eyebrow">{t("category")}</span><h1>{tool.title[lang]}</h1><p>{tool.description[lang]}</p><div className="local-badge"><CheckCircle2 size={14}/>{t("localBadge")}</div></div>{["pdf-to-word","pdf-to-excel","word-to-pdf","excel-to-pdf"].includes(slug)?<PdfConversionWorkspace slug={slug} locale={lang}/>:<PdfToolWorkspace slug={slug} locale={lang}/>}</section>;
 }

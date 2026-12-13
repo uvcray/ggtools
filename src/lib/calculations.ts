@@ -47,16 +47,31 @@ export function loanResult(amount: number, monthlyRatePercent: number, months: n
 export function ageAt(birth: string, asOf: string) {
   const bornTime = parseIsoDate(birth), asOfTime = parseIsoDate(asOf);
   if (bornTime === null || asOfTime === null || bornTime > asOfTime) return null;
-  const born = new Date(bornTime), to = new Date(asOfTime);
-  let years = to.getUTCFullYear() - born.getUTCFullYear();
-  let months = to.getUTCMonth() - born.getUTCMonth();
-  let days = to.getUTCDate() - born.getUTCDate();
-  if (days < 0) {
-    months--;
-    days += new Date(Date.UTC(to.getUTCFullYear(), to.getUTCMonth(), 0)).getUTCDate();
-  }
-  if (months < 0) { years--; months += 12; }
-  return { years, months, days };
+  const born = new Date(bornTime);
+  const to = new Date(asOfTime);
+  const monthDifference =
+    (to.getUTCFullYear() - born.getUTCFullYear()) * 12 +
+    (to.getUTCMonth() - born.getUTCMonth());
+
+  // Add calendar months from the birth date, clamping month-end dates
+  // (for example, 31 January + 1 month becomes 28/29 February).
+  const dateAtMonthOffset = (offset: number) => {
+    const year = born.getUTCFullYear() + Math.floor((born.getUTCMonth() + offset) / 12);
+    const month = (born.getUTCMonth() + offset) % 12;
+    const lastDay = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+    return Date.UTC(year, month, Math.min(born.getUTCDate(), lastDay));
+  };
+
+  let totalMonths = monthDifference;
+  if (dateAtMonthOffset(totalMonths) > asOfTime) totalMonths--;
+  const monthAnchor = dateAtMonthOffset(totalMonths);
+  const days = (asOfTime - monthAnchor) / 86_400_000;
+
+  return {
+    years: Math.floor(totalMonths / 12),
+    months: totalMonths % 12,
+    days,
+  };
 }
 export function businessDaysBetween(start: string, end: string) {
   const a = parseIsoDate(start), b = parseIsoDate(end);

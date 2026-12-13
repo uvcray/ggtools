@@ -12,13 +12,13 @@ A privacy-first collection of useful tools that process user inputs locally in t
 
 ## Current tool inventory
 
-The application currently contains **40 tools across five categories**.
+The application currently contains **47 tools across five categories**.
 
 | Category | Count | Tools |
 |---|---:|---|
 | PDF & Documents | 11 | PDF Merger, PDF Splitter, PDF Compressor, PDF Editor, PDF to Word, PDF to Excel, Word to PDF, Excel to PDF, PDF Rotate, PDF to Image, Image to PDF |
 | Images | 7 | Image Compressor, Image Resizer, Image Converter, Image Cropper, PSD & AI Viewer, Color Picker, QR Code Scanner |
-| Text | 3 | Text Diff, Slug Generator, Markdown Editor |
+| Text | 10 | Word Counter, Case Converter, Text Diff, Remove Extra Spaces, Duplicate Line Remover, Slug Generator, Markdown Editor, Find & Replace, Line Sorter, Text Reverser |
 | Calculators | 11 | Percentage, Discount, VAT, Tip, Date Difference, Compound Interest, Unit Converter, Age, Loan, Business Days, Time Duration |
 | Developer Tools | 8 | JSON Formatter, Base64 Encoder/Decoder, URL Encoder/Decoder, CSV to JSON, JSON to CSV, QR Code Generator, Password Generator, UUID Generator |
 
@@ -74,7 +74,7 @@ GitHub Actions runs the dependency audit, calculator tests, typecheck, lint and 
 - QR live scanning depends on browser support for the Barcode Detection API.
 - Illustrator AI preview depends on a PDF-compatible embedded preview.
 - GIF input in the image workspace is handled as a still image, not as an animated sequence.
-- Text Diff currently uses positional line comparison rather than a full semantic diff algorithm.
+- Text Diff uses a Myers line-diff algorithm to preserve alignment after insertions and deletions.
 - All public pages and tool interfaces are localized in English, Turkish and Russian. Spanish routes and translation resources have been removed.
 
 ## Development principles

@@ -18,7 +18,8 @@ test("file collections enforce count and aggregate size limits", () => {
   assert.deepEqual(validateFileCount([file("a.pdf", 100)]), { ok: true });
   assert.equal(validateFileCount([]).reason, "empty");
   assert.equal(validateFileCount(Array.from({ length: 21 }, (_, i) => file(i + ".pdf", 100))).reason, "too-many");
-  assert.equal(validateFileCount([file("a.pdf", FILE_LIMITS.totalBytes)]).reason, "too-large");
+  assert.equal(validateFileCount([file("a.pdf", FILE_LIMITS.totalBytes + 1)]).reason, "too-large");
+  assert.deepEqual(validateFileCount([file("large-image.bin", FILE_LIMITS.pdfBytes + 1, "application/octet-stream")]), { ok: true });
 });
 
 test("PDF signature is checked from the initial file bytes", async () => {
