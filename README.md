@@ -1,68 +1,71 @@
 # ggtools
 
-A privacy-conscious collection of browser-based utilities for everyday digital tasks.
+A privacy-first collection of useful tools that process user inputs locally in the browser.
 
 ## Product direction
 
 - Markets: Türkiye and global
-- Fully supported interface languages: Turkish and English
-- Additional locale routes: Spanish, Arabic, Russian and French (tool content is not yet fully translated in these locales)
-- Themes: light, dark and system
-- Core principle: no account required for basic tools; local browser processing is preferred for files and text.
+- Primary tool languages: Turkish and English
+- Additional interface locales: Spanish and Russian
+- Themes: light and dark
+- Core principle: no accounts, no application backend, no uploads of user inputs.
 
 ## Current tool inventory
 
-The application currently contains **48 tools across six categories**.
+The application currently contains **40 tools across six categories**.
 
 | Category | Count | Tools |
 |---|---:|---|
 | PDF & Documents | 11 | PDF Merger, PDF Splitter, PDF Compressor, PDF Editor, PDF to Word, PDF to Excel, Word to PDF, Excel to PDF, PDF Rotate, PDF to Image, Image to PDF |
-| Images | 8 | Image Compressor, Image Resizer, Image Converter, Image Cropper, PSD & AI Viewer, Image Rotate & Flip, Color Picker, QR Code Scanner |
-| Text | 10 | Word Counter, Case Converter, Text Diff, Remove Extra Spaces, Duplicate Line Remover, Slug Generator, Markdown Editor, Find & Replace, Line Sorter, Text Reverser |
+| Images | 7 | Image Compressor, Image Resizer, Image Converter, Image Cropper, PSD & AI Viewer, Color Picker, QR Code Scanner |
+| Text | 3 | Text Diff, Slug Generator, Markdown Editor |
 | Calculators | 11 | Percentage, Discount, VAT, Tip, Date Difference, Compound Interest, Unit Converter, Age, Loan, Business Days, Time Duration |
 | Generators | 3 | QR Code, Password, UUID |
 | Developer | 5 | JSON Formatter, Base64 Encoder/Decoder, URL Encoder/Decoder, CSV to JSON, JSON to CSV |
 
 The tool registries in `src/config/*-tools.ts` are the source of truth for tool slugs, titles and descriptions.
 
-## Technology
+## Architecture and technology
 
-- Next.js App Router and React
-- TypeScript strict mode
+- Next.js App Router with static export
+- TypeScript strict mode and React
 - Tailwind CSS
-- next-intl localization
+- next-intl localization with statically generated locale-prefixed routes
 - pdf-lib and PDF.js for PDF operations
-- Canvas APIs for image operations
+- Browser Canvas APIs for image operations
+- ag-psd for local PSD parsing
 - ExcelJS Community and docx tooling for document conversion
-- Vercel deployment target
+- Vercel static hosting target
+
+**No application API routes, database, account system or server-side file processing are used.** The production build is exported as static files. User files, text, passwords, camera frames and calculator inputs are processed in the browser and are not uploaded to a ggtools application server. The hosting provider still handles ordinary connection metadata required to deliver the website.
 
 ## Development
 
 Requirements: Node.js 22 or a compatible supported version.
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
 Quality checks:
 
 ```bash
+npm run test
 npm run typecheck
 npm run lint
 npm run build
 ```
 
-GitHub Actions runs the quality checks on pushes and pull requests to `main`. A successful typecheck, lint and production build are required before considering a commit release-ready.
+GitHub Actions runs the dependency audit, calculator tests, typecheck, lint and production build. The npm lockfile is committed and CI uses `npm ci` for reproducible dependency installation.
 
 ## Privacy and file handling
 
-- Supported text and file operations are designed to run in the browser.
-- Files are not intentionally uploaded to ggtools application servers by these client-side tools.
-- Hosting infrastructure may process basic request metadata for delivery, security and reliability.
-- Camera access is requested only when the QR scanner's live-camera mode is started.
+- Tool inputs and generated results remain in the browser.
+- No file, text, password or calculation input is sent to a ggtools application server.
+- Hosting infrastructure may process basic request metadata such as IP address, browser information and request logs for delivery, security and reliability.
+- Camera access is requested only when the QR scanner's live-camera mode is started. Camera frames are processed locally.
 - File size, format, browser capability and processing limits vary by tool. Check each tool's page before using it for important work.
-- Do not enter passwords, confidential information or sensitive documents into any online service unless you understand its privacy and security properties.
 
 ## Known product limitations
 
@@ -73,15 +76,15 @@ GitHub Actions runs the quality checks on pushes and pull requests to `main`. A 
 - Illustrator AI preview depends on a PDF-compatible embedded preview.
 - GIF input in the image workspace is handled as a still image, not as an animated sequence.
 - Text Diff currently uses positional line comparison rather than a full semantic diff algorithm.
-- Spanish, Arabic, Russian and French routes exist, but complete tool-level translations are not yet available. These incomplete tool pages should remain excluded from search indexing until translations are complete.
+- Tool detail pages are currently available in English and Turkish; Spanish and Russian are not included in the tool-detail sitemap until complete translations are available.
 
 ## Development principles
 
 1. Correctness before tool count.
 2. No registration for basic utilities.
-3. Local file processing by default where practical.
+3. User content is processed locally, not uploaded.
 4. Clear limits, errors and privacy disclosures.
-5. Every published tool must have meaningful localized guidance.
+5. Every published tool must have meaningful guidance.
 6. Automated tests must cover core transformations, calculations and file-processing boundaries.
 7. Do not claim full-fidelity document conversion unless it is verified.
 
