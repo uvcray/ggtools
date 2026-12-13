@@ -4,10 +4,10 @@
     "allTools": "Explore tools"
   },
   "Home": {
-    "eyebrow": "A sharper toolkit for everyday work",
-    "titleStart": "Make room for",
-    "titleAccent": "better work.",
-    "description": "A considered collection of fast, practical tools for PDFs, images, text, calculations and developer workflows. Pick a task and get straight to it.",
+    "eyebrow": "A clearer way to get things done",
+    "titleStart": "Everyday tasks.",
+    "titleAccent": "Done with less effort.",
+    "description": "PDF, image, text and calculation tools. Find what you need and get it done with ease.",
     "searchPlaceholder": "What do you need to do?",
     "searchHint": "Search tools by name or task",
     "categoriesEyebrow": "THE TOOLBOX",
@@ -15,9 +15,9 @@
     "categoriesDescription": "One focused place for the small tasks that interrupt your flow.",
     "planned": "In development",
     "privacyTitle": "Your files stay yours.",
-    "privacyDescription": "Raykit puts privacy first. Wherever practical, tools process your files directly in your browser without unnecessary uploads.",
+    "privacyDescription": "Raykit is built around privacy-first processing. Tools run locally in your browser wherever practical, without unnecessary uploads.",
     "privacyBadge": "Privacy-first by design",
-    "footer": "A sharper set of tools for everyday work.",
+    "footer": "Useful tools for everyday work.",
     "comingSoon": "More improvements and utilities are in development.",
     "availableTools": "40 tools available",
     "privacyMeta": "Privacy-first approach",
@@ -30,9 +30,7 @@
     "principleFastSub": "One task. One simple tool.",
     "footerAbout": "About",
     "footerPrivacy": "Privacy",
-    "footerTerms": "Terms",
-    "heroCta": "Explore all tools",
-    "heroNote": "ONE TOOLKIT. MANY POSSIBILITIES."
+    "footerTerms": "Terms"
   },
   "Categories": {
     "pdf": "PDF & Documents",
