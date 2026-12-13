@@ -6,7 +6,7 @@ import { pdfTools } from "@/config/pdf-tools";
 import { developerTools } from "@/config/developer-tools";
 import { routing } from "@/i18n/routing";
 
-const base = "https://gunestools.vercel.app";
+const base = "https://raykit.online";
 const translatedPaths = ["", "/about", "/privacy", "/terms"];
 const toolListingPaths = ["/tools", "/tools/text", "/calculators", "/images", "/pdf", "/developer"];
 const toolPaths = [
