@@ -102,5 +102,10 @@
     "termsBody": "ggtools is provided on an as-available basis. We work to keep tools useful and accurate, but do not guarantee uninterrupted availability or error-free results.\\n\\nYou are responsible for checking generated files, calculations, conversions and other outputs before using them. Calculators provide general estimates and are not professional financial, tax or legal advice.\\n\\nDo not use the service for unlawful activity, infringe others' rights, or attempt to disrupt the website.\\n\\nTools and features may change or be withdrawn. To the extent permitted by applicable law, ggtools is not liable for indirect or consequential losses arising from use of the service.\\n\\nThese terms are an initial product notice and should be reviewed by a qualified legal professional before commercial launch.",
     "backHome": "Home",
     "lastUpdated": "Last updated: 12 December 2026"
+  },
+  "NotFound": {
+    "title": "Tool not found",
+    "description": "This tool does not exist yet.",
+    "link": "Browse text tools"
   }
 }
