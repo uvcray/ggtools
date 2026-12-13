@@ -20,7 +20,8 @@ test("tool detail pages expose localized metadata and structured data", async ({
   await expect(page.locator("h1")).toContainText("QR Kod Oluşturucu");
   await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /QR kod/);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /raykit\.online\/tr\/developer\/qr-code-generator/);
-  await expect(page.locator('script[type="application/ld+json"]')).toContainText("SoftwareApplication");
+  const structuredData = await page.locator('script[type="application/ld+json"]').evaluate((element) => element.textContent || "");
+  expect(structuredData).toContain("SoftwareApplication");
 });
 
 test("QR generation returns an image without leaving the browser", async ({ page }) => {
