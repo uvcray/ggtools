@@ -8,6 +8,7 @@ import { getTextTool, textTools } from "@/config/text-tools";
 import { TextToolWorkspace } from "@/components/text-tool-workspace";
 import { MarkdownEditorWorkspace } from "@/components/markdown-editor-workspace";
 
+export const dynamic = "force-static";
 export function generateStaticParams() {
   return ["en","tr"].flatMap((locale) => textTools.map((tool) => ({ locale, slug: tool.slug })));
 }
