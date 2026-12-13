@@ -51,3 +51,33 @@ test("ZIP metadata limits compressed bytes, entries and expanded bytes", () => {
   assert.equal(validateZipMetadata({ size: 1024 }, 101, 1).reason, "too-many");
   assert.equal(validateZipMetadata({ size: 1024 }, 1, FILE_LIMITS.zipExpandedBytes + 1).reason, "too-large");
 });
+
+test("file collection validation rejects zero-byte files and excessive aggregate size",()=>{
+  assert.equal(validateFileCount([file("empty.pdf",0)]).reason,"too-large");
+  assert.equal(validateFileCount([file("a.pdf",60*1024*1024),file("b.pdf",50*1024*1024)]).reason,"too-large");
+  assert.deepEqual(validateFileCount([file("a.pdf",50*1024*1024),file("b.pdf",40*1024*1024)]),{ok:true});
+});
+
+test("image signature validation recognizes JPEG, GIF, WebP, BMP and TIFF headers",async()=>{
+  const samples=[
+    [0xff,0xd8,0xff,0x00],
+    [...Buffer.from("GIF89a")],
+    [...Buffer.from("RIFF") ,0x00,0x00,0x00,0x00,...Buffer.from("WEBP")],
+    [...Buffer.from("BM")],
+    [0x49,0x49,0x2a,0x00],
+    [0x4d,0x4d,0x00,0x2a],
+  ];
+  for(const bytes of samples)assert.equal(await hasCommonImageSignature(new Blob([new Uint8Array(bytes)])),true);
+});
+
+test("image dimension validation rejects unsafe integer and zero dimensions",()=>{
+  assert.equal(validateImageDimensions(Number.MAX_SAFE_INTEGER+1,1).reason,"invalid-type");
+  assert.equal(validateImageDimensions(100,0).reason,"invalid-type");
+  assert.deepEqual(validateImageDimensions(8000,5000),{ok:true});
+});
+
+test("ZIP validation rejects negative and non-integer metadata",()=>{
+  assert.equal(validateZipMetadata({size:100},-1,100).reason,"too-many");
+  assert.equal(validateZipMetadata({size:100},1,-1).reason,"too-large");
+  assert.equal(validateZipMetadata({size:100},1.5,100).reason,"too-many");
+});

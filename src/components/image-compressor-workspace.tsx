@@ -1,11 +1,384 @@
 "use client";
-import {useEffect,useRef,useState} from "react";
-import {Download,FileArchive,FilePlus2,LoaderCircle,Trash2} from "lucide-react";
-import { FILE_LIMITS, hasCommonImageSignature, validateImageDimensions, validateZipMetadata } from "@/lib/file-validation";
-type Entry={id:string;file:File;url:string;blob?:Blob;outName?:string;status:string};
-type Props={locale:"en"|"tr"|"ru"};
-const words={en:{upload:"Drop images or a ZIP file here, or click to choose",hint:"JPEG, PNG, WebP, GIF, BMP and ZIP archives",target:"Target size",force:"Process files already below the target",start:"Start compression",zip:"Download all as ZIP",clear:"Clear list",wait:"Processing…",pending:"Waiting",done:"Done",small:"Smallest possible result",download:"Download",remove:"Remove",local:"All processing happens in your browser. Files are never uploaded.",error:"Could not read this file or ZIP archive."},tr:{upload:"Görselleri veya ZIP dosyasını buraya bırak ya da seç",hint:"JPEG, PNG, WebP, GIF, BMP ve ZIP arşivleri",target:"Hedef boyut",force:"Hedef boyutun altındaki dosyaları da işle",start:"Sıkıştırmayı başlat",zip:"Tümünü ZIP indir",clear:"Listeyi temizle",wait:"İşleniyor…",pending:"Bekliyor",done:"Tamamlandı",small:"En düşük boyut",download:"İndir",remove:"Kaldır",local:"Tüm işlemler tarayıcında yapılır. Dosyalar sunucuya yüklenmez.",error:"Dosya veya ZIP arşivi okunamadı."},ru:{upload:"Перетащите изображения или ZIP-файл сюда либо нажмите для выбора",hint:"JPEG, PNG, WebP, GIF, BMP и ZIP-архивы",target:"Целевой размер",force:"Обрабатывать файлы, которые уже меньше целевого размера",start:"Начать сжатие",zip:"Скачать всё в ZIP",clear:"Очистить список",wait:"Обработка…",pending:"Ожидание",done:"Готово",small:"Минимально возможный размер",download:"Скачать",remove:"Удалить",local:"Вся обработка выполняется в браузере. Файлы никуда не загружаются.",error:"Не удалось прочитать файл или ZIP-архив."}};
-const fmt=(n:number)=>n<1048576?Math.round(n/1024)+" KB":(n/1048576).toFixed(2)+" MB";
-async function load(file:File){const url=URL.createObjectURL(file),img=new Image();try{img.src=url;await img.decode();return img;}finally{URL.revokeObjectURL(url);}}
-async function encode(img:HTMLImageElement,scale:number,q:number){const c=document.createElement("canvas");c.width=Math.max(1,Math.round(img.naturalWidth*scale));c.height=Math.max(1,Math.round(img.naturalHeight*scale));c.getContext("2d")!.drawImage(img,0,0,c.width,c.height);return new Promise<Blob>((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error("encode")),"image/jpeg",q));}
-export function ImageCompressorWorkspace({locale}:Props){const t=words[locale];const [items,setItems]=useState<Entry[]>([]);const itemsRef=useRef<Entry[]>([]);const [target,setTarget]=useState(6);const [force,setForce]=useState(false);const [busy,setBusy]=useState(false);const [error,setError]=useState("");useEffect(()=>{itemsRef.current=items;},[items]);useEffect(()=>()=>itemsRef.current.forEach(i=>URL.revokeObjectURL(i.url)),[]);const add=async(files:FileList|File[])=>{setError("");const pending:Entry[]=[];let pendingBytes=items.reduce((sum,item)=>sum+item.file.size,0);try{for(const f of Array.from(files)){if(f.name.toLowerCase().endsWith(".zip")){if(f.size>FILE_LIMITS.zipBytes)throw new Error("zip-size");const JSZip=(await import("jszip")).default,z=await JSZip.loadAsync(f);const entries=Object.values(z.files).filter(x=>!x.dir);const expanded=entries.reduce((sum,e)=>sum+Number((e as unknown as {_data?:{uncompressedSize?:number}})._data?.uncompressedSize??0),0);if(!validateZipMetadata(f,entries.length,expanded).ok)throw new Error("zip-limits");const images=entries.filter(e=>/\.(jpe?g|png|webp|gif|bmp)$/i.test(e.name));if(images.length>FILE_LIMITS.zipImageEntries)throw new Error("zip-count");for(const e of images){const declared=Number((e as unknown as {_data?:{uncompressedSize?:number}})._data?.uncompressedSize??0);if(declared<=0||declared>FILE_LIMITS.imageBytes)throw new Error("image-size");const blob=await e.async("blob");if(blob.size>FILE_LIMITS.imageBytes||!(await hasCommonImageSignature(blob)))throw new Error("image-signature");const bitmap=await createImageBitmap(blob);const dimensions=validateImageDimensions(bitmap.width,bitmap.height);bitmap.close();if(!dimensions.ok)throw new Error("image-pixels");const file=new File([blob],e.name.split("/").pop()||"image.jpg");pendingBytes+=file.size;pending.push({id:crypto.randomUUID(),file,url:URL.createObjectURL(file),status:t.pending});}}else{if(!["image/jpeg","image/png","image/webp","image/gif","image/bmp"].includes(f.type)||f.size<=0||f.size>FILE_LIMITS.imageBytes||!(await hasCommonImageSignature(f)))throw new Error("image-type");const bitmap=await createImageBitmap(f);const dimensions=validateImageDimensions(bitmap.width,bitmap.height);bitmap.close();if(!dimensions.ok)throw new Error("image-pixels");pendingBytes+=f.size;pending.push({id:crypto.randomUUID(),file:f,url:URL.createObjectURL(f),status:t.pending});}if(items.length+pending.length>FILE_LIMITS.zipImageEntries||pendingBytes>FILE_LIMITS.zipExpandedBytes)throw new Error("queue-limits");}setItems(p=>[...p,...pending]);}catch{pending.forEach(item=>URL.revokeObjectURL(item.url));setError(t.error);}};const process=async()=>{setBusy(true);const safeTarget=Number.isFinite(target)?Math.min(100,Math.max(.2,target)):.2;const bytes=safeTarget*1048576;for(const item of items){if(item.blob)continue;setItems(p=>p.map(x=>x.id===item.id?{...x,status:t.wait}:x));try{if(item.file.size<=bytes&&!force&&item.file.type==="image/jpeg"){setItems(p=>p.map(x=>x.id===item.id?{...x,blob:item.file,outName:item.file.name,status:t.done}:x));continue;}const img=await load(item.file);let scale=1,best:Blob|null=null;if(item.file.size<=bytes&&!force)best=await encode(img,1,.92);else{for(let attempt=0;attempt<6&&!best;attempt++){let lo=.3,hi=.95,local:Blob|null=null;for(let i=0;i<6;i++){const mid=(lo+hi)/2,b=await encode(img,scale,mid);if(b.size<=bytes){local=b;lo=mid;}else hi=mid;}if(local)best=local;else scale*=.75;}if(!best)best=await encode(img,scale,.3);}setItems(p=>p.map(x=>x.id===item.id?{...x,blob:best!,outName:item.file.name.replace(/\.[^.]+$/,"")+".jpg",status:best!.size<=bytes?t.done:t.small}:x));}catch{setItems(p=>p.map(x=>x.id===item.id?{...x,status:t.error}:x));}}setBusy(false);};const downloadAll=async()=>{const JSZip=(await import("jszip")).default,z=new JSZip();items.forEach(i=>{if(i.blob)z.file(i.outName||i.file.name,i.blob);});const b=await z.generateAsync({type:"blob"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="gorseller-sikistirilmis.zip";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};return <div className="workspace-card image-workspace"><label className="pdf-upload"><FilePlus2 size={26}/><strong>{t.upload}</strong><span>{t.hint}</span><input type="file" multiple accept="image/*,.zip,application/zip" onChange={e=>{if(e.target.files)void add(e.target.files);}}/></label><div className="pdf-settings"><label>{t.target} (MB)<input type="number" min=".2" step=".5" value={target} onChange={e=>setTarget(Number(e.target.value))}/></label><label className="image-check"><input type="checkbox" checked={force} onChange={e=>setForce(e.target.checked)}/>{t.force}</label></div>{items.map(i=><div className="pdf-file-row" key={i.id}><img src={i.url} alt="" width="42" height="42" style={{objectFit:"cover",borderRadius:6}}/><span>{i.file.name}<small style={{display:"block"}}>{fmt(i.file.size)}{i.blob?" → "+fmt(i.blob.size):""}</small></span><small>{i.status}</small>{i.blob?<button onClick={()=>{const u=URL.createObjectURL(i.blob!),a=document.createElement("a");a.href=u;a.download=i.outName||"image.jpg";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}} aria-label={t.download}><Download size={15}/></button>:null}<button onClick={()=>{URL.revokeObjectURL(i.url);setItems(p=>p.filter(x=>x.id!==i.id));}} aria-label={t.remove}><Trash2 size={15}/></button></div>)}<div className="pdf-actions"><button className="primary-button" disabled={!items.length||busy} onClick={process}>{busy?<><LoaderCircle className="spin" size={15}/>{t.wait}</>:t.start}</button><button className="primary-button" disabled={!items.some(i=>i.blob)} onClick={downloadAll}><FileArchive size={15}/>{t.zip}</button><button className="secondary-button" disabled={!items.length||busy} onClick={()=>{items.forEach(i=>URL.revokeObjectURL(i.url));setItems([]);}}>{t.clear}</button></div>{error?<p className="image-error">{error}</p>:null}<p className="calc-local-note">{t.local}</p></div>;}
+
+import { useEffect, useRef, useState } from "react";
+import { Download, FileArchive, FilePlus2, LoaderCircle, Trash2, XCircle } from "lucide-react";
+import {
+  FILE_LIMITS,
+  hasCommonImageSignature,
+  validateImageDimensions,
+  validateZipMetadata,
+} from "@/lib/file-validation";
+
+type Entry = {
+  id: string;
+  file: File;
+  url: string;
+  blob?: Blob;
+  outName?: string;
+  status: string;
+};
+type Props = { locale: "en" | "tr" | "ru" };
+
+const words = {
+  en: {
+    upload: "Drop images or a ZIP file here, or click to choose",
+    hint: "JPEG, PNG, WebP, GIF, BMP and ZIP archives. Animated GIFs use the first frame.",
+    target: "Target size",
+    force: "Process files already below the target",
+    start: "Start compression",
+    cancel: "Cancel processing",
+    zip: "Download all as ZIP",
+    clear: "Clear list",
+    wait: "Processing…",
+    pending: "Waiting",
+    done: "Done",
+    small: "Target not reached",
+    failed: "Could not process this image",
+    cancelled: "Cancelled",
+    download: "Download",
+    remove: "Remove",
+    local: "All processing happens in your browser. Files are never uploaded.",
+    error: "Could not read this file or ZIP archive. Check its format and size.",
+  },
+  tr: {
+    upload: "Görselleri veya ZIP dosyasını buraya bırak ya da seç",
+    hint: "JPEG, PNG, WebP, GIF, BMP ve ZIP arşivleri. Animasyonlu GIF'lerde ilk kare kullanılır.",
+    target: "Hedef boyut",
+    force: "Hedef boyutun altındaki dosyaları da işle",
+    start: "Sıkıştırmayı başlat",
+    cancel: "İşlemi iptal et",
+    zip: "Tümünü ZIP indir",
+    clear: "Listeyi temizle",
+    wait: "İşleniyor…",
+    pending: "Bekliyor",
+    done: "Tamamlandı",
+    small: "Hedef boyuta ulaşılamadı",
+    failed: "Görsel işlenemedi",
+    cancelled: "İptal edildi",
+    download: "İndir",
+    remove: "Kaldır",
+    local: "Tüm işlemler tarayıcında yapılır. Dosyalar sunucuya yüklenmez.",
+    error: "Dosya veya ZIP arşivi okunamadı. Formatını ve boyutunu kontrol et.",
+  },
+  ru: {
+    upload: "Перетащите изображения или ZIP-файл сюда либо нажмите для выбора",
+    hint: "JPEG, PNG, WebP, GIF, BMP и ZIP-архивы. Для GIF используется первый кадр.",
+    target: "Целевой размер",
+    force: "Обрабатывать файлы, которые уже меньше целевого размера",
+    start: "Начать сжатие",
+    cancel: "Отменить обработку",
+    zip: "Скачать всё в ZIP",
+    clear: "Очистить список",
+    wait: "Обработка…",
+    pending: "Ожидание",
+    done: "Готово",
+    small: "Целевой размер не достигнут",
+    failed: "Не удалось обработать изображение",
+    cancelled: "Отменено",
+    download: "Скачать",
+    remove: "Удалить",
+    local: "Вся обработка выполняется в браузере. Файлы никуда не загружаются.",
+    error: "Не удалось прочитать файл или ZIP-архив. Проверьте формат и размер.",
+  },
+};
+
+const fmt = (n: number) =>
+  n < 1048576 ? Math.round(n / 1024) + " KB" : (n / 1048576).toFixed(2) + " MB";
+const imageTypes = new Set(["image/jpeg", "image/png", "image/webp", "image/gif", "image/bmp"]);
+
+function safeName(value: string) {
+  return value.split(/[\\/]/).pop()?.replace(/[\u0000-\u001f]/g, "").trim() || "image.jpg";
+}
+
+async function decode(file: Blob) {
+  const bitmap = await createImageBitmap(file);
+  const valid = validateImageDimensions(bitmap.width, bitmap.height);
+  if (!valid.ok) {
+    bitmap.close();
+    throw new Error("image-pixels");
+  }
+  return bitmap;
+}
+
+async function encode(bitmap: ImageBitmap, scale: number, quality: number) {
+  const width = Math.max(1, Math.round(bitmap.width * scale));
+  const height = Math.max(1, Math.round(bitmap.height * scale));
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const context = canvas.getContext("2d");
+  if (!context) throw new Error("canvas");
+  context.fillStyle = "#fff";
+  context.fillRect(0, 0, width, height);
+  context.imageSmoothingQuality = "high";
+  context.drawImage(bitmap, 0, 0, width, height);
+  try {
+    return await new Promise<Blob>((resolve, reject) => {
+      canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("encode"))), "image/jpeg", quality);
+    });
+  } finally {
+    canvas.width = 0;
+    canvas.height = 0;
+  }
+}
+
+function downloadBlob(blob: Blob, filename: string) {
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = filename;
+  anchor.click();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+export function ImageCompressorWorkspace({ locale }: Props) {
+  const t = words[locale];
+  const [items, setItems] = useState<Entry[]>([]);
+  const itemsRef = useRef<Entry[]>([]);
+  const cancelRef = useRef(false);
+  const [target, setTarget] = useState(6);
+  const [force, setForce] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    itemsRef.current = items;
+  }, [items]);
+
+  useEffect(() => () => itemsRef.current.forEach((item) => URL.revokeObjectURL(item.url)), []);
+
+  const add = async (incoming: FileList | File[]) => {
+    setError("");
+    const pending: Entry[] = [];
+    let pendingBytes = items.reduce((sum, item) => sum + item.file.size, 0);
+    try {
+      for (const file of Array.from(incoming)) {
+        if (file.name.toLowerCase().endsWith(".zip")) {
+          if (file.size <= 0 || file.size > FILE_LIMITS.zipBytes) throw new Error("zip-size");
+          const JSZip = (await import("jszip")).default;
+          const archive = await JSZip.loadAsync(file);
+          const entries = Object.values(archive.files).filter((entry) => !entry.dir);
+          const expanded = entries.reduce(
+            (sum, entry) =>
+              sum + Number((entry as unknown as { _data?: { uncompressedSize?: number } })._data?.uncompressedSize ?? 0),
+            0,
+          );
+          if (!validateZipMetadata(file, entries.length, expanded).ok) throw new Error("zip-limits");
+          const images = entries.filter((entry) => /\.(jpe?g|png|webp|gif|bmp)$/i.test(entry.name));
+          if (images.length > FILE_LIMITS.zipImageEntries) throw new Error("zip-count");
+
+          for (const entry of images) {
+            const blob = await entry.async("blob");
+            if (blob.size <= 0 || blob.size > FILE_LIMITS.imageBytes || !(await hasCommonImageSignature(blob))) {
+              throw new Error("image-signature");
+            }
+            const bitmap = await decode(blob);
+            bitmap.close();
+            const fileName = safeName(entry.name);
+            const extracted = new File([blob], fileName, { type: blob.type });
+            pendingBytes += extracted.size;
+            pending.push({
+              id: crypto.randomUUID(),
+              file: extracted,
+              url: URL.createObjectURL(extracted),
+              status: t.pending,
+            });
+          }
+        } else {
+          if (!imageTypes.has(file.type) || file.size <= 0 || file.size > FILE_LIMITS.imageBytes) {
+            throw new Error("image-type");
+          }
+          if (!(await hasCommonImageSignature(file))) throw new Error("image-signature");
+          const bitmap = await decode(file);
+          bitmap.close();
+          pendingBytes += file.size;
+          pending.push({
+            id: crypto.randomUUID(),
+            file,
+            url: URL.createObjectURL(file),
+            status: t.pending,
+          });
+        }
+        if (items.length + pending.length > FILE_LIMITS.zipImageEntries || pendingBytes > FILE_LIMITS.zipExpandedBytes) {
+          throw new Error("queue-limits");
+        }
+      }
+      setItems((current) => [...current, ...pending]);
+    } catch {
+      pending.forEach((item) => URL.revokeObjectURL(item.url));
+      setError(t.error);
+    }
+  };
+
+  const updateStatus = (id: string, status: string, blob?: Blob, outName?: string) => {
+    setItems((current) =>
+      current.map((item) => (item.id === id ? { ...item, status, ...(blob ? { blob, outName } : {}) } : item)),
+    );
+  };
+
+  const process = async () => {
+    if (!items.length || busy) return;
+    cancelRef.current = false;
+    setBusy(true);
+    setError("");
+    const safeTarget = Number.isFinite(target) ? Math.min(100, Math.max(0.2, target)) : 6;
+    const targetBytes = safeTarget * 1048576;
+
+    try {
+      for (const item of items) {
+        if (cancelRef.current) break;
+        if (item.blob) continue;
+        updateStatus(item.id, t.wait);
+        let bitmap: ImageBitmap | null = null;
+        try {
+          if (item.file.size <= targetBytes && !force) {
+            updateStatus(item.id, t.done, item.file, item.file.name);
+            continue;
+          }
+          bitmap = await decode(item.file);
+          let scale = 1;
+          let best: Blob | null = null;
+
+          for (let attempt = 0; attempt < 7 && !best && !cancelRef.current; attempt++) {
+            let low = 0.3;
+            let high = 0.95;
+            let candidate: Blob | null = null;
+            for (let iteration = 0; iteration < 6 && !cancelRef.current; iteration++) {
+              const quality = (low + high) / 2;
+              const output = await encode(bitmap, scale, quality);
+              if (output.size <= targetBytes) {
+                candidate = output;
+                low = quality;
+              } else {
+                high = quality;
+              }
+            }
+            if (candidate) best = candidate;
+            else scale *= 0.8;
+          }
+
+          if (cancelRef.current) {
+            updateStatus(item.id, t.cancelled);
+          } else if (best) {
+            updateStatus(item.id, t.done, best, safeName(item.file.name).replace(/\.[^.]+$/, "") + ".jpg");
+          } else {
+            const smallest = await encode(bitmap, scale, 0.3);
+            updateStatus(
+              item.id,
+              t.small,
+              smallest,
+              safeName(item.file.name).replace(/\.[^.]+$/, "") + ".jpg",
+            );
+          }
+        } catch {
+          updateStatus(item.id, t.failed);
+        } finally {
+          bitmap?.close();
+        }
+      }
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const downloadAll = async () => {
+    const ready = items.filter((item) => item.blob);
+    if (!ready.length) return;
+    const JSZip = (await import("jszip")).default;
+    const archive = new JSZip();
+    ready.forEach((item, index) => {
+      const base = safeName(item.outName || item.file.name);
+      archive.file(`${String(index + 1).padStart(2, "0")}-${base}`, item.blob!);
+    });
+    const blob = await archive.generateAsync({ type: "blob" });
+    downloadBlob(blob, "ggtools-compressed-images.zip");
+  };
+
+  const removeItem = (id: string) => {
+    const item = items.find((entry) => entry.id === id);
+    if (item) URL.revokeObjectURL(item.url);
+    setItems((current) => current.filter((entry) => entry.id !== id));
+  };
+
+  const clear = () => {
+    cancelRef.current = true;
+    items.forEach((item) => URL.revokeObjectURL(item.url));
+    setItems([]);
+  };
+
+  return (
+    <div className="workspace-card image-workspace">
+      <label className="pdf-upload">
+        <FilePlus2 size={26} />
+        <strong>{t.upload}</strong>
+        <span>{t.hint}</span>
+        <input
+          type="file"
+          multiple
+          accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,.zip,application/zip"
+          disabled={busy}
+          onChange={(event) => {
+            if (event.target.files) void add(event.target.files);
+            event.currentTarget.value = "";
+          }}
+        />
+      </label>
+      <div className="pdf-settings">
+        <label>
+          {t.target} (MB)
+          <input
+            type="number"
+            min="0.2"
+            max="100"
+            step="0.5"
+            value={target}
+            disabled={busy}
+            onChange={(event) => setTarget(Number(event.target.value))}
+          />
+        </label>
+        <label className="image-check">
+          <input type="checkbox" checked={force} disabled={busy} onChange={(event) => setForce(event.target.checked)} />
+          {t.force}
+        </label>
+      </div>
+      {items.map((item) => (
+        <div className="pdf-file-row" key={item.id}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={item.url} alt="" width="42" height="42" style={{ objectFit: "cover", borderRadius: 6 }} />
+          <span>
+            {item.file.name}
+            <small style={{ display: "block" }}>
+              {fmt(item.file.size)}
+              {item.blob ? " → " + fmt(item.blob.size) : ""}
+            </small>
+          </span>
+          <small>{item.status}</small>
+          {item.blob ? (
+            <button type="button" onClick={() => downloadBlob(item.blob!, item.outName || "image.jpg")} aria-label={t.download}>
+              <Download size={15} />
+            </button>
+          ) : null}
+          <button type="button" disabled={busy} onClick={() => removeItem(item.id)} aria-label={t.remove}>
+            <Trash2 size={15} />
+          </button>
+        </div>
+      ))}
+      <div className="pdf-actions">
+        <button className="primary-button" disabled={!items.length || busy} onClick={() => void process()}>
+          {busy ? <><LoaderCircle className="spin" size={15} />{t.wait}</> : t.start}
+        </button>
+        {busy ? (
+          <button className="secondary-button" onClick={() => { cancelRef.current = true; }}>
+            <XCircle size={15} />{t.cancel}
+          </button>
+        ) : null}
+        <button className="primary-button" disabled={!items.some((item) => item.blob)} onClick={() => void downloadAll()}>
+          <FileArchive size={15} />{t.zip}
+        </button>
+        <button className="secondary-button" disabled={!items.length || busy} onClick={clear}>{t.clear}</button>
+      </div>
+      {error ? <p className="image-error" role="alert">{error}</p> : null}
+      <p className="calc-local-note">{t.local}</p>
+    </div>
+  );
+}

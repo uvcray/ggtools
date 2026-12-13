@@ -115,7 +115,7 @@ Before a commit is considered release-ready:
 4. Dependency audit passes at the configured severity.
 5. Production build passes.
 6. Representative browser workflows are manually verified before release.
-7. Mobile, keyboard and accessibility checks are completed for changed UI.
+8. Mobile, keyboard and accessibility checks are completed for changed UI.\n9. Use `docs/QA_CHECKLIST.md` to record real-file browser verification; do not treat CI as a substitute.
 
 CI uses Node.js 22, a committed npm lockfile and `npm ci` for deterministic dependency installation.
 

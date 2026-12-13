@@ -22,3 +22,17 @@ test("neutralizes spreadsheet formulas in exported CSV cells",()=>{
 test("quotes fields containing separators, quotes and line breaks",()=>{
   assert.equal(encodeCsv([["a","b,c",'say "hi"',"two\nlines"]],","),'a,"b,c","say ""hi""","two\nlines"');
 });
+
+test("rejects malformed quote placement instead of silently accepting it",()=>{
+  assert.throws(()=>parseCsv('name,note\nAda,hello"world'),/Unexpected quote/);
+  assert.throws(()=>parseCsv('name,note\nAda,"hello"x'),/Unexpected character/);
+});
+
+test("rejects CSV input above the parser safety limit",()=>{
+  assert.throws(()=>parseCsv("x".repeat(5*1024*1024+1)),/too large/);
+});
+
+test("rejects JSON arrays and objects above the converter limits",()=>{
+  assert.throws(()=>jsonToCsv(JSON.stringify(Array.from({length:100001},()=>({a:1}))),","),/row limit/);
+  assert.throws(()=>jsonToCsv(JSON.stringify([Object.fromEntries(Array.from({length:1001},(_,i)=>["c"+i,i]))]),","),/too many columns/);
+});
