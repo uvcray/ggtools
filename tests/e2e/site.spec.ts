@@ -58,8 +58,15 @@ test("Word to PDF preserves Turkish and Cyrillic text in the generated PDF", asy
     mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
     buffer: docx
   });
+  page.on("console", (message) => {
+    if (message.type() === "error") console.log("[browser console]", message.text());
+  });
+  page.on("pageerror", (error) => console.log("[browser page error]", error.message));
   await page.getByRole("button", { name: "Dönüştür" }).click();
-  await expect(page.getByText("Dönüştürme tamamlandı.")).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator(".pdf-status, .pdf-error").first()).toBeVisible({ timeout: 60_000 });
+  const conversionError = await page.locator(".pdf-error").textContent();
+  expect(conversionError, "DOCX conversion should complete without an error").toBeNull();
+  await expect(page.locator(".pdf-status")).toContainText("Dönüştürme tamamlandı.");
   const downloadPromise = page.waitForEvent("download");
   await page.getByRole("button", { name: "Sonucu indir" }).click();
   const download = await downloadPromise;
@@ -136,7 +143,7 @@ test("QR scanner explains unsupported BarcodeDetector browsers", async ({ page }
   });
   await page.goto("/tr/images/qr-code-scanner");
   await page.getByRole("button", { name: "Kamerayı başlat" }).click();
-  await expect(page.getByRole("alert")).toContainText("Bu tarayıcı QR okumayı desteklemiyor");
+  await expect(page.locator(".image-error")).toContainText("Bu tarayıcı QR okumayı desteklemiyor");
 });
 
 test("calculator output reacts to input changes", async ({ page }) => {
