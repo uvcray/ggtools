@@ -9,7 +9,7 @@ import { SiteFooter } from "@/components/site-footer";
 import "../globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://gunestools.vercel.app"),
+  metadataBase: new URL("https://raykit.online"),
   title: { default: "Raykit | Useful online tools", template: "%s | Raykit" },
   description: "Fast, privacy-conscious online tools for everyday digital work.",
   applicationName: "Raykit",
