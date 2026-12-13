@@ -11,7 +11,7 @@ const copy = {
 };
 
 function makeSlug(value: string, locale: "en" | "tr" | "ru") {
-  return value.toLocaleLowerCase(locale === "tr" ? "tr-TR" : "en-US").normalize("NFKD")
+  return value.toLocaleLowerCase(locale === "tr" ? "tr-TR" : locale === "ru" ? "ru-RU" : "en-US").normalize("NFKD")
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/ı/g, "i").replace(/ğ/g, "g").replace(/ü/g, "u")
     .replace(/ş/g, "s").replace(/ö/g, "o").replace(/ç/g, "c")
