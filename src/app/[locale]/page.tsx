@@ -10,7 +10,9 @@ const categoryHrefs:Record<string,string>={pdf:"/pdf",text:"/tools",calculators:
 export async function generateMetadata({params}:{params:Promise<{locale:string}>}):Promise<Metadata>{const {locale}=await params;const t=await getTranslations("Home");return pageMetadata(locale,"/",t("titleStart")+" "+t("titleAccent"),t("description"),["en","tr","es","ru"]);}
 export default async function HomePage({params}:{params:Promise<{locale:string}>}){
  const {locale}=await params;setRequestLocale(locale);const t=await getTranslations("Home");const c=await getTranslations("Categories");
+ const structuredData={"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"ggtools","url":"https://gunestools.vercel.app/","description":t("description")},{"@type":"Organization","name":"ggtools","url":"https://gunestools.vercel.app/"}]};
  return <>
+ <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(structuredData).replace(/</g,"\\u003c")}} />
  <section className="hero-section hero-v2">
   <div className="hero-grid" aria-hidden="true"/>
   <div className="hero-glow hero-glow-one"/><div className="hero-glow hero-glow-two"/>
