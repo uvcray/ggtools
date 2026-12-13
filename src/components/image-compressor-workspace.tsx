@@ -22,7 +22,7 @@ type Props = { locale: "en" | "tr" | "ru" };
 const words = {
   en: {
     upload: "Drop images or a ZIP file here, or click to choose",
-    hint: "JPEG, PNG, WebP, GIF, BMP and ZIP archives",
+    hint: "JPEG, PNG, WebP, GIF, BMP and ZIP archives. Animated GIFs use the first frame.",
     target: "Target size",
     force: "Process files already below the target",
     start: "Start compression",
@@ -33,6 +33,7 @@ const words = {
     pending: "Waiting",
     done: "Done",
     small: "Target not reached",
+    failed: "Could not process this image",
     cancelled: "Cancelled",
     download: "Download",
     remove: "Remove",
@@ -41,7 +42,7 @@ const words = {
   },
   tr: {
     upload: "Görselleri veya ZIP dosyasını buraya bırak ya da seç",
-    hint: "JPEG, PNG, WebP, GIF, BMP ve ZIP arşivleri",
+    hint: "JPEG, PNG, WebP, GIF, BMP ve ZIP arşivleri. Animasyonlu GIF'lerde ilk kare kullanılır.",
     target: "Hedef boyut",
     force: "Hedef boyutun altındaki dosyaları da işle",
     start: "Sıkıştırmayı başlat",
@@ -52,6 +53,7 @@ const words = {
     pending: "Bekliyor",
     done: "Tamamlandı",
     small: "Hedef boyuta ulaşılamadı",
+    failed: "Görsel işlenemedi",
     cancelled: "İptal edildi",
     download: "İndir",
     remove: "Kaldır",
@@ -60,7 +62,7 @@ const words = {
   },
   ru: {
     upload: "Перетащите изображения или ZIP-файл сюда либо нажмите для выбора",
-    hint: "JPEG, PNG, WebP, GIF, BMP и ZIP-архивы",
+    hint: "JPEG, PNG, WebP, GIF, BMP и ZIP-архивы. Для GIF используется первый кадр.",
     target: "Целевой размер",
     force: "Обрабатывать файлы, которые уже меньше целевого размера",
     start: "Начать сжатие",
@@ -71,6 +73,7 @@ const words = {
     pending: "Ожидание",
     done: "Готово",
     small: "Целевой размер не достигнут",
+    failed: "Не удалось обработать изображение",
     cancelled: "Отменено",
     download: "Скачать",
     remove: "Удалить",
@@ -268,7 +271,7 @@ export function ImageCompressorWorkspace({ locale }: Props) {
             );
           }
         } catch {
-          updateStatus(item.id, t.small);
+          updateStatus(item.id, t.failed);
         } finally {
           bitmap?.close();
         }
