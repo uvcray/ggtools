@@ -22,7 +22,7 @@ export function PdfToolWorkspace({slug,locale}:Props){
  const addFiles=(incoming:FileList|null)=>{
   if(!incoming)return;setError("");setStatus("");setResult(null);
   const list=Array.from(incoming);const next=[...files,...list];
-  if(next.length>MAX_FILES||next.some(f=>f.size>MAX_FILE)||next.reduce((n,f)=>n+f.size,0)>MAX_TOTAL){setError(t.errorSize);return;}
+  if(!validateFileCount(next,MAX_FILES,MAX_TOTAL).ok){setError(t.errorSize);return;}
   const allowed=list.every(f=>imageMode?["image/png","image/jpeg","image/webp"].includes(f.type)&&f.size<=FILE_LIMITS.imageBytes:validatePdfMetadata(f).ok);
   if(!allowed){setError(t.errorType);return;}
   setFiles(next);
