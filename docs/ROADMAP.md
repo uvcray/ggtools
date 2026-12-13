@@ -32,7 +32,8 @@
 - [ ] Gradually move category workspaces into feature-based modules.
 - [ ] Create shared file upload, processing status and download components.
 - [ ] Add common error types and localized error mapping.
-- [ ] Dynamically load heavy processing dependencies and move CPU-heavy work to Web Workers.
+- [x] Dynamically import heavy processing dependencies when the corresponding tool runs.
+- [ ] Move CPU-heavy processing to Web Workers where practical.
 
 ## Phase 3: Product experience
 
