@@ -1,4 +1,8 @@
 @import "tailwindcss";
+@import "@fontsource/noto-sans/400.css";
+@import "@fontsource/noto-sans/500.css";
+@import "@fontsource/noto-sans/600.css";
+@import "@fontsource/noto-sans/700.css";
 :root{--bg:#f7f9fc;--surface:#fff;--soft:#f1f4f9;--text:#111a2c;--muted:#68758b;--line:#e5eaf2;--blue:#b68b3c;--blue-soft:#f7f0df;--header:rgba(247,249,252,.84)}
 .dark{--bg:#090e19;--surface:#101827;--soft:#141f31;--text:#edf2fc;--muted:#98a6bc;--line:#202c40;--blue:#e0b75f;--blue-soft:#302819;--header:rgba(9,14,25,.84)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}
@@ -385,4 +389,62 @@ button,input,select,textarea{font-family:inherit}
 }
 @media(prefers-reduced-motion:reduce){
  .hero-search-enter{animation:none!important}
+}
+
+
+/* Raykit accessibility and responsive refinement */
+:root{
+  --blue:#805b27;
+  --blue-soft:#f3ecdf;
+  --muted:#656a73;
+  --line:#d5d1c8;
+  color-scheme:light;
+}
+.dark{
+  --blue:#dfc18d;
+  --blue-soft:#30291f;
+  --muted:#aeb6c3;
+  --line:#343c49;
+  color-scheme:dark;
+}
+body{font-family:"Noto Sans",ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select,textarea{font-family:inherit}
+.hero-copy-v2 h1 span{color:#805b27}
+.dark .hero-copy-v2 h1 span{color:#dfc18d}
+.hero-v2 .hero-glow-one,.hero-v2 .hero-glow-two{filter:blur(70px)}
+.accent-blue,.visual-card-link.accent-blue{--category-accent:#805b27;--category-tint:#f3ecdf}
+.accent-violet,.visual-card-link.accent-violet{--category-accent:#6550b8;--category-tint:#f0edfb}
+.accent-cyan,.visual-card-link.accent-cyan{--category-accent:#006b76;--category-tint:#e5f3f4}
+.accent-amber,.visual-card-link.accent-amber{--category-accent:#9a5b12;--category-tint:#f8efe2}
+.accent-pink,.visual-card-link.accent-pink{--category-accent:#a33c78;--category-tint:#f8eaf2}
+.accent-green,.visual-card-link.accent-green{--category-accent:#18734f;--category-tint:#e8f3ed}
+.dark .accent-blue,.dark .visual-card-link.accent-blue{--category-accent:#dfc18d;--category-tint:#30291f}
+.dark .accent-violet,.dark .visual-card-link.accent-violet{--category-accent:#b9a8ff;--category-tint:#29243d}
+.dark .accent-cyan,.dark .visual-card-link.accent-cyan{--category-accent:#67d1dc;--category-tint:#183238}
+.dark .accent-amber,.dark .visual-card-link.accent-amber{--category-accent:#f0b35f;--category-tint:#392c1c}
+.dark .accent-pink,.dark .visual-card-link.accent-pink{--category-accent:#ed9bc9;--category-tint:#382437}
+.dark .accent-green,.dark .visual-card-link.accent-green{--category-accent:#72d4a6;--category-tint:#1c332a}
+.visual-card-link .visual-icon,.category-icon{background:var(--category-tint,var(--blue-soft));color:var(--category-accent,var(--blue))}
+.visual-card-link::before{background:var(--category-accent,var(--blue))}
+.visual-card-link .visual-card-arrow{color:var(--category-accent,var(--blue))}
+.category-card:hover{border-color:color-mix(in srgb,var(--category-accent,var(--blue)) 55%,var(--line))}
+.category-card .category-icon{background:var(--category-tint,var(--blue-soft));color:var(--category-accent,var(--blue))}
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.theme-toggle,.language-switch-button{width:44px;height:44px;min-width:44px;min-height:44px}
+.nav-link-discover{min-height:44px}
+.primary-button,.text-button,.mode-button{min-height:44px}
+.primary-button{padding:10px 16px;font-size:14px}
+@media(max-width:720px){
+  .desktop-nav{display:flex;gap:0;margin:0 12px 0 auto}
+  .nav-link-home{display:none}
+  .nav-link-discover{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:9px;font-size:12px}
+  .header-actions{gap:7px}
+}
+@media(max-width:390px){
+  .header-inner{padding-left:12px;padding-right:12px}
+  .nav-link-discover{padding:0 8px;font-size:11px}
+  .header-actions{gap:4px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-v2 .hero-glow-one,.hero-v2 .hero-glow-two{filter:none}
 }

@@ -1,6 +1,15 @@
 "use client";
 import { ThemeProvider as NextThemesProvider } from "next-themes";
 import type { ComponentProps } from "react";
-export function ThemeProvider(props:ComponentProps<typeof NextThemesProvider>) {
-  return <NextThemesProvider attribute="class" defaultTheme="dark" enableSystem={false} storageKey="ggtools-theme-v2" {...props} />;
+
+export function ThemeProvider(props: ComponentProps<typeof NextThemesProvider>) {
+  return (
+    <NextThemesProvider
+      attribute="class"
+      defaultTheme="system"
+      enableSystem
+      storageKey="raykit-theme-v1"
+      {...props}
+    />
+  );
 }
