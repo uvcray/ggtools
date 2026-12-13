@@ -17,7 +17,16 @@ const groups = [
   ["developer", developerTools],
 ];
 
-function escapeHtml(value) {\n  return value.replaceAll("&", "&amp;").replaceAll("\\u0027", "&#x27;").replaceAll("\\u0022", "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");\n}\n\nasync function readExportedRoute(locale, route) {
+function escapeHtml(value) {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("'", "&#x27;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
+}
+
+async function readExportedRoute(locale, route) {
   const candidates = route
     ? [
         path.join(outputDirectory, locale, `${route}.html`),
