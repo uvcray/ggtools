@@ -64,8 +64,7 @@ test("Word to PDF preserves Turkish and Cyrillic text in the generated PDF", asy
   page.on("pageerror", (error) => console.log("[browser page error]", error.message));
   await page.getByRole("button", { name: "Dönüştür" }).click();
   await expect(page.locator(".pdf-status, .pdf-error").first()).toBeVisible({ timeout: 60_000 });
-  const conversionError = await page.locator(".pdf-error").textContent();
-  expect(conversionError, "DOCX conversion should complete without an error").toBeNull();
+  expect(await page.locator(".pdf-error").count(), "DOCX conversion should not show an error").toBe(0);
   await expect(page.locator(".pdf-status")).toContainText("Dönüştürme tamamlandı.");
   const downloadPromise = page.waitForEvent("download");
   await page.getByRole("button", { name: "Sonucu indir" }).click();
