@@ -26,5 +26,5 @@ export default async function PdfToolPage({params}:{params:Promise<{locale:strin
    : slug==="pdf-compressor"
     ? <PdfCompressorWorkspace locale={lang}/>
     : <PdfToolWorkspace slug={slug} locale={lang}/>;
- return <><ToolStructuredData name={tool.title[lang]} description={tool.description[lang]} locale={locale} path={"/pdf/"+slug} category="UtilitiesApplication" /><section className="tool-page section-wrap"><Link href="/pdf" className="back-link"><ArrowLeft size={15}/>{t("back")}</Link><div className="tool-page-heading"><span className="section-eyebrow">{t("category")}</span><h1>{tool.title[lang]}</h1><p>{tool.description[lang]}</p><div className="local-badge"><CheckCircle2 size={14}/>{t("localBadge")}</div></div>{workspace}</section>;
+ return <><ToolStructuredData name={tool.title[lang]} description={tool.description[lang]} locale={locale} path={"/pdf/"+slug} category="UtilitiesApplication" /><section className="tool-page section-wrap"><Link href="/pdf" className="back-link"><ArrowLeft size={15}/>{t("back")}</Link><div className="tool-page-heading"><span className="section-eyebrow">{t("category")}</span><h1>{tool.title[lang]}</h1><p>{tool.description[lang]}</p><div className="local-badge"><CheckCircle2 size={14}/>{t("localBadge")}</div></div>{workspace}</section></>;
 }
