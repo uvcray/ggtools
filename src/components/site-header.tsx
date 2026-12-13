@@ -5,7 +5,6 @@ import { ThemeToggle } from "./theme-toggle";
 const languages=[
  {code:"en",flag:"🇬🇧",name:"English"},
  {code:"tr",flag:"🇹🇷",name:"Türkçe"},
- {code:"es",flag:"🇪🇸",name:"Español"},
  {code:"ru",flag:"🇷🇺",name:"Русский"}
 ] as const;
 export function SiteHeader() {
