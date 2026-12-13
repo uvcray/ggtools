@@ -56,7 +56,7 @@ npm run lint
 npm run build
 ```
 
-GitHub Actions runs the dependency audit, calculator tests, typecheck, lint and production build. The npm lockfile is committed and CI uses `npm ci` for reproducible dependency installation.
+GitHub Actions runs the dependency audit, unit tests, typecheck, lint and production build. Automated tests cover calculator logic, the 40-tool inventory, file-validation boundaries and CSV parsing. The npm lockfile is committed and CI uses `npm ci` for reproducible dependency installation.\n\nManual browser testing is tracked separately in [`docs/QA_CHECKLIST.md`](docs/QA_CHECKLIST.md). CI success does not mean that every file workflow has been manually verified.
 
 ## Privacy and file handling
 
@@ -91,7 +91,7 @@ GitHub Actions runs the dependency audit, calculator tests, typecheck, lint and 
 
 - `docs/PRD.md`: product requirements and scope
 - `docs/ARCHITECTURE.md`: technical architecture
-- `docs/ROADMAP.md`: implementation priorities
+- `docs/ROADMAP.md`: implementation priorities\n- `docs/QA_CHECKLIST.md`: manual test scenarios and release sign-off
 
 ## Brand and domain
 
