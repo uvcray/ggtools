@@ -21,7 +21,7 @@ export function ToolSearch(){
   const router=useRouter();
   const [query,setQuery]=useState("");
   const [open,setOpen]=useState(false);
-  const [activeIndex,setActiveIndex]=useState(-1);
+  const [activeIndex,setActiveIndex]=useState(0);
   const wrapperRef=useRef<HTMLDivElement>(null);
   const inputRef=useRef<HTMLInputElement>(null);
   const listId="tool-search-results";
@@ -58,11 +58,11 @@ export function ToolSearch(){
     };
   },[]);
 
-  useEffect(()=>setActiveIndex(results.length?0:-1),[results]);
+  const effectiveActiveIndex=results.length?Math.min(activeIndex,results.length-1):-1;
 
   const selectResult=()=>{
-    if(activeIndex<0||!results[activeIndex])return;
-    router.push(results[activeIndex].href);
+    if(effectiveActiveIndex<0||!results[effectiveActiveIndex])return;
+    router.push(results[effectiveActiveIndex].href);
     setOpen(false);setQuery("");setActiveIndex(-1);
   };
 
@@ -76,10 +76,10 @@ export function ToolSearch(){
         aria-autocomplete="list"
         aria-expanded={open&&Boolean(query.trim())}
         aria-controls={listId}
-        aria-activedescendant={open&&activeIndex>=0? `tool-search-option-${activeIndex}`:undefined}
+        aria-activedescendant={open&&effectiveActiveIndex>=0? `tool-search-option-${effectiveActiveIndex}`:undefined}
         placeholder={t("searchPlaceholder")}
         value={query}
-        onChange={event=>{setQuery(event.target.value);setOpen(true);}}
+        onChange={event=>{setQuery(event.target.value);setActiveIndex(0);setOpen(true);}}
         onFocus={()=>setOpen(true)}
         onKeyDown={event=>{
           if(event.key==="Escape"){setOpen(false);setActiveIndex(-1);}
@@ -94,11 +94,11 @@ export function ToolSearch(){
     {open&&query.trim()?<div className="search-results" id={listId} role="listbox" aria-label={t("searchPlaceholder")}>
       {results.length?results.map((tool,index)=><Link
         href={tool.href}
-        className={`search-result${index===activeIndex?" search-result-active":""}`}
+        className={`search-result${index===effectiveActiveIndex?" search-result-active":""}`}
         key={tool.slug}
         id={`tool-search-option-${index}`}
         role="option"
-        aria-selected={index===activeIndex}
+        aria-selected={index===effectiveActiveIndex}
         onMouseEnter={()=>setActiveIndex(index)}
         onClick={()=>{setOpen(false);setQuery("");setActiveIndex(-1);}}
       >
