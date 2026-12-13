@@ -1,6 +1,6 @@
-# ggtools Product Requirements
+# Raykit Product Requirements
 
-**Product:** ggtools  
+**Product:** Raykit  
 **Status:** Active MVP  
 **Markets:** Türkiye and global  
 **Supported UI and tool locales:** Turkish, English and Russian  
@@ -8,7 +8,7 @@
 
 ## 1. Product vision
 
-ggtools is a collection of focused browser-based utilities that help people complete everyday digital tasks quickly, accurately and with minimal friction.
+Raykit is a collection of focused browser-based utilities that help people complete everyday digital tasks quickly, accurately and with minimal friction.
 
 The primary job to be done is: “Help me complete this small task safely, without installing software or creating an account.”
 
@@ -32,16 +32,16 @@ The primary job to be done is: “Help me complete this small task safely, witho
 
 ## 4. Current tool scope
 
-The current application contains **47 tools** in five categories. The registries in `src/config/*-tools.ts` are the source of truth; category counts are derived from registry lengths.
+The current application contains **40 tools** in five categories. The registries in `src/config/*-tools.ts` are the source of truth; category counts are derived from registry lengths.
 
 | Category | Count |
 |---|---:|
 | PDF & Documents | 11 |
 | Images | 7 |
-| Text | 10 |
+| Text | 3 |
 | Calculators | 11 |
 | Developer Tools | 8 |
-| **Total** | **47** |
+| **Total** | **40** |
 
 ## 5. Functional requirements
 
