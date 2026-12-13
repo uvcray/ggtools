@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  FILE_LIMITS, validateFileCount, validatePdfMetadata, validatePdfPageCount,
+  FILE_LIMITS, validateFileCount, validatePdfMetadata, hasPdfSignature, validatePdfPageCount,
   validateImageDimensions, validateZipMetadata
 } from "./file-validation.ts";
 
@@ -21,7 +21,7 @@ test("file collections enforce count and aggregate size limits", () => {
   assert.equal(validateFileCount([file("a.pdf", FILE_LIMITS.totalBytes)]).reason, "too-large");
 });
 
-test("PDF page counts reject empty, invalid and excessive documents", () => {
+test("PDF signature is checked from the initial file bytes", async () => {\n  assert.equal(await hasPdfSignature(new Blob(["%PDF-1.7\\nbody"])), true);\n  assert.equal(await hasPdfSignature(new Blob(["not a PDF"])), false);\n});\n\ntest("PDF page counts reject empty, invalid and excessive documents", () => {
   assert.deepEqual(validatePdfPageCount(1), { ok: true });
   assert.equal(validatePdfPageCount(0).reason, "empty");
   assert.equal(validatePdfPageCount(501).reason, "too-many-pages");
