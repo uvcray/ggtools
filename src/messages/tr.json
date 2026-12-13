@@ -37,7 +37,6 @@
     "image": "Görsel Araçları",
     "text": "Metin Araçları",
     "calculators": "Hesap Makineleri",
-    "generators": "Oluşturucular",
     "developer": "Geliştirici Araçları"
   },
   "ToolPage": {
@@ -60,12 +59,11 @@
     "backHome": "Ana sayfaya dön",
     "eyebrow": "ARAÇ KUTUSU",
     "title": "Tüm araçları keşfet",
-    "description": "Altı kategorideki 40 kullanıma hazır araca göz at.",
+    "description": "Beş kategorideki 40 kullanıma hazır araca göz at.",
     "text": "Metin araçları",
     "calculators": "Hesap makineleri",
     "images": "Görsel araçları",
     "pdf": "PDF ve belge araçları",
-    "generators": "Oluşturucular",
     "developer": "Geliştirici araçları"
   },
   "ImagePage": {
@@ -84,20 +82,12 @@
     "description": "PDF belgelerini sunucuya yüklemeden birleştir, böl, döndür ve dönüştür.",
     "localBadge": "PDF dosyaları tarayıcında yerel olarak işlenir"
   },
-  "GeneratorPage": {
-    "backHome": "Ana sayfaya dön",
-    "back": "Oluşturuculara dön",
-    "category": "OLUŞTURUCULAR",
-    "title": "Oluşturucular",
-    "description": "Tarayıcında kullanışlı kodlar ve kimlikler oluştur.",
-    "localBadge": "Tarayıcında yerel olarak oluşturulur"
-  },
   "DeveloperPage": {
     "backHome": "Ana sayfaya dön",
     "back": "Geliştirici araçlarına dön",
     "category": "GELİŞTİRİCİ ARAÇLARI",
     "title": "Geliştirici araçları",
-    "description": "Hafif, tarayıcı tabanlı araçlarla verileri biçimlendir ve kodla.",
+    "description": "Verileri biçimlendir, kodla ve geliştirici iş akışları için araçlar kullan.",
     "localBadge": "Veriler tarayıcında yerel olarak işlenir"
   },
   "Legal": {
