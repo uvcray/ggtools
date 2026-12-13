@@ -3,6 +3,7 @@ export function pageMetadata(locale:string,path:string,title:string,description:
   const indexable = locales.includes(locale);
   return {
     title, description,
+    metadataBase: new URL("https://gunestools.vercel.app"),
     alternates: {
       canonical,
       languages: {
