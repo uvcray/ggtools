@@ -6,9 +6,7 @@ const languages=[
  {code:"en",flag:"🇬🇧",name:"English"},
  {code:"tr",flag:"🇹🇷",name:"Türkçe"},
  {code:"es",flag:"🇪🇸",name:"Español"},
- {code:"ar",flag:"🇸🇦",name:"العربية"},
- {code:"ru",flag:"🇷🇺",name:"Русский"},
- {code:"fr",flag:"🇫🇷",name:"Français"}
+ {code:"ru",flag:"🇷🇺",name:"Русский"}
 ] as const;
 export function SiteHeader() {
  const t=useTranslations("Navigation");
