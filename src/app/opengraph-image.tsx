@@ -13,7 +13,7 @@ export default function OpenGraphImage() {
         <div style={{ fontSize: "42px", fontWeight: 700 }}>ggtools</div>
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: "18px", maxWidth: "900px" }}>
-        <div style={{ fontSize: "68px", lineHeight: 1.08, fontWeight: 750 }}>Useful tools.<br/>Less busywork.</div>
+        <div style={{ display: "flex", fontSize: "68px", lineHeight: 1.08, fontWeight: 750 }}>Useful tools.<br/>Less busywork.</div>
         <div style={{ fontSize: "28px", color: "#a7b3c7" }}>Private, practical utilities that run in your browser.</div>
       </div>
       <div style={{ display: "flex", fontSize: "22px", color: "#7dd3fc" }}>PDF · Images · Calculators · Developer tools</div>
