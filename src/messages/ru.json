@@ -1,8 +1,7 @@
 {
   "Navigation": {
     "home": "Главная",
-    "allTools": "Все инструменты",
-    "chooseLanguage": "Языки"
+    "allTools": "Все инструменты"
   },
   "Home": {
     "eyebrow": "Более простой способ решать задачи",
