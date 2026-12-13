@@ -3,7 +3,7 @@ export function pageMetadata(locale:string,path:string,title:string,description:
   const indexable = locales.includes(locale);
   return {
     title, description,
-    metadataBase: new URL("https://gunestools.vercel.app"),
+    metadataBase: new URL("https://raykit.online"),
     alternates: {
       canonical,
       languages: {
@@ -11,7 +11,7 @@ export function pageMetadata(locale:string,path:string,title:string,description:
         "x-default": `/en${path}`
       }
     },
-    openGraph: { type: "website" as const, siteName: "ggtools", title, description, url: canonical, locale, images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "ggtools browser-based tools" }] },
+    openGraph: { type: "website" as const, siteName: "Raykit", title, description, url: canonical, locale, images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Raykit browser-based tools" }] },
     twitter: { card: "summary_large_image" as const, title, description, images: ["/opengraph-image"] },
     robots: indexable ? { index: true, follow: true } : { index: false, follow: true }
   };
