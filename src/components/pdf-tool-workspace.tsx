@@ -51,9 +51,20 @@ export function PdfToolWorkspace({slug,locale}:Props){
    }else if(slug==="pdf-to-image"){
     if(files.length!==1)throw new Error("files");const bytes=new Uint8Array(await files[0].arrayBuffer());if(!isPdf(bytes))throw new Error("format");
     const pdfjs=await import("pdfjs-dist/legacy/build/pdf.mjs");pdfjs.GlobalWorkerOptions.workerSrc=new URL("pdfjs-dist/legacy/build/pdf.worker.min.mjs",import.meta.url).toString();const pdf=await pdfjs.getDocument({data:bytes}).promise;
-    if(pdf.numPages>FILE_LIMITS.renderedPdfPages)throw new Error("pages");const JSZip=(await import("jszip")).default;const zip=new JSZip();
-    for(let pageNo=1;pageNo<=pdf.numPages;pageNo++){if(cancelRef.current)throw new Error("cancelled");const page=await pdf.getPage(pageNo);const viewport=page.getViewport({scale:1.5});if(viewport.width*viewport.height>40_000_000)throw new Error("pages");const canvas=document.createElement("canvas");canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);const ctx=canvas.getContext("2d");if(!ctx)throw new Error("canvas");await page.render({canvasContext:ctx,viewport}).promise;const mime=format==="png"?"image/png":"image/jpeg";const image=await canvasBlob(canvas,mime,quality/100);zip.file(`page-${pageNo}.${format}`,image);canvas.width=0;canvas.height=0;page.cleanup();}
-    await pdf.destroy();blob=await zip.generateAsync({type:"blob"});filename=`pdf-pages-${format}.zip`;
+    if(pdf.numPages>FILE_LIMITS.renderedPdfPages){await pdf.destroy();throw new Error("pages");}
+    const JSZip=(await import("jszip")).default;const zip=new JSZip();
+    try{
+     for(let pageNo=1;pageNo<=pdf.numPages;pageNo++){
+      if(cancelRef.current)throw new Error("cancelled");
+      const page=await pdf.getPage(pageNo);const viewport=page.getViewport({scale:1.5});
+      if(viewport.width*viewport.height>40_000_000){page.cleanup();throw new Error("pages");}
+      const canvas=document.createElement("canvas");canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
+      try{const ctx=canvas.getContext("2d");if(!ctx)throw new Error("canvas");await page.render({canvasContext:ctx,viewport}).promise;const mime=format==="png"?"image/png":"image/jpeg";const image=await canvasBlob(canvas,mime,quality/100);zip.file(`page-${pageNo}.${format}`,image);}
+      finally{canvas.width=0;canvas.height=0;page.cleanup();}
+     }
+    }finally{await pdf.destroy();}
+    if(cancelRef.current)throw new Error("cancelled");
+    blob=await zip.generateAsync({type:"blob"});filename=`pdf-pages-${format}.zip`;
    }else if(slug==="image-to-pdf"){
     const doc=await PDFDocument.create();
     for(const file of files){if(cancelRef.current)throw new Error("cancelled");let bytes=new Uint8Array(await file.arrayBuffer());let image;
