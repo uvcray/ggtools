@@ -66,7 +66,7 @@ The current implementation groups multiple tools into category workspaces. This 
 
 The five category registries in `src/config/*-tools.ts` define tool slugs, localized titles and descriptions. QR, password and UUID generators are part of the developer-tools registry. Category counts are derived from those registries in `src/config/categories.ts`.
 
-Current inventory: **47 tools** across PDF & Documents (11), Images (7), Text (10), Calculators (11) and Developer Tools (8).
+Current inventory: **40 tools** across PDF & Documents (11), Images (7), Text (3) and Developer Tools (8), plus Calculators (11).
 
 ## Rendering and execution
 

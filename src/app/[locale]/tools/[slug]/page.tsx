@@ -6,7 +6,6 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getTextTool, textTools } from "@/config/text-tools";
 import { TextToolWorkspace } from "@/components/text-tool-workspace";
-import { MarkdownEditorWorkspace } from "@/components/markdown-editor-workspace";
 
 export const dynamic = "force-static";
 export function generateStaticParams() {
@@ -26,6 +25,6 @@ export default async function TextToolPage({params}:{params:Promise<{locale:stri
   return <section className="tool-page section-wrap">
     <Link href="/tools/text" className="back-link"><ArrowLeft size={15}/>{t("back")}</Link>
     <div className="tool-page-heading"><span className="section-eyebrow">{t("category")}</span><h1>{tool.title[safeLocale]}</h1><p>{tool.description[safeLocale]}</p><div className="local-badge"><CheckCircle2 size={14}/>{t("localBadge")}</div></div>
-    {slug==="markdown-editor"?<MarkdownEditorWorkspace locale={safeLocale}/>:<TextToolWorkspace slug={slug} locale={safeLocale}/>}
+    <TextToolWorkspace slug={slug} locale={safeLocale}/>
   </section>;
 }

@@ -12,13 +12,13 @@ A privacy-first collection of useful tools that process user inputs locally in t
 
 ## Current tool inventory
 
-The application currently contains **47 tools across five categories**.
+The application currently contains **40 tools across five categories**.
 
 | Category | Count | Tools |
 |---|---:|---|
 | PDF & Documents | 11 | PDF Merger, PDF Splitter, PDF Compressor, PDF Editor, PDF to Word, PDF to Excel, Word to PDF, Excel to PDF, PDF Rotate, PDF to Image, Image to PDF |
 | Images | 7 | Image Compressor, Image Resizer, Image Converter, Image Cropper, PSD & AI Viewer, Color Picker, QR Code Scanner |
-| Text | 10 | Word Counter, Case Converter, Text Diff, Remove Extra Spaces, Duplicate Line Remover, Slug Generator, Markdown Editor, Find & Replace, Line Sorter, Text Reverser |
+| Text | 3 | Word Counter, Case Converter, Text Diff |
 | Calculators | 11 | Percentage, Discount, VAT, Tip, Date Difference, Compound Interest, Unit Converter, Age, Loan, Business Days, Time Duration |
 | Developer Tools | 8 | JSON Formatter, Base64 Encoder/Decoder, URL Encoder/Decoder, CSV to JSON, JSON to CSV, QR Code Generator, Password Generator, UUID Generator |
 
