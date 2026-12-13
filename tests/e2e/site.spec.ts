@@ -1,4 +1,7 @@
 import { expect, test } from "@playwright/test";
+import { Document, Packer, Paragraph } from "docx";
+import { PDFDocument } from "pdf-lib";
+import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
 
 test("localized home pages render with the correct document language", async ({ page }) => {
   for (const locale of ["tr", "en", "ru"]) {
@@ -24,13 +27,116 @@ test("tool detail pages expose localized metadata and structured data", async ({
   expect(structuredData).toContain("SoftwareApplication");
 });
 
+test("production security headers are served and the page has no CSP violations", async ({ page }) => {
+  await page.addInitScript(() => {
+    (window as Window & { __cspViolations?: string[] }).__cspViolations = [];
+    window.addEventListener("securitypolicyviolation", (event) => {
+      (window as Window & { __cspViolations?: string[] }).__cspViolations?.push(
+        event.violatedDirective + ": " + event.blockedURI
+      );
+    });
+  });
+  const response = await page.goto("/tr/");
+  expect(response).not.toBeNull();
+  const headers = response!.headers();
+  expect(headers["content-security-policy"]).toContain("default-src 'self'");
+  expect(headers["x-content-type-options"]).toBe("nosniff");
+  expect(headers["x-frame-options"]).toBe("DENY");
+  expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin");
+  await page.waitForLoadState("networkidle");
+  const violations = await page.evaluate(() => (window as Window & { __cspViolations?: string[] }).__cspViolations ?? []);
+  expect(violations, violations.join("\\n")).toEqual([]);
+});
+
+test("Word to PDF preserves Turkish and Cyrillic text in the generated PDF", async ({ page }) => {
+  const expected = "Merhaba ğüşİıöç Привет";
+  const document = new Document({ sections: [{ children: [new Paragraph(expected)] }] });
+  const docx = await Packer.toBuffer(document);
+  await page.goto("/tr/pdf/word-to-pdf");
+  await page.locator('input[type="file"]').setInputFiles({
+    name: "unicode-check.docx",
+    mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    buffer: docx
+  });
+  await page.getByRole("button", { name: "Dönüştür" }).click();
+  await expect(page.getByText("Dönüştürme tamamlandı.")).toBeVisible({ timeout: 30_000 });
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Sonucu indir" }).click();
+  const download = await downloadPromise;
+  const stream = await download.createReadStream();
+  expect(stream).not.toBeNull();
+  const chunks: Buffer[] = [];
+  for await (const chunk of stream!) chunks.push(Buffer.from(chunk));
+  const pdf = await getDocument({ data: new Uint8Array(Buffer.concat(chunks)), useSystemFonts: true }).promise;
+  try {
+    const extracted: string[] = [];
+    for (let index = 1; index <= pdf.numPages; index++) {
+      const pageContent = await (await pdf.getPage(index)).getTextContent();
+      extracted.push(...pageContent.items.map((item) => "str" in item ? item.str : ""));
+    }
+    expect(extracted.join("")).toContain(expected);
+  } finally {
+    await pdf.destroy();
+  }
+});
+
+test("PDF merger combines two generated PDFs into a two-page download", async ({ page }) => {
+  const makePdf = async (label: string) => {
+    const pdf = await PDFDocument.create();
+    pdf.addPage([300, 300]).drawText(label);
+    return Buffer.from(await pdf.save());
+  };
+  await page.goto("/tr/pdf/pdf-merger");
+  await page.locator('input[type="file"]').setInputFiles([
+    { name: "first.pdf", mimeType: "application/pdf", buffer: await makePdf("First page") },
+    { name: "second.pdf", mimeType: "application/pdf", buffer: await makePdf("Second page") }
+  ]);
+  await page.getByRole("button", { name: "Dosyaları işle" }).click();
+  await expect(page.getByText("Sonucun hazır")).toBeVisible({ timeout: 30_000 });
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Sonucu indir" }).click();
+  const download = await downloadPromise;
+  const stream = await download.createReadStream();
+  expect(stream).not.toBeNull();
+  const chunks: Buffer[] = [];
+  for await (const chunk of stream!) chunks.push(Buffer.from(chunk));
+  const merged = await PDFDocument.load(Buffer.concat(chunks));
+  expect(merged.getPageCount()).toBe(2);
+});
+
+test("CSV to JSON converts data and downloads valid JSON", async ({ page }) => {
+  await page.goto("/tr/developer/csv-to-json");
+  await page.getByRole("textbox", { name: "Girdi" }).fill("name,city\\nAda,Istanbul");
+  await page.getByRole("button", { name: "Dönüştür" }).click();
+  await expect(page.locator(".csv-output")).toContainText('"name": "Ada"');
+  await expect(page.locator(".csv-output")).toContainText('"city": "Istanbul"');
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "İndir" }).click();
+  const download = await downloadPromise;
+  const stream = await download.createReadStream();
+  expect(stream).not.toBeNull();
+  const chunks: Buffer[] = [];
+  for await (const chunk of stream!) chunks.push(Buffer.from(chunk));
+  const json = JSON.parse(Buffer.concat(chunks).toString("utf8"));
+  expect(json).toEqual([{ name: "Ada", city: "Istanbul" }]);
+});
+
 test("QR generation returns an image without leaving the browser", async ({ page }) => {
   await page.goto("/tr/developer/qr-code-generator");
   await page.locator("textarea").fill("https://raykit.online");
   await page.locator("button.primary-button").click();
   const preview = page.locator("img.qr-preview");
   await expect(preview).toBeVisible();
-  await expect(preview).toHaveAttribute("src", /^data:image\/(svg\+xml|png)/);
+  await expect(preview).toHaveAttribute("src", /^data:image\\/(svg\\+xml|png)/);
+});
+
+test("QR scanner explains unsupported BarcodeDetector browsers", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, "BarcodeDetector", { configurable: true, value: undefined });
+  });
+  await page.goto("/tr/images/qr-code-scanner");
+  await page.getByRole("button", { name: "Kamerayı başlat" }).click();
+  await expect(page.getByRole("alert")).toContainText("Bu tarayıcı QR okumayı desteklemiyor");
 });
 
 test("calculator output reacts to input changes", async ({ page }) => {
