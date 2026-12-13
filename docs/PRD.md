@@ -4,7 +4,7 @@
 **Status:** Active MVP  
 **Markets:** Türkiye and global  
 **Complete tool UI locales:** Turkish and English  
-**Additional locale routes:** Spanish, Arabic, Russian and French, pending complete tool translations
+**Additional locale routes:** Spanish, Arabic, Russian and French; tool detail pages remain non-indexable until their translations are complete.
 
 ## 1. Product vision
 
@@ -32,17 +32,17 @@ The primary job to be done is: “Help me complete this small task safely, witho
 
 ## 4. Current tool scope
 
-The current application contains 48 tools in six categories. The source of truth is the registries in `src/config/*-tools.ts`.
+The current application contains **40 tools** in six categories. The registries in `src/config/*-tools.ts` are the source of truth; category counts are derived from registry lengths.
 
 | Category | Count |
 |---|---:|
 | PDF & Documents | 11 |
-| Images | 8 |
-| Text | 10 |
+| Images | 7 |
+| Text | 3 |
 | Calculators | 11 |
 | Generators | 3 |
 | Developer | 5 |
-| **Total** | **48** |
+| **Total** | **40** |
 
 ## 5. Functional requirements
 
@@ -91,7 +91,7 @@ Every tool should have:
 
 ## 6. Known product limitations
 
-- PDF-to-Word and PDF-to-Excel extract text and do not guarantee original layout or table structure.
+- PDF-to-Word and PDF-to-Excel extract text; they do not guarantee original layout or table structure.
 - Word-to-PDF and Excel-to-PDF are text-oriented conversions and may not preserve source formatting.
 - PDF compression only recompresses eligible embedded images; not every PDF will shrink.
 - QR live scanning depends on browser support for the Barcode Detection API.
