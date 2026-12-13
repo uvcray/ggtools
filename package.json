@@ -9,7 +9,10 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-strip-types --test src/lib/*.test.mjs",
-    "smoke:static": "node --experimental-strip-types scripts/smoke-static-export.mjs"
+    "smoke:static": "node --experimental-strip-types scripts/smoke-static-export.mjs",
+    "test:e2e": "playwright test",
+    "security:audit": "node scripts/security-audit.mjs",
+    "i18n:check": "node scripts/check-translations.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
