@@ -102,5 +102,10 @@
     "termsBody": "ggtools, mevcut olduğu ölçüde sunulur. Araçları kullanışlı ve doğru tutmak için çalışırız ancak kesintisiz erişim veya hatasız sonuç garantisi vermeyiz.\\n\\nOluşturulan dosyaları, hesaplamaları, dönüşümleri ve diğer çıktıları kullanmadan önce kontrol etmek senin sorumluluğundadır. Hesap makineleri genel tahminler sunar; profesyonel finans, vergi veya hukuk danışmanlığı değildir.\\n\\nHizmeti yasa dışı faaliyetlerde kullanma, başkalarının haklarını ihlal etme veya web sitesinin çalışmasını bozmaya çalışma.\\n\\nAraçlar ve özellikler değiştirilebilir veya kaldırılabilir. Yürürlükteki mevzuatın izin verdiği ölçüde ggtools, hizmetin kullanımından doğan dolaylı veya sonuçsal zararlardan sorumlu değildir.\\n\\nBu koşullar başlangıç niteliğinde bir ürün metnidir ve ticari lansman öncesinde yetkin bir hukuk uzmanı tarafından incelenmelidir.",
     "backHome": "Ana sayfa",
     "lastUpdated": "Son güncelleme: 12 Aralık 2026"
+  },
+  "NotFound": {
+    "title": "Araç bulunamadı",
+    "description": "Bu araç henüz mevcut değil.",
+    "link": "Metin araçlarına göz at"
   }
 }
