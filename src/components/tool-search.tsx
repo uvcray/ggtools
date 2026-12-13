@@ -88,7 +88,6 @@ export function ToolSearch(){
           else if(event.key==="Enter"&&open){event.preventDefault();selectResult();}
         }}
       />
-      <kbd aria-hidden="true">⌘ K</kbd>
     </div>
     <p className="search-hint">{t("searchHint")}</p>
     {open&&query.trim()?<div className="search-results" id={listId} role="listbox" aria-label={t("searchPlaceholder")}>
