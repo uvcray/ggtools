@@ -6,5 +6,5 @@ export async function generateMetadata({params}:{params:Promise<{locale:string}>
 export default async function LegalPage({params}:{params:Promise<{locale:string}>}){
  const {locale}=await params;setRequestLocale(locale);const t=await getTranslations("Legal");
  const title=t("termsTitle");const intro=t("termsIntro");const body=t("termsBody");
- return <section className="tool-page section-wrap legal-page"><Link href="/" className="back-link">{t("backHome")}</Link><div className="tool-page-heading"><span className="section-eyebrow">GGTOOLS</span><h1>{title}</h1><p>{intro}</p></div><article className="legal-content"><p>{body}</p></article><p className="legal-updated">{t("lastUpdated")}</p></section>;
+ return <section className="tool-page section-wrap legal-page"><Link href="/" className="back-link">{t("backHome")}</Link><div className="tool-page-heading"><span className="section-eyebrow">GGTOOLS</span><h1>{title}</h1><p>{intro}</p></div><article className="legal-content">{body.split(/\n{2,}/).map((paragraph,index)=><p key={index}>{paragraph}</p>)}</article><p className="legal-updated">{t("lastUpdated")}</p></section>;
 }
