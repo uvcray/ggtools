@@ -88,7 +88,7 @@ Current inventory: **40 tools** across PDF & Documents (11), Images (7), Text (3
 
 Supported locale routes are en, tr and ru. Every active page, tool title, description and workspace interface must use the selected locale. Spanish routes and message resources have been removed.
 
-The root HTML element must carry the active locale in `lang`; Arabic uses RTL direction. Locale switching should preserve equivalent routes only when the target page exists.
+The root HTML element must carry the active locale in `lang`. Locale switching should preserve equivalent routes only when the target page exists.
 
 ## SEO
 
