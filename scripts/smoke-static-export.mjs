@@ -17,7 +17,7 @@ const groups = [
   ["developer", developerTools],
 ];
 
-async function readExportedRoute(locale, route) {
+function escapeHtml(value) {\n  return value.replaceAll("&", "&amp;").replaceAll("\\u0027", "&#x27;").replaceAll("\\u0022", "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");\n}\n\nasync function readExportedRoute(locale, route) {
   const candidates = route
     ? [
         path.join(outputDirectory, locale, `${route}.html`),
@@ -42,7 +42,7 @@ for (const locale of locales) {
       const html = await readExportedRoute(locale, `${prefix}/${tool.slug}`);
       assert.match(html, new RegExp(`<html[^>]*lang=["']${locale}["']`), `Wrong document language: /${locale}/${prefix}/${tool.slug}`);
       assert.match(html, /<title>[^<]+<\/title>/, `Missing page title: /${locale}/${prefix}/${tool.slug}`);
-      assert.ok(html.includes(tool.title[locale].replaceAll("&", "&amp;")), `Missing localized tool title: /${locale}/${prefix}/${tool.slug}`);
+      assert.ok(html.includes(escapeHtml(tool.title[locale])), `Missing localized tool title: /${locale}/${prefix}/${tool.slug}`);
       checkedRoutes++;
     }
   }
