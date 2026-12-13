@@ -5,9 +5,9 @@ import { ShieldCheck,UserRoundCheck,Zap } from "lucide-react";
 import { categories } from "@/config/categories";
 import { Link } from "@/i18n/navigation";
 
-const categoryHrefs:Record<string,string>={pdf:"/pdf",text:"/tools/text",calculators:"/calculators",image:"/images",generators:"/generators",developer:"/developer"};
+const categoryHrefs:Record<string,string>={pdf:"/pdf",text:"/tools",calculators:"/calculators",image:"/images",generators:"/generators",developer:"/developer"};
 
-export async function generateMetadata({params}:{params:Promise<{locale:string}>}):Promise<Metadata>{const {locale}=await params;const t=await getTranslations("Home");return pageMetadata(locale,"/",t("titleStart")+" "+t("titleAccent"),t("description"),["en","tr","es","ar","ru","fr"]);}
+export async function generateMetadata({params}:{params:Promise<{locale:string}>}):Promise<Metadata>{const {locale}=await params;const t=await getTranslations("Home");return pageMetadata(locale,"/",t("titleStart")+" "+t("titleAccent"),t("description"),["en","tr","es","ru"]);}
 export default async function HomePage({params}:{params:Promise<{locale:string}>}){
  const {locale}=await params;setRequestLocale(locale);const t=await getTranslations("Home");const c=await getTranslations("Categories");
  return <>
