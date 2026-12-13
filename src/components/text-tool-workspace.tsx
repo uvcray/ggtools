@@ -3,14 +3,15 @@
 import { useMemo, useState } from "react";
 import { Copy, RotateCcw } from "lucide-react";
 
-type Props = { slug: string; locale: "en" | "tr" };
+type Props = { slug: string; locale: "en" | "tr" | "ru" };
 const copy = {
   en: { input: "Input text", output: "Result", placeholder: "Type or paste your text here…", second: "Second text", secondPlaceholder: "Paste the text to compare…", copy: "Copy result", copied: "Copied", clear: "Clear", changed: "Changed lines are highlighted below.", empty: "Your result will appear here.", slugHint: "Use the result in page URLs, filenames or content management systems." },
-  tr: { input: "Giriş metni", output: "Sonuç", placeholder: "Metnini buraya yaz veya yapıştır…", second: "İkinci metin", secondPlaceholder: "Karşılaştırmak istediğin metni yapıştır…", copy: "Sonucu kopyala", copied: "Kopyalandı", clear: "Temizle", changed: "Değişen satırlar aşağıda vurgulanır.", empty: "Sonuç burada görünecek.", slugHint: "Sonucu sayfa URL'lerinde, dosya adlarında veya içerik yönetim sistemlerinde kullan." }
+  tr: { input: "Giriş metni", output: "Sonuç", placeholder: "Metnini buraya yaz veya yapıştır…", second: "İkinci metin", secondPlaceholder: "Karşılaştırmak istediğin metni yapıştır…", copy: "Sonucu kopyala", copied: "Kopyalandı", clear: "Temizle", changed: "Değişen satırlar aşağıda vurgulanır.", empty: "Sonuç burada görünecek.", slugHint: "Sonucu sayfa URL'lerinde, dosya adlarında veya içerik yönetim sistemlerinde kullan." },
+   ru: { input:"Исходный текст", output:"Результат", placeholder:"Введите или вставьте текст…", second:"Второй текст", secondPlaceholder:"Вставьте текст для сравнения…", copy:"Скопировать результат", copied:"Скопировано", clear:"Очистить", changed:"Изменённые строки выделены ниже.", empty:"Здесь появится результат.", slugHint:"Используйте результат в URL страниц, именах файлов или системах управления контентом." }
 };
 
-function makeSlug(value: string, locale: "en" | "tr") {
-  return value.toLocaleLowerCase(locale === "tr" ? "tr-TR" : "en-US").normalize("NFKD")
+function makeSlug(value: string, locale: "en" | "tr" | "ru") {
+  return value.toLocaleLowerCase(locale === "tr" ? "tr-TR" : locale === "ru" ? "ru-RU" : "en-US").normalize("NFKD")
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/ı/g, "i").replace(/ğ/g, "g").replace(/ü/g, "u")
     .replace(/ş/g, "s").replace(/ö/g, "o").replace(/ç/g, "c")

@@ -12,7 +12,7 @@
 - JSZip for ZIP input/output
 - ExcelJS Community, docx and Mammoth for document conversions
 - Lucide icons
-- Vercel deployment target
+- Vercel static hosting target
 
 Supabase and server-side file processing are intentionally deferred. Do not add an account or backend dependency until a concrete product requirement justifies it.
 
@@ -27,7 +27,6 @@ src/
       calculators/
       images/
       pdf/
-      generators/
       developer/
       about/
       privacy/
@@ -46,21 +45,18 @@ src/
     calculator-tools.ts
     image-tools.ts
     pdf-tools.ts
-    generator-tools.ts
     developer-tools.ts
   i18n/
     routing.ts
     request.ts
     navigation.ts
   lib/
+    file-validation.ts
     seo.ts
   messages/
     en.json
     tr.json
-    es.json
-    ar.json
     ru.json
-    fr.json
   types/
 ```
 
@@ -68,9 +64,9 @@ The current implementation groups multiple tools into category workspaces. This 
 
 ## Tool inventory
 
-The six files in `src/config/*-tools.ts` define tool slugs, localized titles and descriptions. The category counts in `src/config/categories.ts` must match those registries. Avoid duplicating tool counts in UI copy; derive totals from the registries where practical.
+The five category registries in `src/config/*-tools.ts` define tool slugs, localized titles and descriptions. QR, password and UUID generators are part of the developer-tools registry. Category counts are derived from those registries in `src/config/categories.ts`.
 
-Current inventory: 48 tools across PDF & Documents (11), Images (8), Text (10), Calculators (11), Generators (3) and Developer (5).
+Current inventory: **40 tools** across PDF & Documents (11), Images (7), Text (3), Calculators (11) and Developer Tools (8).
 
 ## Rendering and execution
 
@@ -79,15 +75,15 @@ Current inventory: 48 tools across PDF & Documents (11), Images (8), Text (10), 
 - Dynamically import large processing libraries only when the corresponding tool runs.
 - Move CPU-heavy work to Web Workers where practical.
 - Keep file bytes in browser memory; do not upload files to application routes by default.
-- Validate file size, format and content before processing.
+- Apply shared file, PDF page, image pixel and ZIP expansion limits before expensive processing.
 - Revoke Blob URLs and release object references when no longer needed.
 - Handle cancellation, malformed files and browser capability gaps explicitly.
 
 ## Localization and routing
 
-Supported locale routes are en, tr, es, ar, ru and fr. Tool-level copy is currently complete only in English and Turkish. Until each localized page is genuinely translated, keep incomplete tool pages noindex and exclude them from hreflang and sitemap entries.
+Supported locale routes are en, tr and ru. Every active page, tool title, description and workspace interface must use the selected locale. Spanish routes and message resources have been removed.
 
-The root HTML element must carry the active locale in `lang`; Arabic uses RTL direction. Locale switching should preserve equivalent routes only when the target page exists.
+The root HTML element must carry the active locale in `lang`. Locale switching should preserve equivalent routes only when the target page exists.
 
 ## SEO
 
@@ -101,24 +97,27 @@ The root HTML element must carry the active locale in `lang`; Arabic uses RTL di
 ## Privacy and file security
 
 - Do not transmit local file contents, passwords, private text or raw JSON to analytics or logs.
-- Validate extension, MIME type, file signature, size and relevant page/pixel limits.
-- Treat all uploaded files as untrusted input.
+- Treat all uploaded files and archive entries as untrusted input.
+- Validate size, format, PDF signature, page count, image pixel dimensions and ZIP expansion metadata before processing where supported.
+- Do not trust file extensions or MIME types as proof of content.
 - Never execute uploaded content.
 - Handle encrypted, corrupt and unsupported files with clear errors.
 - Keep privacy disclosures aligned with actual implementation and hosting infrastructure.
+- Vercel response headers include a baseline Content Security Policy, HSTS, clickjacking protection, MIME sniffing protection and a restrictive permissions policy. CSP allowances must be reviewed when new third-party scripts or assets are introduced.
 
 ## Quality gates
 
 Before a commit is considered release-ready:
 
-1. `npm run typecheck` passes.
-2. `npm run lint` passes.
-3. Automated unit tests cover core transformations and calculations.
-4. Production build passes.
-5. Representative browser workflows are manually verified before release.
-6. Mobile, keyboard and accessibility checks are completed for changed UI.
+1. `npm run test` passes.
+2. `npm run typecheck` passes.
+3. `npm run lint` passes.
+4. Dependency audit passes at the configured severity.
+5. Production build passes.
+6. Representative browser workflows are manually verified before release.
+7. Mobile, keyboard and accessibility checks are completed for changed UI.
 
-CI should run deterministic dependency installation from a committed lockfile. Until a lockfile is committed, dependency resolution is not fully reproducible.
+CI uses Node.js 22, a committed npm lockfile and `npm ci` for deterministic dependency installation.
 
 ## Dependency policy
 

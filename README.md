@@ -5,14 +5,14 @@ A privacy-first collection of useful tools that process user inputs locally in t
 ## Product direction
 
 - Markets: Türkiye and global
-- Primary tool languages: Turkish and English
-- Additional interface locales: Spanish and Russian
+- Supported interface and tool languages: Turkish, English and Russian
+- Spanish has been removed
 - Themes: light and dark
 - Core principle: no accounts, no application backend, no uploads of user inputs.
 
 ## Current tool inventory
 
-The application currently contains **40 tools across six categories**.
+The application currently contains **40 tools across five categories**.
 
 | Category | Count | Tools |
 |---|---:|---|
@@ -20,10 +20,9 @@ The application currently contains **40 tools across six categories**.
 | Images | 7 | Image Compressor, Image Resizer, Image Converter, Image Cropper, PSD & AI Viewer, Color Picker, QR Code Scanner |
 | Text | 3 | Text Diff, Slug Generator, Markdown Editor |
 | Calculators | 11 | Percentage, Discount, VAT, Tip, Date Difference, Compound Interest, Unit Converter, Age, Loan, Business Days, Time Duration |
-| Generators | 3 | QR Code, Password, UUID |
-| Developer | 5 | JSON Formatter, Base64 Encoder/Decoder, URL Encoder/Decoder, CSV to JSON, JSON to CSV |
+| Developer Tools | 8 | JSON Formatter, Base64 Encoder/Decoder, URL Encoder/Decoder, CSV to JSON, JSON to CSV, QR Code Generator, Password Generator, UUID Generator |
 
-The tool registries in `src/config/*-tools.ts` are the source of truth for tool slugs, titles and descriptions.
+The tool registries in `src/config/*-tools.ts` are the source of truth for tool slugs, titles and descriptions. The product has five categories: PDF, Images, Text, Calculators and Developer Tools.
 
 ## Architecture and technology
 
@@ -76,7 +75,7 @@ GitHub Actions runs the dependency audit, calculator tests, typecheck, lint and 
 - Illustrator AI preview depends on a PDF-compatible embedded preview.
 - GIF input in the image workspace is handled as a still image, not as an animated sequence.
 - Text Diff currently uses positional line comparison rather than a full semantic diff algorithm.
-- Tool detail pages are currently available in English and Turkish; Spanish and Russian are not included in the tool-detail sitemap until complete translations are available.
+- All public pages and tool interfaces are localized in English, Turkish and Russian. Spanish routes and translation resources have been removed.
 
 ## Development principles
 

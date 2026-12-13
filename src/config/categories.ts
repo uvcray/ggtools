@@ -1,10 +1,16 @@
-import { FileText, Image as ImageIcon, Calculator, WandSparkles, Code2, type LucideIcon } from "lucide-react";
-export type Category = { id:"pdf"|"image"|"text"|"calculators"|"generators"|"developer"; count:number; icon:LucideIcon; accent:string };
+import { FileText, Image as ImageIcon, Calculator, Code2, type LucideIcon } from "lucide-react";
+import { pdfTools } from "./pdf-tools";
+import { imageTools } from "./image-tools";
+import { textTools } from "./text-tools";
+import { calculatorTools } from "./calculator-tools";
+import { developerTools } from "./developer-tools";
+
+export type Category = { id:"pdf"|"image"|"text"|"calculators"|"developer"; count:number; icon:LucideIcon; accent:string };
 export const categories:Category[]=[
-{id:"pdf",count:11,icon:FileText,accent:"blue"},
-{id:"image",count:7,icon:ImageIcon,accent:"violet"},
-{id:"text",count:3,icon:FileText,accent:"cyan"},
-{id:"calculators",count:11,icon:Calculator,accent:"amber"},
-{id:"generators",count:3,icon:WandSparkles,accent:"pink"},
-{id:"developer",count:5,icon:Code2,accent:"green"}
+  {id:"pdf",count:pdfTools.length,icon:FileText,accent:"blue"},
+  {id:"image",count:imageTools.length,icon:ImageIcon,accent:"violet"},
+  {id:"text",count:textTools.length,icon:FileText,accent:"cyan"},
+  {id:"calculators",count:calculatorTools.length,icon:Calculator,accent:"amber"},
+  {id:"developer",count:developerTools.length,icon:Code2,accent:"green"}
 ];
+export const totalToolCount = categories.reduce((sum,category)=>sum+category.count,0);

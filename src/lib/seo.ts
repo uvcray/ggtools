@@ -1,4 +1,4 @@
-export function pageMetadata(locale:string,path:string,title:string,description:string,locales:string[] = ["en","tr"]) {
+export function pageMetadata(locale:string,path:string,title:string,description:string,locales:string[] = ["en","tr","ru"]) {
   const canonical = `/${locale}${path}`;
   const indexable = locales.includes(locale);
   return {

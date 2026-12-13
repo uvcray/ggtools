@@ -10,11 +10,11 @@ import { MarkdownEditorWorkspace } from "@/components/markdown-editor-workspace"
 
 export const dynamic = "force-static";
 export function generateStaticParams() {
-  return ["en","tr"].flatMap((locale) => textTools.map((tool) => ({ locale, slug: tool.slug })));
+  return ["en","tr","ru"].flatMap((locale) => textTools.map((tool) => ({ locale, slug: tool.slug })));
 }
 export async function generateMetadata({params}:{params:Promise<{locale:string;slug:string}>}):Promise<Metadata> {
   const {locale,slug}=await params; const tool=getTextTool(slug); if(!tool) return {};
-  const lang=locale==="tr"?"tr":"en";
+  const lang=locale==="tr"?"tr":locale==="ru"?"ru":"en";
   return pageMetadata(locale,`/tools/${slug}`,tool.title[lang],tool.description[lang]);
 }
 export default async function TextToolPage({params}:{params:Promise<{locale:string;slug:string}>}) {
@@ -22,7 +22,7 @@ export default async function TextToolPage({params}:{params:Promise<{locale:stri
   if(!tool) notFound();
   setRequestLocale(locale);
   const t=await getTranslations("ToolPage");
-  const safeLocale=locale==="tr"?"tr":"en";
+  const safeLocale=locale==="tr"?"tr":locale==="ru"?"ru":"en";
   return <section className="tool-page section-wrap">
     <Link href="/tools/text" className="back-link"><ArrowLeft size={15}/>{t("back")}</Link>
     <div className="tool-page-heading"><span className="section-eyebrow">{t("category")}</span><h1>{tool.title[safeLocale]}</h1><p>{tool.description[safeLocale]}</p><div className="local-badge"><CheckCircle2 size={14}/>{t("localBadge")}</div></div>

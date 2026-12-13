@@ -37,7 +37,6 @@
     "image": "Image Tools",
     "text": "Text Tools",
     "calculators": "Calculators",
-    "generators": "Generators",
     "developer": "Developer Tools"
   },
   "ToolPage": {
@@ -60,12 +59,11 @@
     "backHome": "Back to home",
     "eyebrow": "THE TOOLBOX",
     "title": "Explore all tools",
-    "description": "Browse all 40 available tools across six categories.",
+    "description": "Browse all 40 available tools across five categories.",
     "text": "Text tools",
     "calculators": "Calculators",
     "images": "Image tools",
     "pdf": "PDF & document tools",
-    "generators": "Generators",
     "developer": "Developer tools"
   },
   "ImagePage": {
@@ -84,20 +82,12 @@
     "description": "Merge, split, rotate and convert PDF documents without uploading them.",
     "localBadge": "PDFs are processed locally in your browser"
   },
-  "GeneratorPage": {
-    "backHome": "Back to home",
-    "back": "Back to generators",
-    "category": "GENERATORS",
-    "title": "Generators",
-    "description": "Create useful codes and identifiers directly in your browser.",
-    "localBadge": "Generated locally in your browser"
-  },
   "DeveloperPage": {
     "backHome": "Back to home",
     "back": "Back to developer tools",
     "category": "DEVELOPER TOOLS",
     "title": "Developer tools",
-    "description": "Format and encode data with lightweight browser-based utilities.",
+    "description": "Format, encode and generate developer data with lightweight browser-based utilities.",
     "localBadge": "Data is processed locally in your browser"
   },
   "Legal": {
@@ -112,5 +102,10 @@
     "termsBody": "ggtools is provided on an as-available basis. We work to keep tools useful and accurate, but do not guarantee uninterrupted availability or error-free results.\\n\\nYou are responsible for checking generated files, calculations, conversions and other outputs before using them. Calculators provide general estimates and are not professional financial, tax or legal advice.\\n\\nDo not use the service for unlawful activity, infringe others' rights, or attempt to disrupt the website.\\n\\nTools and features may change or be withdrawn. To the extent permitted by applicable law, ggtools is not liable for indirect or consequential losses arising from use of the service.\\n\\nThese terms are an initial product notice and should be reviewed by a qualified legal professional before commercial launch.",
     "backHome": "Home",
     "lastUpdated": "Last updated: 12 December 2026"
+  },
+  "NotFound": {
+    "title": "Tool not found",
+    "description": "This tool does not exist yet.",
+    "link": "Browse text tools"
   }
 }
