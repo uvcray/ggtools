@@ -9,7 +9,11 @@ const required = [
   ["x-frame-options", "DENY"],
   ["referrer-policy", "strict-origin-when-cross-origin"],
   ["strict-transport-security", "max-age=31536000"],
-  ["content-security-policy", "default-src 'self'"]
+  ["content-security-policy", "default-src 'self'"],
+  ["permissions-policy", "camera=(self)"],
+  ["cross-origin-opener-policy", "same-origin"],
+  ["cross-origin-resource-policy", "same-origin"],
+  ["origin-agent-cluster", "?1"]
 ];
 const errors = [];
 
