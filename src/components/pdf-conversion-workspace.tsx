@@ -140,7 +140,10 @@ export function PdfConversionWorkspace({slug,locale}:Props){
         }));
         const pdf=await PDFDocument.create();
         pdf.registerFontkit(fontkit);
-        const embeddedFonts=await Promise.all(fontAssets.map(bytes=>pdf.embedFont(bytes,{subset:true})));
+        // pdf-lib/fontkit 1.1.1 can throw "Index out of range" while subsetting WOFF2
+        // fonts containing non-ASCII glyphs. Embed the full small font files to preserve
+        // Turkish and Cyrillic text reliably.
+        const embeddedFonts=await Promise.all(fontAssets.map(bytes=>pdf.embedFont(bytes,{subset:false})));
         const fontSets=fontAssets.map((bytes,index)=>({
           font:embeddedFonts[index],
           characters:new Set<number>(fontkit.create(bytes).characterSet)
