@@ -22,5 +22,5 @@ export default async function LocaleLayout({ children, params }: Readonly<{child
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const messages = await getMessages();
-  return <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} suppressHydrationWarning><body><NextIntlClientProvider messages={messages}><ThemeProvider><SiteHeader /><main>{children}</main><SiteFooter /></ThemeProvider></NextIntlClientProvider></body></html>;
+  return <html lang={locale} suppressHydrationWarning><body><NextIntlClientProvider messages={messages}><ThemeProvider><SiteHeader /><main>{children}</main><SiteFooter /></ThemeProvider></NextIntlClientProvider></body></html>;
 }
