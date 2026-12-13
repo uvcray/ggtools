@@ -11,7 +11,7 @@ const categoryHrefs:Record<string,string>={pdf:"/pdf",text:"/tools/text",calcula
 export async function generateMetadata({params}:{params:Promise<{locale:string}>}):Promise<Metadata>{const {locale}=await params;const t=await getTranslations("Home");return pageMetadata(locale,"/",t("titleStart")+" "+t("titleAccent"),t("description"),["en","tr","ru"]);}
 export default async function HomePage({params}:{params:Promise<{locale:string}>}){
  const {locale}=await params;setRequestLocale(locale);const t=await getTranslations("Home");const c=await getTranslations("Categories");
- const structuredData={"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Raykit","url":"https://gunestools.vercel.app/","description":t("description")},{"@type":"Organization","name":"Raykit","url":"https://gunestools.vercel.app/"}]};
+ const structuredData={"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Raykit","url":"https://raykit.online/","description":t("description")},{"@type":"Organization","name":"Raykit","url":"https://raykit.online/"}]};
  return <>
  <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(structuredData).replace(/</g,"\\u003c")}} />
  <section className="hero-section hero-v2">
