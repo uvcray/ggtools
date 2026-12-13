@@ -17,13 +17,10 @@ const headerRules = deploymentConfig.headers ?? [];
 function headersForPath(pathname) {
   const headers = {};
   for (const rule of headerRules) {
-    const pattern = new RegExp("^" + rule.source
-      .split("(.*)")
-      .map((part) => part.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\    const pattern = "^" + rule.source
-      .replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&")
-      .replace(/\\\\\(\\\\\.\\\\\*\\\\\)/g, ".*") + "$";"))
-      .join(".*") + "$");
-    if (!pattern.test(pathname)) continue;
+    const matches = rule.source === "/(.*)"
+      ? /^\/.*$/.test(pathname)
+      : new RegExp("^" + rule.source.replaceAll("*", ".*") + "$").test(pathname);
+    if (!matches) continue;
     for (const header of rule.headers ?? []) headers[header.key.toLowerCase()] = header.value;
   }
   return headers;
@@ -60,5 +57,5 @@ createServer(async (request, response) => {
     response.end("Bad request");
   }
 }).listen(port, "127.0.0.1", () => {
-  process.stdout.write("Static test server listening on http://127.0.0.1:" + port + "\\n");
+  process.stdout.write("Static test server listening on http://127.0.0.1:" + port + "\n");
 });
