@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { Copy, RotateCcw } from "lucide-react";
 
-type Props = { slug: "text-diff" | "slug-generator"; locale: "en" | "tr" };
+type Props = { slug: string; locale: "en" | "tr" };
 const copy = {
   en: { input: "Input text", output: "Result", placeholder: "Type or paste your text here…", second: "Second text", secondPlaceholder: "Paste the text to compare…", copy: "Copy result", copied: "Copied", clear: "Clear", changed: "Changed lines are highlighted below.", empty: "Your result will appear here.", slugHint: "Use the result in page URLs, filenames or content management systems." },
   tr: { input: "Giriş metni", output: "Sonuç", placeholder: "Metnini buraya yaz veya yapıştır…", second: "İkinci metin", secondPlaceholder: "Karşılaştırmak istediğin metni yapıştır…", copy: "Sonucu kopyala", copied: "Kopyalandı", clear: "Temizle", changed: "Değişen satırlar aşağıda vurgulanır.", empty: "Sonuç burada görünecek.", slugHint: "Sonucu sayfa URL'lerinde, dosya adlarında veya içerik yönetim sistemlerinde kullan." }
