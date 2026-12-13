@@ -17,7 +17,7 @@ export function ThemeToggle() {
 
   const current = resolvedTheme ?? theme;
   const next = current === "dark" ? "light" : "dark";
-  const currentLabel = locale === "tr" ? (current === "dark" ? "koyu" : "açık") : locale === "ru" ? (current === "dark" ? "тёмная" : "светлая") : theme;
+  const currentLabel = locale === "tr" ? (current === "dark" ? "koyu" : "açık") : locale === "ru" ? (current === "dark" ? "тёмная" : "светлая") : current;
   const nextLabel = locale === "tr" ? (next === "dark" ? "koyu" : "açık") : locale === "ru" ? (next === "dark" ? "тёмная" : "светлая") : next;
   const Icon = current === "dark" ? Moon : Sun;
   return (
