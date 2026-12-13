@@ -106,6 +106,6 @@
   "NotFound": {
     "title": "Tool not found",
     "description": "This tool does not exist yet.",
-    "link": "Browse text tools"
+    "link": "Browse all tools"
   }
 }
