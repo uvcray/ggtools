@@ -288,3 +288,5 @@
 /* Global keyboard focus and reduced-motion support */
 :where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+.brand-logo-image{display:block;object-fit:contain}.raykit-brand{gap:0}.core-logo{display:block;width:86px;height:54px;object-fit:contain}
