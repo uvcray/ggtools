@@ -2,8 +2,8 @@ export type DiffRow = { kind: "same" | "added" | "removed"; text: string };
 
 /** Myers shortest-edit-script diff, preserving unchanged lines after insertions/deletions. */
 export function diffLines(leftText: string, rightText: string): DiffRow[] {
-  const left = leftText.split("\n");
-  const right = rightText.split("\n");
+  const left = leftText === "" ? [] : leftText.split("\n");
+  const right = rightText === "" ? [] : rightText.split("\n");
   const n = left.length;
   const m = right.length;
   const max = n + m;
