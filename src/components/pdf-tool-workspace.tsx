@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { FILE_LIMITS, validateFileCount, validatePdfMetadata, hasPdfSignature, validatePdfPageCount, validateImageDimensions } from "@/lib/file-validation";
 import { Download, FilePlus2, FileText, LoaderCircle, Trash2 } from "lucide-react";
 
 type Props={slug:string;locale:"en"|"tr"};
@@ -8,7 +9,7 @@ const copy={
  en:{choose:"Choose files",pdfHint:"PDF files, up to 50 MB each. Maximum 20 files.",imageHint:"PNG, JPEG or WebP images. Maximum 20 files.",addMore:"Add more files",run:"Process files",working:"Processing…",download:"Download result",remove:"Remove",pages:"Pages",pageLimit:"PDF rendering is limited to 30 pages per file.",splitHint:"Each page will become a separate PDF inside a ZIP archive.",rotate:"Rotation",left:"Rotate 90° left",right:"Rotate 90° right",compressHint:"This performs lossless structural optimization. Image-heavy PDFs may show little or no size reduction.",format:"Image format",png:"PNG",jpeg:"JPEG",quality:"JPEG quality",input:"Selected files",result:"Your result is ready",local:"Files are processed locally in your browser. They are not uploaded.",errorType:"One or more files have an unsupported or invalid format.",errorSize:"File size or file count exceeds the supported limit.",errorPassword:"This PDF may be encrypted or password protected. Remove the password and try again.",errorProcess:"Could not process these files. The PDF may be damaged, unsupported or contain restricted content.",empty:"Select files to get started.",total:"Total size",before:"Original size",after:"Result size",saved:"Size change",selectPdf:"Select PDF files",selectImages:"Select image files",pdf:"PDF",images:"Images"},
  tr:{choose:"Dosya seç",pdfHint:"PDF dosyaları, her biri en fazla 50 MB. En fazla 20 dosya.",imageHint:"PNG, JPEG veya WebP görseller. En fazla 20 dosya.",addMore:"Dosya ekle",run:"Dosyaları işle",working:"İşleniyor…",download:"Sonucu indir",remove:"Kaldır",pages:"Sayfa",pageLimit:"PDF görüntüleme dosya başına 30 sayfayla sınırlıdır.",splitHint:"Her sayfa ZIP arşivinde ayrı bir PDF dosyası olarak hazırlanır.",rotate:"Döndürme",left:"Sola 90° döndür",right:"Sağa 90° döndür",compressHint:"Kayıpsız yapısal optimizasyon uygular. Görsel ağırlıklı PDF'lerde boyut azalması sınırlı olabilir veya hiç olmayabilir.",format:"Görsel formatı",png:"PNG",jpeg:"JPEG",quality:"JPEG kalitesi",input:"Seçilen dosyalar",result:"Sonucun hazır",local:"Dosyaların tarayıcında yerel olarak işlenir. Sunucuya yüklenmez.",errorType:"Bir veya daha fazla dosyanın formatı desteklenmiyor veya dosya geçersiz.",errorSize:"Dosya boyutu veya dosya sayısı desteklenen sınırı aşıyor.",errorPassword:"PDF şifreli veya parola korumalı olabilir. Parolayı kaldırıp tekrar dene.",errorProcess:"Dosyalar işlenemedi. PDF hasarlı, desteklenmeyen veya kısıtlı içerik barındırıyor olabilir.",empty:"Başlamak için dosya seç.",total:"Toplam boyut",before:"İlk boyut",after:"Sonuç boyutu",saved:"Boyut değişimi",selectPdf:"PDF dosyalarını seç",selectImages:"Görsel dosyalarını seç",pdf:"PDF",images:"Görseller"}
 };
-const MAX_FILE=50*1024*1024,MAX_TOTAL=100*1024*1024,MAX_FILES=20;
+const MAX_FILE=FILE_LIMITS.pdfBytes,MAX_TOTAL=FILE_LIMITS.totalBytes,MAX_FILES=FILE_LIMITS.fileCount;
 function sizeLabel(bytes:number){return bytes<1024*1024?`${(bytes/1024).toFixed(1)} KB`:`${(bytes/1024/1024).toFixed(2)} MB`;}
 function downloadBlob(blob:Blob,name:string){const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;a.click();window.setTimeout(()=>URL.revokeObjectURL(url),1500);}
 async function canvasBlob(canvas:HTMLCanvasElement,type:string,quality:number){return new Promise<Blob>((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error("Canvas export failed")),type,quality));}
@@ -22,7 +23,7 @@ export function PdfToolWorkspace({slug,locale}:Props){
   if(!incoming)return;setError("");setStatus("");setResult(null);
   const list=Array.from(incoming);const next=[...files,...list];
   if(next.length>MAX_FILES||next.some(f=>f.size>MAX_FILE)||next.reduce((n,f)=>n+f.size,0)>MAX_TOTAL){setError(t.errorSize);return;}
-  const allowed=list.every(f=>imageMode?["image/png","image/jpeg","image/webp"].includes(f.type):f.type==="application/pdf"||f.name.toLowerCase().endsWith(".pdf"));
+  const allowed=list.every(f=>imageMode?["image/png","image/jpeg","image/webp"].includes(f.type)&&f.size<=FILE_LIMITS.imageBytes:validatePdfMetadata(f).ok);
   if(!allowed){setError(t.errorType);return;}
   setFiles(next);
  };
@@ -31,6 +32,8 @@ export function PdfToolWorkspace({slug,locale}:Props){
   if(!files.length)return;setBusy(true);setError("");setStatus("");setResult(null);
   try{
    const {PDFDocument,degrees}=await import("pdf-lib");
+   if(!imageMode){for(const file of files){if(!validatePdfMetadata(file).ok||!(await hasPdfSignature(file)))throw new Error("format");const inspected=await PDFDocument.load(await file.arrayBuffer());if(!validatePdfPageCount(inspected.getPageCount()).ok)throw new Error("pages");}}
+   else {for(const file of files){const bitmap=await createImageBitmap(file);const valid=validateImageDimensions(bitmap.width,bitmap.height);bitmap.close();if(!valid.ok)throw new Error("pages");}}
    let blob:Blob;let filename="explore-result.pdf";
    if(slug==="pdf-merger"){
     if(files.length<2)throw new Error("files");
@@ -48,7 +51,7 @@ export function PdfToolWorkspace({slug,locale}:Props){
    }else if(slug==="pdf-to-image"){
     if(files.length!==1)throw new Error("files");const bytes=new Uint8Array(await files[0].arrayBuffer());if(!isPdf(bytes))throw new Error("format");
     const pdfjs=await import("pdfjs-dist/legacy/build/pdf.mjs");pdfjs.GlobalWorkerOptions.workerSrc=new URL("pdfjs-dist/legacy/build/pdf.worker.min.mjs",import.meta.url).toString();const pdf=await pdfjs.getDocument({data:bytes}).promise;
-    if(pdf.numPages>30)throw new Error("pages");const JSZip=(await import("jszip")).default;const zip=new JSZip();
+    if(pdf.numPages>FILE_LIMITS.renderedPdfPages)throw new Error("pages");const JSZip=(await import("jszip")).default;const zip=new JSZip();
     for(let pageNo=1;pageNo<=pdf.numPages;pageNo++){const page=await pdf.getPage(pageNo);const viewport=page.getViewport({scale:1.5});if(viewport.width*viewport.height>40_000_000)throw new Error("pages");const canvas=document.createElement("canvas");canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);const ctx=canvas.getContext("2d");if(!ctx)throw new Error("canvas");await page.render({canvasContext:ctx,viewport}).promise;const mime=format==="png"?"image/png":"image/jpeg";const image=await canvasBlob(canvas,mime,quality/100);zip.file(`page-${pageNo}.${format}`,image);canvas.width=0;canvas.height=0;page.cleanup();}
     await pdf.destroy();blob=await zip.generateAsync({type:"blob"});filename=`pdf-pages-${format}.zip`;
    }else if(slug==="image-to-pdf"){
