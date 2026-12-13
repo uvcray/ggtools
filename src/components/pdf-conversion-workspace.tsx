@@ -135,7 +135,7 @@ export function PdfConversionWorkspace({slug,locale}:Props){
         const embeddedFonts=await Promise.all(fontAssets.map(bytes=>pdf.embedFont(bytes,{subset:true})));
         const fontSets=fontAssets.map((bytes,index)=>({
           font:embeddedFonts[index],
-          characters:new Set(fontkit.create(bytes).getCharacterSet())
+          characters:new Set<number>(fontkit.create(bytes).characterSet)
         }));
         let page=pdf.addPage([595,842]),y=800;
         for(const line of textRows){
