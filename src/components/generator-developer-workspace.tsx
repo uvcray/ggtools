@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Copy, Download, RefreshCw, Check } from "lucide-react";
+import { Copy, Download } from "lucide-react";
 
 type Props={slug:string;locale:"en"|"tr"};
 const words={
