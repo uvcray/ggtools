@@ -3,8 +3,8 @@
 **Product:** ggtools  
 **Status:** Active MVP  
 **Markets:** Türkiye and global  
-**Complete tool UI locales:** Turkish and English  
-**Additional locale routes:** Spanish, Arabic, Russian and French; tool detail pages remain non-indexable until their translations are complete.
+**Supported UI and tool locales:** Turkish, English and Russian  
+**Removed locale:** Spanish
 
 ## 1. Product vision
 
@@ -32,7 +32,7 @@ The primary job to be done is: “Help me complete this small task safely, witho
 
 ## 4. Current tool scope
 
-The current application contains **40 tools** in six categories. The registries in `src/config/*-tools.ts` are the source of truth; category counts are derived from registry lengths.
+The current application contains **40 tools** in five categories. The registries in `src/config/*-tools.ts` are the source of truth; category counts are derived from registry lengths.
 
 | Category | Count |
 |---|---:|
@@ -40,8 +40,7 @@ The current application contains **40 tools** in six categories. The registries 
 | Images | 7 |
 | Text | 3 |
 | Calculators | 11 |
-| Generators | 3 |
-| Developer | 5 |
+| Developer Tools | 8 |
 | **Total** | **40** |
 
 ## 5. Functional requirements
@@ -98,7 +97,7 @@ Every tool should have:
 - Illustrator AI preview depends on an embedded PDF-compatible preview.
 - GIF input in the image workspace is processed as a still image.
 - Text Diff currently compares lines positionally rather than using a full diff algorithm.
-- Spanish, Arabic, Russian and French tool pages are not yet fully translated and must remain non-indexable until completed.
+- Spanish has been removed from routing and translation resources. All active routes must provide complete English, Turkish and Russian copy.
 
 ## 7. Privacy and analytics
 
