@@ -475,3 +475,19 @@ button,input,select,textarea{font-family:inherit}
 @media(prefers-reduced-motion:reduce){
   .hero-visual .visual-card-link{animation:none!important;translate:none!important}
 }
+
+
+/* Targeted refinement: header vertical alignment, restrained PDF accent, and principle icon colors */
+.site-header .brand,.site-header .desktop-nav,.site-header .header-actions{transform:translateY(5px)}
+@media(max-width:720px){.site-header .brand,.site-header .desktop-nav,.site-header .header-actions{transform:translateY(4px)}}
+.accent-red,.visual-card-link.accent-red{--category-accent:#a85b64;--category-tint:#f7eaec}
+.dark .accent-red,.dark .visual-card-link.accent-red{--category-accent:#c77d86;--category-tint:#38262b}
+.tools-accent-pdf{--tool-accent:#a85b64}
+.dark .tools-accent-pdf{--tool-accent:#c77d86}
+.pdf-tools-page .tool-list-icon{background:var(--pdf-tint,#f7eaec);color:var(--pdf-accent,#a85b64)}
+.dark .pdf-tools-page .tool-list-icon{--pdf-tint:#38262b;--pdf-accent:#c77d86}
+.pdf-tools-page .pdf-tool-card>svg{color:var(--pdf-accent,#a85b64)}
+.pdf-tools-page .pdf-tool-card:hover{border-color:color-mix(in srgb,var(--pdf-accent,#a85b64) 58%,var(--line));box-shadow:0 10px 26px color-mix(in srgb,var(--pdf-accent,#a85b64) 12%,transparent)}
+.tools-accent-pdf h2 svg,.tools-accent-pdf .text-tool-card>svg{color:var(--tool-accent)}
+.tools-accent-pdf .text-tool-card:hover{border-color:color-mix(in srgb,var(--tool-accent) 58%,var(--line));box-shadow:0 10px 26px color-mix(in srgb,var(--tool-accent) 12%,transparent)}
+.principle-item-icon{background:color-mix(in srgb,var(--principle-accent) 16%,var(--surface));color:var(--principle-accent)}
