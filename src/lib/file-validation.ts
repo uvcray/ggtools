@@ -51,3 +51,17 @@ export function validateZipMetadata(file: Pick<File, "size">, entryCount: number
   if (!Number.isSafeInteger(expandedBytes) || expandedBytes < 0 || expandedBytes > FILE_LIMITS.zipExpandedBytes) return { ok: false, reason: "too-large" };
   return { ok: true };
 }
+
+export async function hasCommonImageSignature(file: Blob): Promise<boolean> {
+  const bytes = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+  const ascii = (start: number, value: string) =>
+    value.split("").every((character, index) => bytes[start + index] === character.charCodeAt(0));
+
+  if (bytes.length >= 8 && bytes[0] === 0x89 && ascii(1, "PNG") && bytes[4] === 0x0d && bytes[5] === 0x0a && bytes[6] === 0x1a && bytes[7] === 0x0a) return true;
+  if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return true;
+  if (bytes.length >= 6 && (ascii(0, "GIF87a") || ascii(0, "GIF89a"))) return true;
+  if (bytes.length >= 12 && ascii(0, "RIFF") && ascii(8, "WEBP")) return true;
+  if (bytes.length >= 2 && ascii(0, "BM")) return true;
+  if (bytes.length >= 4 && ((ascii(0, "II") && bytes[2] === 0x2a && bytes[3] === 0x00) || (ascii(0, "MM") && bytes[2] === 0x00 && bytes[3] === 0x2a))) return true;
+  return false;
+}
