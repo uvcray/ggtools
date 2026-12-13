@@ -10,8 +10,8 @@ export function pageMetadata(locale:string,path:string,title:string,description:
         "x-default": `/en${path}`
       }
     },
-    openGraph: { type: "website" as const, siteName: "ggtools", title, description, url: canonical, locale },
-    twitter: { card: "summary" as const, title, description },
+    openGraph: { type: "website" as const, siteName: "ggtools", title, description, url: canonical, locale, images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "ggtools browser-based tools" }] },
+    twitter: { card: "summary_large_image" as const, title, description, images: ["/opengraph-image"] },
     robots: indexable ? { index: true, follow: true } : { index: false, follow: true }
   };
 }
