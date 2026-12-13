@@ -7,6 +7,7 @@ import { Link } from "@/i18n/navigation";
 import { calculatorTools, getCalculatorTool } from "@/config/calculator-tools";
 import { CalculatorWorkspace } from "@/components/calculator-workspace";
 import { UnitConverterWorkspace } from "@/components/unit-converter-workspace";
+export const dynamic = "force-static";
 export function generateStaticParams(){return ["en","tr"].flatMap(locale=>calculatorTools.map(tool=>({locale,slug:tool.slug})));}
 export async function generateMetadata({params}:{params:Promise<{locale:string;slug:string}>}):Promise<Metadata>{
  const {locale,slug}=await params;const tool=getCalculatorTool(slug);if(!tool)return {};
