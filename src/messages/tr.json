@@ -45,7 +45,7 @@
     "category": "METİN ARAÇLARI",
     "localBadge": "Tarayıcında yerel olarak işlenir",
     "textToolsTitle": "Metin araçları",
-    "textToolsDescription": "Metinleri temizlemek, karşılaştırmak, yazmak ve dönüştürmek için pratik araçlar. Metinlerin bu tarayıcıda kalır."
+    "textToolsDescription": "Metin saymak, dönüştürmek ve karşılaştırmak için pratik araçlar. Metinlerin bu tarayıcıda kalır."
   },
   "CalculatorPage": {
     "back": "Hesap makinelerine dön",
@@ -59,7 +59,7 @@
     "backHome": "Ana sayfaya dön",
     "eyebrow": "ARAÇ KUTUSU",
     "title": "Tüm araçları keşfet",
-    "description": "Beş kategorideki 47 kullanıma hazır araca göz at.",
+    "description": "Beş kategorideki 40 kullanıma hazır araca göz at.",
     "text": "Metin araçları",
     "calculators": "Hesap makineleri",
     "images": "Görsel araçları",
