@@ -17,10 +17,13 @@ const headerRules = deploymentConfig.headers ?? [];
 function headersForPath(pathname) {
   const headers = {};
   for (const rule of headerRules) {
-    const pattern = "^" + rule.source
+    const pattern = new RegExp("^" + rule.source
+      .split("(.*)")
+      .map((part) => part.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\    const pattern = "^" + rule.source
       .replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&")
-      .replace(/\\\\\(\\\\\.\\\\\*\\\\\)/g, ".*") + "$";
-    if (!new RegExp(pattern).test(pathname)) continue;
+      .replace(/\\\\\(\\\\\.\\\\\*\\\\\)/g, ".*") + "$";"))
+      .join(".*") + "$");
+    if (!pattern.test(pathname)) continue;
     for (const header of rule.headers ?? []) headers[header.key.toLowerCase()] = header.value;
   }
   return headers;
