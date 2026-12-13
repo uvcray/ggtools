@@ -18,10 +18,12 @@ const groups = [
 ];
 
 async function readExportedRoute(locale, route) {
-  const candidates = [
-    path.join(outputDirectory, locale, `${route}.html`),
-    path.join(outputDirectory, locale, route, "index.html"),
-  ];
+  const candidates = route
+    ? [
+        path.join(outputDirectory, locale, `${route}.html`),
+        path.join(outputDirectory, locale, route, "index.html"),
+      ]
+    : [path.join(outputDirectory, `${locale}.html`), path.join(outputDirectory, locale, "index.html")];
   for (const candidate of candidates) {
     try {
       await access(candidate);
@@ -39,8 +41,8 @@ for (const locale of locales) {
     for (const tool of tools) {
       const html = await readExportedRoute(locale, `${prefix}/${tool.slug}`);
       assert.match(html, new RegExp(`<html[^>]*lang=["']${locale}["']`), `Wrong document language: /${locale}/${prefix}/${tool.slug}`);
-      assert.match(html, /<title>[^<]+<\\/title>/, `Missing page title: /${locale}/${prefix}/${tool.slug}`);
-      assert.ok(html.includes(tool.title[locale]), `Missing localized tool title: /${locale}/${prefix}/${tool.slug}`);
+      assert.match(html, /<title>[^<]+<\/title>/, `Missing page title: /${locale}/${prefix}/${tool.slug}`);
+      assert.ok(html.includes(tool.title[locale].replaceAll("&", "&amp;")), `Missing localized tool title: /${locale}/${prefix}/${tool.slug}`);
       checkedRoutes++;
     }
   }
@@ -49,8 +51,8 @@ for (const locale of locales) {
   assert.ok(home.includes(locale === "tr" ? "40 araç" : locale === "ru" ? "40 инструментов" : "40 tools"));
   const privacy = await readExportedRoute(locale, "privacy");
   const terms = await readExportedRoute(locale, "terms");
-  const privacyParagraphs = (privacy.match(/<article class="legal-content">[\\s\\S]*?<\\/article>/)?.[0].match(/<p(?:\\s|>)/g) ?? []).length;
-  const termsParagraphs = (terms.match(/<article class="legal-content">[\\s\\S]*?<\\/article>/)?.[0].match(/<p(?:\\s|>)/g) ?? []).length;
+  const privacyParagraphs = (privacy.match(/<article class="legal-content">[\s\S]*?<\/article>/)?.[0].match(/<p(?:\s|>)/g) ?? []).length;
+  const termsParagraphs = (terms.match(/<article class="legal-content">[\s\S]*?<\/article>/)?.[0].match(/<p(?:\s|>)/g) ?? []).length;
   assert.ok(privacyParagraphs >= 5, `Privacy policy paragraphs missing for ${locale}`);
   assert.ok(termsParagraphs >= 4, `Terms paragraphs missing for ${locale}`);
   const editor = await readExportedRoute(locale, "pdf/pdf-editor");
@@ -63,4 +65,4 @@ for (const locale of locales) {
 assert.equal(checkedRoutes, 40 * locales.length, "Expected all 120 localized tool routes");
 await access(path.join(outputDirectory, "sitemap.xml"));
 await access(path.join(outputDirectory, "robots.txt"));
-process.stdout.write(`Static export smoke test passed: ${checkedRoutes} localized tool routes, legal pages, PDF Editor, 6 MB image default, sitemap and robots.\\n`);
+process.stdout.write(`Static export smoke test passed: ${checkedRoutes} localized tool routes, legal pages, PDF Editor, 6 MB image default, sitemap and robots.\n`);
