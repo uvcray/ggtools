@@ -89,7 +89,7 @@ export function CsvConverterWorkspace({slug,locale}:Props){
   };
   return <div className="workspace-card gen-workspace">
     <div className="workspace-heading"><span className="workspace-label">{t.input}</span><span className="tool-hint">{toJson?t.csvHint:t.jsonHint}</span></div>
-    <textarea className="tool-textarea gen-input" value={input} onChange={e=>setInput(e.target.value)} placeholder={t.placeholder} spellCheck={false}/>
+    <textarea className="tool-textarea gen-input" value={input} onChange={e=>setInput(e.target.value)} placeholder={t.placeholder} aria-label={t.input} spellCheck={false}/>
     <div className="gen-actions"><button className="primary-button" onClick={convert}><ArrowLeftRight size={15}/>{t.convert}</button><button className="text-button" onClick={()=>{setInput("");setOutput("");setError("");setStatus("");}}>{t.clear}</button></div>
     {output?<div className="gen-output"><div className="workspace-heading"><span className="workspace-label">{t.output}</span><div><button className="text-button" onClick={copy}><Copy size={14}/>{t.copy}</button><button className="text-button" onClick={download}><Download size={14}/>{t.download}</button></div></div><pre className="result-text csv-output">{output}</pre></div>:null}
     {error?<p className="gen-error" role="alert">{error}</p>:null}{status?<p className="gen-status" role="status">{status}</p>:null}
