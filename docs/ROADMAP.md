@@ -3,7 +3,7 @@
 ## Phase 0: Stabilization
 
 - [x] Correct PDF compressor TypeScript typed-array compatibility.
-- [x] Align README with the implemented 40-tool inventory and known limitations.
+- [x] Align README with the implemented 47-tool inventory and known limitations.
 - [x] Derive category counts from the tool registries.
 - [x] Consolidate generator utilities into Developer Tools and reduce the category model to five groups.
 - [x] Remove Spanish routing and translation resources.
