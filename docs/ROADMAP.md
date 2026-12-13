@@ -5,6 +5,9 @@
 - [x] Correct PDF compressor TypeScript typed-array compatibility.
 - [x] Align README with the implemented 40-tool inventory and known limitations.
 - [x] Derive category counts from the tool registries.
+- [x] Consolidate generator utilities into Developer Tools and reduce the category model to five groups.
+- [x] Remove Spanish routing and translation resources.
+- [x] Add Russian translations to tool registries and core workspace interfaces.
 - [x] Add CI concurrency so newer commits cancel superseded runs.
 - [x] Commit the npm lockfile and use deterministic `npm ci` installation.
 - [x] Run dependency audit, tests, typecheck, lint and production build in CI.
@@ -41,8 +44,8 @@
 
 ## Phase 4: SEO and growth
 
-- [ ] Complete tool translations for es, ar, ru and fr.
-- [ ] Verify RTL layouts across every relevant workspace.
+- [x] Complete English, Turkish and Russian page and tool-interface localization.
+- [ ] Review Russian copy and verify locale consistency in browser-based end-to-end checks.
 - [ ] Add unique tool instructions, FAQs and examples.
 - [ ] Validate canonical, hreflang, sitemap and robots behavior.
 - [ ] Add accurate structured data where eligible.
