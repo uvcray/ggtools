@@ -11,13 +11,13 @@
 - [x] Restrict locale routing and translation resources to English and Turkish.
 - [x] Add the searchable, category-filtered `/tools` directory foundation.
 - [x] Add first-pass PDF, financial, developer and text-cleaner workspaces.
-- [ ] Complete route wiring and remove every stale tool reference.
-- [ ] Complete PDF Editor signature, watermark and page-number features.
-- [ ] Implement image metadata/GPS removal and robust HEIC decoding.
-- [ ] Finish all new developer utility workflows and tests.
-- [ ] Implement shared drag-and-drop upload behavior across all file tools.
-- [ ] Remove unused dependencies and regenerate the lockfile from the package manager.
-- [ ] Update all documentation, SEO metadata, static route checks and legacy URL behavior.
+- [x] Complete route wiring and remove stale tool implementations, imports and dependencies.
+- [x] Complete PDF Editor page management, drawn/typed visual signatures, watermark and page numbers.
+- [x] Implement image metadata/GPS removal and browser-side HEIC decoding.
+- [x] Implement SHA-256 text/file hashing, JWT decoding, timestamp conversion and regex testing; add browser coverage.
+- [x] Implement shared drag-and-drop for file-capable workspaces and add text-file/CSV file inputs.
+- [x] Remove unused Office conversion dependencies and validate the updated lockfile with `npm ci`.
+- [x] Update product docs, SEO metadata, sitemap and static route checks; retired routes are no longer generated.
 - [ ] Run complete CI and fix all failures.
 - [ ] Complete real-file desktop and Android browser testing.
 - [ ] Review accessibility and keyboard operation.

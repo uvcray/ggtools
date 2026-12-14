@@ -9,6 +9,7 @@
 - next-themes for theme persistence
 - pdf-lib and PDF.js for PDF operations
 - Canvas APIs for image operations
+- heic-to for on-demand browser-side HEIC/HEIF decoding (LGPL-3.0; see `THIRD_PARTY_NOTICES.md`)
 - JSZip for ZIP input/output
 - Web Crypto API for cryptographic hashing
 - Lucide icons
@@ -64,6 +65,7 @@ Target inventory: **41 tools** across PDF & Documents (9), Images (9), Text (4),
 
 - Prefer Server Components for static content, metadata and localized guidance.
 - Use Client Components only for interactive workspaces.
+- Mount the shared `GlobalFileDropzone` at the locale layout so file-capable workspaces share the same drag-and-drop interaction.
 - Dynamically import large processing libraries only when the corresponding tool runs.
 - Move CPU-heavy work to Web Workers where practical.
 - Keep file bytes in browser memory; do not upload files to application routes by default.
