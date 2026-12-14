@@ -10,30 +10,27 @@ type Props = { locale: "en" | "tr" | "ru" };
 const words = {
   en: {
     upload: "Drop images or a ZIP file here, or click to choose",
-    hint: "JPEG, PNG, WebP, GIF, BMP and ZIP archives. GIF and BMP cannot be re-encoded while preserving their format.",
+    hint: "JPEG, PNG and WebP keep their format. GIF and BMP images are converted to JPEG. ZIP archives are supported.",
     target: "Target size", force: "Process files already below the target", start: "Start compression", cancel: "Cancel processing",
     zip: "Download all as ZIP", clear: "Clear list", wait: "Processing…", pending: "Waiting", done: "Done",
-    unsupported: "This format cannot be compressed in the browser while preserving its original format.",
     small: "Smallest result; target not reached", failed: "Could not process this image", cancelled: "Cancelled",
     download: "Download", remove: "Remove", local: "All processing happens in your browser. Files are never uploaded.",
     error: "Could not read this file or ZIP archive. Check its format and size.",
   },
   tr: {
     upload: "Görselleri veya ZIP dosyasını buraya bırak ya da seç",
-    hint: "JPEG, PNG, WebP, GIF, BMP ve ZIP arşivleri. GIF ve BMP, özgün formatı korunarak tarayıcıda yeniden kodlanamaz.",
+    hint: "JPEG, PNG ve WebP biçimleri korunur. GIF ve BMP görselleri JPEG formatına dönüştürülür. ZIP arşivleri desteklenir.",
     target: "Hedef boyut", force: "Hedef boyutun altındaki dosyaları da işle", start: "Sıkıştırmayı başlat", cancel: "İşlemi iptal et",
     zip: "Tümünü ZIP indir", clear: "Listeyi temizle", wait: "İşleniyor…", pending: "Bekliyor", done: "Tamamlandı",
-    unsupported: "Bu format, özgün biçimi korunarak tarayıcıda sıkıştırılamıyor.",
     small: "En düşük boyut elde edildi; hedefe ulaşılamadı", failed: "Görsel işlenemedi", cancelled: "İptal edildi",
     download: "İndir", remove: "Kaldır", local: "Tüm işlemler tarayıcında yapılır. Dosyalar sunucuya yüklenmez.",
     error: "Dosya veya ZIP arşivi okunamadı. Formatını ve boyutunu kontrol et.",
   },
   ru: {
     upload: "Перетащите изображения или ZIP-файл сюда либо нажмите для выбора",
-    hint: "JPEG, PNG, WebP, GIF, BMP и ZIP-архивы. GIF и BMP нельзя перекодировать с сохранением исходного формата.",
+    hint: "Форматы JPEG, PNG и WebP сохраняются. GIF и BMP преобразуются в JPEG. Поддерживаются ZIP-архивы.",
     target: "Целевой размер", force: "Обрабатывать файлы, которые уже меньше целевого размера", start: "Начать сжатие", cancel: "Отменить обработку",
     zip: "Скачать всё в ZIP", clear: "Очистить список", wait: "Обработка…", pending: "Ожидание", done: "Готово",
-    unsupported: "Этот формат нельзя сжать в браузере с сохранением исходного формата.",
     small: "Получен минимальный размер; целевой размер не достигнут", failed: "Не удалось обработать изображение", cancelled: "Отменено",
     download: "Скачать", remove: "Удалить", local: "Вся обработка выполняется в браузере. Файлы никуда не загружаются.",
     error: "Не удалось прочитать файл или ZIP-архив. Проверьте формат и размер.",
@@ -156,19 +153,21 @@ export function ImageCompressorWorkspace({ locale }: Props) {
         let bitmap: ImageBitmap | null = null;
         try {
           const sourceMime = imageMime(item.file);
-          if (sourceMime === "image/gif" || sourceMime === "image/bmp") { updateEntry(item.id, { status: t.unsupported }); continue; }
-          if (item.file.size <= targetBytes && !force) {
+          const convertToJpeg = sourceMime === "image/gif" || sourceMime === "image/bmp";
+          const outputMime = convertToJpeg ? "image/jpeg" : sourceMime;
+          
+          if (item.file.size <= targetBytes && !force && !convertToJpeg) {
             updateEntry(item.id, { status: t.done, blob: item.file, outName: safeName(item.file.name), progress: 100 }); continue;
           }
           bitmap = await decode(item.file);
           let scale = 1; let best: Blob | null = null;
-          const isPng = sourceMime === "image/png";
+          const isPng = outputMime === "image/png";
           for (let attempt = 0; attempt < 8 && !best && !cancelRef.current; attempt++) {
             let low = 0.3; let high = 0.95; let candidate: Blob | null = null;
             const iterations = isPng ? 1 : 7;
             for (let iteration = 0; iteration < iterations && !cancelRef.current; iteration++) {
               const quality = isPng ? 1 : (low + high) / 2;
-              const output = await encode(bitmap, scale, quality, sourceMime);
+              const output = await encode(bitmap, scale, quality, outputMime);
               updateEntry(item.id, { progress: Math.min(96, Math.round(((attempt * iterations + iteration + 1) / (8 * iterations)) * 100)) });
               if (output.size <= targetBytes) { candidate = output; if (!isPng) low = quality; else break; }
               else if (!isPng) high = quality;
@@ -180,11 +179,12 @@ export function ImageCompressorWorkspace({ locale }: Props) {
           if (cancelRef.current) updateEntry(item.id, { status: t.cancelled, progress: 0 });
           else {
             let result = best; let status = t.done;
-            if (!result) { result = await encode(bitmap, Math.max(0.05, scale), isPng ? 1 : 0.3, sourceMime); status = t.small; }
-            if (item.file.size <= targetBytes && result.size >= item.file.size) result = item.file;
+            if (!result) { result = await encode(bitmap, Math.max(0.05, scale), isPng ? 1 : 0.3, outputMime); status = t.small; }
+            if (!convertToJpeg && item.file.size <= targetBytes && result.size >= item.file.size) result = item.file;
             const originalName = safeName(item.file.name);
             const dot = originalName.lastIndexOf(".");
             const base = (dot > 0 ? originalName.slice(0, dot) : originalName) || "image";
+            updateEntry(item.id, { status, blob: result, outName: base + "." + outputExtension(outputMime), progress: 100 });
           }
         } catch { updateEntry(item.id, { status: t.failed, progress: 0 }); }
         finally { bitmap?.close(); }
