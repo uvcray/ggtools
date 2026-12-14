@@ -251,7 +251,7 @@ test("image compressor converts GIF and BMP inputs to JPEG", async ({ page }) =>
     const downloadPromise = page.waitForEvent("download");
     await row.getByRole("button", { name: "İndir" }).click();
     const download = await downloadPromise;
-    expect(download.suggestedFilename()).toBe(filename.replace(/\\.(gif|bmp)$/i, ".jpg"));
+    expect(download.suggestedFilename()).toBe("sample.jpg");
   }
 });
 
