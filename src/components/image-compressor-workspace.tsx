@@ -110,10 +110,16 @@ export function ImageCompressorWorkspace({ locale }: Props) {
           if (file.size <= 0 || file.size > FILE_LIMITS.zipBytes) throw new Error("zip-size");
           const JSZip = (await import("jszip")).default;
           const archive = await JSZip.loadAsync(await file.arrayBuffer());
-          const entries = Object.values(archive.files).filter((entry) => !entry.dir);
-          const expanded = entries.reduce((sum, entry) => sum + Number((entry as unknown as { _data?: { uncompressedSize?: number } })._data?.uncompressedSize ?? 0), 0);
-          if (!validateZipMetadata(file, entries.length, expanded).ok) throw new Error("zip-limits");
-          const images = entries.filter((entry) => ["jpg", "jpeg", "png", "webp", "gif", "bmp"].includes(entry.name.split(".").pop()?.toLowerCase() ?? ""));
+          // Match the simpler V5 import behavior: unrelated archive contents must not
+          // make an otherwise valid image ZIP fail validation.
+          const images = Object.values(archive.files).filter((entry) =>
+            !entry.dir && ["jpg", "jpeg", "png", "webp", "gif", "bmp"].includes(entry.name.split(".").pop()?.toLowerCase() ?? "")
+          );
+          const imageExpandedBytes = images.reduce(
+            (sum, entry) => sum + Number((entry as unknown as { _data?: { uncompressedSize?: number } })._data?.uncompressedSize ?? 0),
+            0
+          );
+          if (!validateZipMetadata(file, images.length, imageExpandedBytes).ok) throw new Error("zip-limits");
           if (images.length > FILE_LIMITS.zipImageEntries) throw new Error("zip-count");
           for (const entry of images) {
             const blob = await entry.async("blob");
