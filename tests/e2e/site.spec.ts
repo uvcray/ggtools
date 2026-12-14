@@ -372,3 +372,42 @@ test("text cleaner applies selected cleanup rules", async ({ page }) => {
   await page.getByRole("button", { name: "Metni temizle" }).click();
   await expect(page.locator(".result-text")).toHaveText("alpha beta\n\nalpha beta");
 });
+
+
+test("JWT decoder exposes the header and payload with a signature disclaimer", async ({ page }) => {
+  const header = Buffer.from(JSON.stringify({ alg: "none", typ: "JWT" })).toString("base64url");
+  const payload = Buffer.from(JSON.stringify({ sub: "123", name: "Ada" })).toString("base64url");
+  await page.goto("/tr/developer/jwt-decoder");
+  await page.getByLabel("Girdi").fill(`${header}.${payload}.`);
+  await page.getByRole("button", { name: "İşle" }).click();
+  await expect(page.locator(".result-text")).toContainText("Ada");
+  await expect(page.getByText(/imzasını doğrulamaz/)).toBeVisible();
+});
+
+test("timestamp converter recognizes Unix seconds", async ({ page }) => {
+  await page.goto("/tr/developer/timestamp-converter");
+  await page.getByLabel("Girdi").fill("1700000000");
+  await page.getByRole("button", { name: "İşle" }).click();
+  await expect(page.locator(".result-text")).toContainText("2023-11-14T22:13:20.000Z");
+});
+
+test("regex tester returns matches and capture data", async ({ page }) => {
+  await page.goto("/tr/developer/regex-tester");
+  await page.getByLabel("Düzenli ifade").fill("\\bcat\\b");
+  await page.getByLabel("Bayraklar").fill("gm");
+  await page.getByLabel("Test metni").fill("cat dog cat");
+  await page.getByRole("button", { name: "İşle" }).click();
+  await expect(page.locator(".result-text")).toContainText('"match": "cat"');
+});
+
+test("CSV ⇄ JSON accepts a CSV file", async ({ page }) => {
+  await page.goto("/tr/developer/csv-json-converter");
+  await page.locator('input[type="file"]').setInputFiles({
+    name: "people.csv",
+    mimeType: "text/csv",
+    buffer: Buffer.from("name,city\\nAda,Istanbul"),
+  });
+  await expect(page.getByLabel("Girdi")).toHaveValue(/Ada/);
+  await page.getByRole("button", { name: "Dönüştür" }).click();
+  await expect(page.locator(".result-text")).toContainText('"name": "Ada"');
+});
