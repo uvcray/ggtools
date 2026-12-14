@@ -175,10 +175,16 @@ test("QR generation falls back to the main thread when Web Workers are unavailab
 
 
 test("image compressor accepts dropped images and ZIP archives and produces downloads", async ({ page }) => {
-  const png = Buffer.from(
-    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/lS8AAAAASUVORK5CYII=",
-    "base64"
-  );
+  const png = await page.evaluate(async () => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 2;
+    canvas.height = 2;
+    const context = canvas.getContext("2d")!;
+    context.fillStyle = "#3366ff";
+    context.fillRect(0, 0, 2, 2);
+    const blob = await new Promise<Blob>((resolve) => canvas.toBlob((value) => resolve(value!), "image/png"));
+    return Array.from(new Uint8Array(await blob.arrayBuffer()));
+  });
   const archive = new JSZip();
   archive.file("tiny.png", png);
   const zip = await archive.generateAsync({ type: "nodebuffer" });
@@ -191,7 +197,7 @@ test("image compressor accepts dropped images and ZIP archives and produces down
     element.dispatchEvent(new DragEvent("dragenter", { bubbles: true, cancelable: true, dataTransfer: transfer }));
     element.dispatchEvent(new DragEvent("dragover", { bubbles: true, cancelable: true, dataTransfer: transfer }));
     element.dispatchEvent(new DragEvent("drop", { bubbles: true, cancelable: true, dataTransfer: transfer }));
-  }, [...png]);
+  }, png);
   await expect(page.locator(".pdf-file-row")).toHaveCount(1);
 
   await page.locator('input[type="file"]').setInputFiles({
