@@ -41,7 +41,6 @@ export function PsdEditorWorkspace({ locale }: { locale: Locale }) {
   const [psd, setPsd] = useState<PsdDocument | null>(null);
   const [filename, setFilename] = useState("design");
   const [selected, setSelected] = useState<PsdLayer | null>(null);
-  const [revision, setRevision] = useState(0);
   const [zoom, setZoom] = useState(0.6);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -66,8 +65,9 @@ export function PsdEditorWorkspace({ locale }: { locale: Locale }) {
   };
 
   const updateSelected = () => {
-    if (!selected || !Number.isInteger(form.width) || !Number.isInteger(form.height) || form.width < 1 || form.height < 1 || form.width > 30000 || form.height > 30000 || !Number.isFinite(form.x) || !Number.isFinite(form.y) || !Number.isFinite(form.rotation)) return;
+    if (!selected || !psd || !Number.isInteger(form.width) || !Number.isInteger(form.height) || form.width < 1 || form.height < 1 || form.width > 30000 || form.height > 30000 || !Number.isFinite(form.x) || !Number.isFinite(form.y) || !Number.isFinite(form.rotation)) return;
     const source = selected.canvas;
+    let patch: Partial<PsdLayer>;
     if (source) {
       const radians = form.rotation * Math.PI / 180;
       const w = Math.max(1, Math.ceil(Math.abs(form.width * Math.cos(radians)) + Math.abs(form.height * Math.sin(radians))));
@@ -80,8 +80,8 @@ export function PsdEditorWorkspace({ locale }: { locale: Locale }) {
     } else {
       patch = { right: Math.round(form.x) + form.width, bottom: Math.round(form.y) + form.height, left: Math.round(form.x), top: Math.round(form.y) };
     }
-    selected.left = Math.round(form.x); selected.top = Math.round(form.y);
-    setRevision(value => value + 1);
+    const updated = patchLayerTree(psd.children, selected, patch);
+    if (updated.selected) { setPsd({ ...psd, children: updated.layers }); setSelected(updated.selected); }
   };
 
   const exportPsd = async () => {
@@ -123,7 +123,7 @@ export function PsdEditorWorkspace({ locale }: { locale: Locale }) {
     {error ? <p className="image-error" role="alert">{error}</p> : null}
     {!psd ? <div className="psd-editor-empty"><FilePlus2 size={32}/><strong>{t.empty}</strong><span>{t.hint}</span></div> : <>
       <div className="psd-editor-layout">
-        <aside className="psd-editor-panel psd-editor-layers"><h3>{t.layers}<span>{layers.length}</span></h3><div className="psd-layer-list">{layers.map(({ layer, depth }, index) => <div className={"psd-layer-row" + (selected === layer ? " is-selected" : "")} style={{ paddingInlineStart: 9 + depth * 13 }} key={index}><button type="button" className="psd-layer-select" onClick={() => { setSelected(layer); setForm({ x: layer.left ?? 0, y: layer.top ?? 0, width: layer.canvas?.width ?? Math.max(1, (layer.right ?? 1) - (layer.left ?? 0)), height: layer.canvas?.height ?? Math.max(1, (layer.bottom ?? 1) - (layer.top ?? 0)), rotation: 0 }); }}><span className="psd-layer-thumb">{layer.canvas ? <img src={layer.canvas.toDataURL("image/png")} alt=""/> : <span/>}</span><span>{layer.name || (layer.children ? t.groups : t.layer)}</span></button><button type="button" className="psd-layer-visibility" aria-label={t.visible} onClick={() => { if (!psd) return; const updated = patchLayerTree(psd.children, layer, { hidden: !layer.hidden }); if (updated.selected) { setPsd({ ...psd, children: updated.layers }); if (selected === layer) setSelected(updated.selected); } else setPsd({ ...psd, children: updated.layers }); }}>{layer.hidden ? <EyeOff size={15}/> : <Eye size={15}/>}</button></div>)}</div></aside>
+        <aside className="psd-editor-panel psd-editor-layers"><h3>{t.layers}<span>{layers.length}</span></h3><div className="psd-layer-list">{layers.map(({ layer, depth }, index) => <div className={"psd-layer-row" + (selected === layer ? " is-selected" : "")} style={{ paddingInlineStart: 9 + depth * 13 }} key={index}><button type="button" className="psd-layer-select" onClick={() => { setSelected(layer); setForm({ x: layer.left ?? 0, y: layer.top ?? 0, width: layer.canvas?.width ?? Math.max(1, (layer.right ?? 1) - (layer.left ?? 0)), height: layer.canvas?.height ?? Math.max(1, (layer.bottom ?? 1) - (layer.top ?? 0)), rotation: 0 }); }}><span className="psd-layer-thumb">{layer.canvas ? <img src={layer.canvas.toDataURL("image/png")} alt=""/> : <span/>}</span><span>{layer.name || (layer.children ? t.groups : t.layer)}</span></button><button type="button" className="psd-layer-visibility" aria-label={t.visible} onClick={() => { if (!psd) return; const updated = patchLayerTree(psd.children, layer, { hidden: !layer.hidden }); setPsd({ ...psd, children: updated.layers }); if (updated.selected && selected === layer) setSelected(updated.selected); }}>{layer.hidden ? <EyeOff size={15}/> : <Eye size={15}/>}</button></div>)}</div></aside>
         <main className="psd-editor-stage-wrap"><div className="psd-editor-stage-top"><span>{psd.width} × {psd.height} px</span><span>{Math.round(zoom * 100)}%</span></div><div className="psd-editor-stage-scroll"><div className="psd-editor-stage" style={{ width: psd.width * zoom, height: psd.height * zoom }}><div className="psd-editor-artboard" style={{ width: psd.width, height: psd.height, transform: `scale(${zoom})` }}>{layers.filter(item => item.layer.canvas && !item.layer.hidden).map(({ layer }, index) => <img key={index} src={layer.canvas!.toDataURL("image/png")} alt="" draggable={false} style={{ position:"absolute", left:layer.left ?? 0, top:layer.top ?? 0, width:layer.canvas!.width, height:layer.canvas!.height, opacity:layer.opacity === undefined ? 1 : layer.opacity > 1 ? layer.opacity / 255 : layer.opacity, outline:selected === layer ? "1px solid #dfc18d" : "none" }} onClick={() => { setSelected(layer); setForm({ x:layer.left ?? 0, y:layer.top ?? 0, width:layer.canvas!.width, height:layer.canvas!.height, rotation:0 }); }}/>)}</div></div></div></main>
         <aside className="psd-editor-panel psd-editor-properties"><h3>{t.properties}</h3>{selected ? <><label>{t.x}<input type="number" value={form.x} onChange={event => setForm(value => ({...value,x:Number(event.target.value)}))}/></label><label>{t.y}<input type="number" value={form.y} onChange={event => setForm(value => ({...value,y:Number(event.target.value)}))}/></label><label>{t.layerWidth}<input type="number" min="1" value={form.width} onChange={event => setForm(value => ({...value,width:Number(event.target.value)}))}/></label><label>{t.layerHeight}<input type="number" min="1" value={form.height} onChange={event => setForm(value => ({...value,height:Number(event.target.value)}))}/></label><label>{t.rotation}<input type="number" min="-360" max="360" value={form.rotation} onChange={event => setForm(value => ({...value,rotation:Number(event.target.value)}))}/></label><button type="button" className="psd-editor-primary" onClick={updateSelected}>{t.apply}</button></> : <p>{t.noLayer}</p>}<div className="psd-editor-canvas-settings"><h3>{t.canvas}</h3><label>{t.width}<input type="number" min="1" max="30000" value={canvasSize.width} onChange={event => setCanvasSize(value => ({...value,width:Number(event.target.value)}))}/></label><label>{t.height}<input type="number" min="1" max="30000" value={canvasSize.height} onChange={event => setCanvasSize(value => ({...value,height:Number(event.target.value)}))}/></label><button type="button" onClick={resizeCanvas}>{t.canvasApply}</button></div></aside>
       </div>
