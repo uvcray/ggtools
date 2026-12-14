@@ -405,7 +405,7 @@ test("CSV ⇄ JSON accepts a CSV file", async ({ page }) => {
   await page.locator('input[type="file"]').setInputFiles({
     name: "people.csv",
     mimeType: "text/csv",
-    buffer: Buffer.from("name,city\\nAda,Istanbul"),
+    buffer: Buffer.from("name,city\nAda,Istanbul"),
   });
   await expect(page.getByLabel("Girdi")).toHaveValue(/Ada/);
   await page.getByRole("button", { name: "Dönüştür" }).click();
