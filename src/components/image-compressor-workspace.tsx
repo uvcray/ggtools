@@ -76,7 +76,7 @@ export function ImageCompressorWorkspace({ locale }: Props) {
   const [items, setItems] = useState<Entry[]>([]);
   const itemsRef = useRef<Entry[]>([]);
   const cancelRef = useRef(false);
-  const [target, setTarget] = useState(7);
+  const [target, setTarget] = useState(6);
   const [force, setForce] = useState(false);
   const [busy, setBusy] = useState(false);
   const [adding, setAdding] = useState(false);
@@ -146,7 +146,7 @@ export function ImageCompressorWorkspace({ locale }: Props) {
     const queue = itemsRef.current;
     if (!queue.length || busy) return;
     cancelRef.current = false; setBusy(true); setError("");
-    const safeTarget = Number.isFinite(target) ? Math.min(100, Math.max(0.2, target)) : 7;
+    const safeTarget = Number.isFinite(target) ? Math.min(100, Math.max(0.2, target)) : 6;
     const targetBytes = safeTarget * 1048576;
     try {
       for (const item of queue) {
