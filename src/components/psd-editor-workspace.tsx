@@ -24,7 +24,7 @@ function patchLayerTree(items: PsdLayer[] | undefined, target: PsdLayer, patch: 
   let selected: PsdLayer | null = null;
   const layers = (items ?? []).map(layer => {
     if (layer === target) { selected = { ...layer, ...patch }; return selected; }
-    if (layer.children) { const nested = patchLayerTree(layer.children, target, patch); if (nested.selected) selected = { ...layer, children: nested.layers }; return nested.selected ? selected : layer; }
+    if (layer.children) { const nested = patchLayerTree(layer.children, target, patch); if (nested.selected) { selected = nested.selected; return { ...layer, children: nested.layers }; } return layer; }
     return layer;
   });
   return { layers, selected };
