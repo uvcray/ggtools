@@ -7,6 +7,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getTextTool, textTools } from "@/config/text-tools";
 import { TextToolWorkspace } from "@/components/text-tool-workspace";
+import { TextCleanerWorkspace } from "@/components/text-cleaner-workspace";
 
 export const dynamic = "force-static";
 export function generateStaticParams() {
