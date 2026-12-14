@@ -64,7 +64,11 @@
     "calculators": "Hesap makineleri",
     "images": "Görsel araçları",
     "pdf": "PDF ve belge araçları",
-    "developer": "Geliştirici araçları"
+    "developer": "Geliştirici araçları",
+    "search": "Araçları adına veya işlevine göre ara…",
+    "all": "Tümü",
+    "empty": "Aramanla eşleşen araç bulunamadı.",
+    "results": "araç bulundu"
   },
   "ImagePage": {
     "back": "Görsel araçlarına dön",

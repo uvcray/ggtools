@@ -16,7 +16,7 @@ function normalizeSearch(value:string,locale:"en"|"tr"|"ru"){
 
 export function ToolSearch(){
   const activeLocale=useLocale();
-  const locale=activeLocale==="tr"?"tr":activeLocale==="ru"?"ru":"en";
+  const locale=activeLocale==="tr"?"tr":"en";
   const t=useTranslations("Home");
   const router=useRouter();
   const [query,setQuery]=useState("");

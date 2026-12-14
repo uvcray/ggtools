@@ -64,7 +64,11 @@
     "calculators": "Calculators",
     "images": "Image tools",
     "pdf": "PDF & document tools",
-    "developer": "Developer tools"
+    "developer": "Developer tools",
+    "search": "Search tools by name or task…",
+    "all": "All",
+    "empty": "No tools match your search.",
+    "results": "tools found"
   },
   "ImagePage": {
     "back": "Back to image tools",
