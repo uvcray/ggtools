@@ -57,7 +57,7 @@ for (const locale of locales) {
   }
 
   const home = await readExportedRoute(locale, "");
-  assert.ok(home.includes(locale === "tr" ? "40 araç" : locale === "ru" ? "40 инструментов" : "41 tools"));
+  assert.ok(home.includes(locale === "tr" ? "41 araç" : locale === "ru" ? "41 инструментов" : "41 tools"));
   const privacy = await readExportedRoute(locale, "privacy");
   const terms = await readExportedRoute(locale, "terms");
   const privacyParagraphs = (privacy.match(/<article class="legal-content">[\s\S]*?<\/article>/)?.[0].match(/<p(?:\s|>)/g) ?? []).length;
@@ -76,4 +76,4 @@ for (const locale of locales) {
 assert.equal(checkedRoutes, 41 * locales.length, "Expected all 123 localized tool routes");
 await access(path.join(outputDirectory, "sitemap.xml"));
 await access(path.join(outputDirectory, "robots.txt"));
-process.stdout.write(`Static export smoke test passed: ${checkedRoutes} localized tool routes, legal pages, PDF Editor, 6 MB image default, sitemap and robots.\n`);
+process.stdout.write(`Static export smoke test passed: ${checkedRoutes} localized tool routes, legal pages, PDF Editor, 7 MB image default, sitemap and robots.\n`);
