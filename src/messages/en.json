@@ -83,7 +83,7 @@
     "backHome": "Back to home",
     "category": "PDF & DOCUMENTS",
     "title": "PDF tools",
-    "description": "Merge, split, rotate and convert PDF documents without uploading them.",
+    "description": "Merge, split, edit and convert PDFs, extract page-by-page text or create PDFs from plain text. Files stay in your browser.",
     "localBadge": "PDFs are processed locally in your browser"
   },
   "DeveloperPage": {

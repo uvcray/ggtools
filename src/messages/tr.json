@@ -83,7 +83,7 @@
     "backHome": "Ana sayfaya dön",
     "category": "PDF VE BELGELER",
     "title": "PDF araçları",
-    "description": "PDF belgelerini sunucuya yüklemeden birleştir, böl, döndür ve dönüştür.",
+    "description": "PDF'leri birleştir, böl ve düzenle; sayfa sayfa metin çıkar veya düz metinden PDF oluştur. Dosyaların tarayıcında kalır.",
     "localBadge": "PDF dosyaları tarayıcında yerel olarak işlenir"
   },
   "DeveloperPage": {
