@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { Document, Packer, Paragraph } from "docx";
 import { PDFDocument } from "pdf-lib";
+import JSZip from "jszip";
 import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
 
 test("localized home pages render with the correct document language", async ({ page }) => {
@@ -170,4 +171,53 @@ test("QR generation falls back to the main thread when Web Workers are unavailab
   await page.locator("textarea").fill("fallback-check");
   await page.locator("button.primary-button").click();
   await expect(page.locator("img.qr-preview")).toBeVisible();
+});
+
+
+test("image compressor accepts dropped images and ZIP archives and produces downloads", async ({ page }) => {
+  const png = await page.evaluate(async () => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 2;
+    canvas.height = 2;
+    const context = canvas.getContext("2d")!;
+    context.fillStyle = "#3366ff";
+    context.fillRect(0, 0, 2, 2);
+    const blob = await new Promise<Blob>((resolve) => canvas.toBlob((value) => resolve(value!), "image/png"));
+    return Array.from(new Uint8Array(await blob.arrayBuffer()));
+  });
+  const archive = new JSZip();
+  archive.file("tiny.png", png);
+  const zip = await archive.generateAsync({ type: "nodebuffer" });
+
+  await page.goto("/tr/images/image-compressor");
+  const upload = page.locator(".image-compressor-upload");
+  await upload.evaluate((element, bytes) => {
+    const transfer = new DataTransfer();
+    transfer.items.add(new File([new Uint8Array(bytes)], "dropped.png", { type: "image/png" }));
+    element.dispatchEvent(new DragEvent("dragenter", { bubbles: true, cancelable: true, dataTransfer: transfer }));
+    element.dispatchEvent(new DragEvent("dragover", { bubbles: true, cancelable: true, dataTransfer: transfer }));
+    element.dispatchEvent(new DragEvent("drop", { bubbles: true, cancelable: true, dataTransfer: transfer }));
+  }, png);
+  await expect(page.locator(".pdf-file-row")).toHaveCount(1);
+
+  await page.locator('input[type="file"]').setInputFiles({
+    name: "images.zip",
+    mimeType: "application/zip",
+    buffer: zip
+  });
+  await expect(page.locator(".pdf-file-row")).toHaveCount(2);
+
+  await page.getByRole("checkbox").check();
+  await page.getByRole("button", { name: "Sıkıştırmayı başlat" }).click();
+  await expect(page.locator(".pdf-file-row").filter({ hasText: "Tamamlandı" })).toHaveCount(2, { timeout: 30_000 });
+
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Tümünü ZIP indir" }).click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe("ggtools-compressed-images.zip");
+});
+
+test("dark theme is the initial browser preference", async ({ page }) => {
+  await page.goto("/tr/");
+  await expect.poll(() => page.locator("html").getAttribute("class")).toContain("dark");
 });

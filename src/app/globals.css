@@ -491,3 +491,20 @@ button,input,select,textarea{font-family:inherit}
 .tools-accent-pdf h2 svg,.tools-accent-pdf .text-tool-card>svg{color:var(--tool-accent)}
 .tools-accent-pdf .text-tool-card:hover{border-color:color-mix(in srgb,var(--tool-accent) 58%,var(--line));box-shadow:0 10px 26px color-mix(in srgb,var(--tool-accent) 12%,transparent)}
 .principle-item-icon{background:color-mix(in srgb,var(--principle-accent) 16%,var(--surface));color:var(--principle-accent)}
+
+
+/* Browser polish: keep navigation centered, reduce continuous GPU-heavy motion. */
+.site-header .desktop-nav{height:100%;align-items:center;transform:translateY(8px)}
+@media(max-width:720px){.site-header .desktop-nav{height:auto;align-items:center;transform:translateY(6px)}}
+.hero-visual .visual-card-link{animation:raykit-category-enter .72s cubic-bezier(.2,.75,.25,1) both}
+.hero-visual .visual-card-1{animation-delay:0s}
+.hero-visual .visual-card-2{animation-delay:.09s}
+.hero-visual .visual-card-3{animation-delay:.18s}
+.hero-visual .visual-card-4{animation-delay:.27s}
+.hero-visual .visual-card-5{animation-delay:.36s}
+.hero-visual .visual-card-6{animation-delay:.45s}
+.visual-orbit-one,.visual-orbit-two,.visual-spark,.hero-glow{animation:none!important;filter:none}
+.image-compressor-upload{position:relative;transition:border-color .18s ease,background-color .18s ease}
+.image-compressor-upload.is-dragging{border-color:var(--blue);background:var(--blue-soft);box-shadow:inset 0 0 0 1px var(--blue)}
+.language-switch-flag,.language-menu-popover a>span:first-child{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-variant-emoji:emoji}
+@media(prefers-reduced-motion:reduce){.hero-visual .visual-card-link{animation:none!important}}

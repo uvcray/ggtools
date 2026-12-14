@@ -85,6 +85,14 @@ const words = {
 const fmt = (n: number) =>
   n < 1048576 ? Math.round(n / 1024) + " KB" : (n / 1048576).toFixed(2) + " MB";
 const imageTypes = new Set(["image/jpeg", "image/png", "image/webp", "image/gif", "image/bmp"]);
+const imageMimeByExtension: Record<string, string> = {
+  jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp",
+  gif: "image/gif", bmp: "image/bmp",
+};
+function imageMime(file: File) {
+  const extension = file.name.split(".").pop()?.toLowerCase() ?? "";
+  return imageTypes.has(file.type) ? file.type : imageMimeByExtension[extension] ?? "";
+}
 
 function safeName(value: string) {
   return value.split(/[\\/]/).pop()?.replace(/[\u0000-\u001f]/g, "").trim() || "image.jpg";
@@ -127,8 +135,11 @@ function downloadBlob(blob: Blob, filename: string) {
   const anchor = document.createElement("a");
   anchor.href = url;
   anchor.download = filename;
+  anchor.style.display = "none";
+  document.body.appendChild(anchor);
   anchor.click();
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  anchor.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 10000);
 }
 
 export function ImageCompressorWorkspace({ locale }: Props) {
@@ -140,6 +151,7 @@ export function ImageCompressorWorkspace({ locale }: Props) {
   const [force, setForce] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [isDragging, setIsDragging] = useState(false);
 
   useEffect(() => {
     itemsRef.current = items;
@@ -153,7 +165,7 @@ export function ImageCompressorWorkspace({ locale }: Props) {
     let pendingBytes = items.reduce((sum, item) => sum + item.file.size, 0);
     try {
       for (const file of Array.from(incoming)) {
-        if (file.name.toLowerCase().endsWith(".zip")) {
+        if (file.name.toLowerCase().endsWith(".zip") || file.type === "application/zip" || file.type === "application/x-zip-compressed") {
           if (file.size <= 0 || file.size > FILE_LIMITS.zipBytes) throw new Error("zip-size");
           const JSZip = (await import("jszip")).default;
           const archive = await JSZip.loadAsync(file);
@@ -175,7 +187,8 @@ export function ImageCompressorWorkspace({ locale }: Props) {
             const bitmap = await decode(blob);
             bitmap.close();
             const fileName = safeName(entry.name);
-            const extracted = new File([blob], fileName, { type: blob.type });
+            const extension = fileName.split(".").pop()?.toLowerCase() ?? "";
+            const extracted = new File([blob], fileName, { type: imageMimeByExtension[extension] ?? blob.type });
             pendingBytes += extracted.size;
             pending.push({
               id: crypto.randomUUID(),
@@ -185,17 +198,19 @@ export function ImageCompressorWorkspace({ locale }: Props) {
             });
           }
         } else {
-          if (!imageTypes.has(file.type) || file.size <= 0 || file.size > FILE_LIMITS.imageBytes) {
+          const resolvedType = imageMime(file);
+          if (!resolvedType || file.size <= 0 || file.size > FILE_LIMITS.imageBytes) {
             throw new Error("image-type");
           }
           if (!(await hasCommonImageSignature(file))) throw new Error("image-signature");
           const bitmap = await decode(file);
           bitmap.close();
           pendingBytes += file.size;
+          const normalizedFile = file.type === resolvedType ? file : new File([file], file.name, { type: resolvedType });
           pending.push({
             id: crypto.randomUUID(),
-            file,
-            url: URL.createObjectURL(file),
+            file: normalizedFile,
+            url: URL.createObjectURL(normalizedFile),
             status: t.pending,
           });
         }
@@ -308,14 +323,26 @@ export function ImageCompressorWorkspace({ locale }: Props) {
 
   return (
     <div className="workspace-card image-workspace">
-      <label className="pdf-upload">
+      <label
+        className={`pdf-upload image-compressor-upload${isDragging ? " is-dragging" : ""}`}
+        onDragEnter={(event) => { event.preventDefault(); if (!busy) setIsDragging(true); }}
+        onDragOver={(event) => { event.preventDefault(); if (!busy) event.dataTransfer.dropEffect = "copy"; }}
+        onDragLeave={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setIsDragging(false);
+        }}
+        onDrop={(event) => {
+          event.preventDefault();
+          setIsDragging(false);
+          if (!busy && event.dataTransfer.files.length) void add(event.dataTransfer.files);
+        }}
+      >
         <FilePlus2 size={26} />
         <strong>{t.upload}</strong>
         <span>{t.hint}</span>
         <input
           type="file"
           multiple
-          accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,.zip,application/zip"
+          accept="image/*,.zip,application/zip,application/x-zip-compressed"
           disabled={busy}
           onChange={(event) => {
             if (event.target.files) void add(event.target.files);
