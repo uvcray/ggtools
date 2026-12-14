@@ -116,13 +116,11 @@ async function encode(bitmap: ImageBitmap, scale: number, quality: number) {
   canvas.height = height;
   const context = canvas.getContext("2d");
   if (!context) throw new Error("canvas");
-  context.fillStyle = "#fff";
-  context.fillRect(0, 0, width, height);
   context.imageSmoothingQuality = "high";
   context.drawImage(bitmap, 0, 0, width, height);
   try {
     return await new Promise<Blob>((resolve, reject) => {
-      canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("encode"))), "image/jpeg", quality);
+      canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("encode"))), "image/webp", quality);
     });
   } finally {
     canvas.width = 0;
@@ -148,7 +146,7 @@ export function ImageCompressorWorkspace({ locale }: Props) {
   const itemsRef = useRef<Entry[]>([]);
   const cancelRef = useRef(false);
   const [target, setTarget] = useState(6);
-  const [force, setForce] = useState(false);
+  const [force, setForce] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [isDragging, setIsDragging] = useState(false);
@@ -275,14 +273,14 @@ export function ImageCompressorWorkspace({ locale }: Props) {
           if (cancelRef.current) {
             updateStatus(item.id, t.cancelled);
           } else if (best) {
-            updateStatus(item.id, t.done, best, safeName(item.file.name).replace(/\.[^.]+$/, "") + ".jpg");
+            updateStatus(item.id, t.done, best, safeName(item.file.name).replace(/\.[^.]+$/, "") + ".webp");
           } else {
             const smallest = await encode(bitmap, scale, 0.3);
             updateStatus(
               item.id,
               t.small,
               smallest,
-              safeName(item.file.name).replace(/\.[^.]+$/, "") + ".jpg",
+              safeName(item.file.name).replace(/\.[^.]+$/, "") + ".webp",
             );
           }
         } catch {
