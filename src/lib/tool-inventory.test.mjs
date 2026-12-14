@@ -8,17 +8,17 @@ import { developerTools } from "../config/developer-tools.ts";
 
 const groups = [
   ["PDF", pdfTools, 11],
-  ["Images", imageTools, 7],
+  ["Images", imageTools, 8],
   ["Text", textTools, 3],
   ["Calculators", calculatorTools, 11],
   ["Developer", developerTools, 8],
 ];
 
-test("the product inventory remains exactly 40 tools in the approved category mix", () => {
+test("the product inventory remains exactly 41 tools in the approved category mix", () => {
   assert.deepEqual(groups.map(([name, tools]) => [name, tools.length]), [
-    ["PDF", 11], ["Images", 7], ["Text", 3], ["Calculators", 11], ["Developer", 8],
+    ["PDF", 11], ["Images", 8], ["Text", 3], ["Calculators", 11], ["Developer", 8],
   ]);
-  assert.equal(groups.reduce((sum, [, tools]) => sum + tools.length, 0), 40);
+  assert.equal(groups.reduce((sum, [, tools]) => sum + tools.length, 0), 41);
 });
 
 test("every tool slug is unique and every locale has a title and description", () => {
