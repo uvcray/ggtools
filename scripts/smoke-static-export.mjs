@@ -70,7 +70,7 @@ for (const locale of locales) {
   const psdEditor = await readExportedRoute(locale, "images/psd-editor");
   assert.ok(psdEditor.includes(locale === "tr" ? "PSD dosyası aç" : "Open PSD"), `PSD Editor workspace missing for ${locale}`);
   const imageCompressor = await readExportedRoute(locale, "images/image-compressor");
-  assert.match(imageCompressor, /value=["']7["']/, `Image compressor default target is not 7 MB for ${locale}`);
+  assert.match(imageCompressor, /value=["']6["']/, `Image compressor default target is not 6 MB for ${locale}`);
 }
 
 assert.equal(checkedRoutes, 41 * locales.length, "Expected all 82 localized tool routes");
