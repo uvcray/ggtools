@@ -224,18 +224,18 @@ test("image compressor accepts dropped images and ZIP archives and produces down
 });
 
 test("image compressor converts GIF and BMP inputs to JPEG", async ({ page }) => {
-  const bmp = Buffer.alloc(58);
+  const bmp = Buffer.alloc(70);
   bmp.write("BM", 0);
-  bmp.writeUInt32LE(58, 2);
+  bmp.writeUInt32LE(70, 2);
   bmp.writeUInt32LE(54, 10);
   bmp.writeUInt32LE(40, 14);
-  bmp.writeInt32LE(1, 18);
-  bmp.writeInt32LE(1, 22);
+  bmp.writeInt32LE(2, 18);
+  bmp.writeInt32LE(2, 22);
   bmp.writeUInt16LE(1, 26);
   bmp.writeUInt16LE(24, 28);
-  bmp.writeUInt32LE(4, 34);
-  bmp.set([0x33, 0x66, 0x99, 0], 54);
-  const gif = Buffer.from("R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=", "base64");
+  bmp.writeUInt32LE(16, 34);
+  bmp.set([0x33, 0x66, 0x99, 0, 0x66, 0x99, 0xcc, 0, 0x99, 0xcc, 0x33, 0, 0xcc, 0x33, 0x66, 0], 54);
+  const gif = Buffer.from("R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7", "base64");
 
   await page.goto("/tr/images/image-compressor");
   await page.locator('input[type="file"]').setInputFiles([
