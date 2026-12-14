@@ -8,7 +8,7 @@ export function ThemeProvider(props: ComponentProps<typeof NextThemesProvider>) 
       attribute="class"
       defaultTheme="dark"
       enableSystem={false}
-      storageKey="raykit-theme-v1"
+      storageKey="raykit-theme-v2"
       {...props}
     />
   );
