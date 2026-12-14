@@ -634,3 +634,11 @@ button,input,select,textarea{font-family:inherit}
 .language-switch-flag{display:inline-flex;align-items:center;justify-content:center;width:24px;height:16px;line-height:0;overflow:hidden;border-radius:3px;box-shadow:0 0 0 1px color-mix(in srgb,var(--line) 80%,transparent)}
 .language-switch-flag svg,.language-option-flag svg{display:block;width:24px;height:16px}
 .language-option-flag{display:inline-flex;align-items:center;justify-content:center;width:24px;height:16px;overflow:hidden;border-radius:3px;line-height:0}
+
+
+/* Image compressor progress stays within the existing Raykit file-row language. */
+.image-compressor-file-info{display:block!important;min-width:0;white-space:normal!important;overflow:visible!important}
+.image-compressor-progress{display:block;width:100%;height:3px;margin-top:7px;overflow:hidden;border-radius:99px;background:var(--line)}
+.image-compressor-progress>span{display:block;height:100%;border-radius:inherit;background:var(--blue);transition:width .18s ease}
+.image-compressor-upload:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media(max-width:640px){.image-compressor-progress{margin-top:5px}}
