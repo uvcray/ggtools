@@ -47,7 +47,7 @@ function imageMime(file: File) {
   return imageTypes.has(file.type) ? file.type : imageMimeByExtension[extension] ?? "";
 }
 function safeName(value: string) {
-  return value.split(/[\\/]/).pop()?.replace(/[\\u0000-\\u001f]/g, "").trim() || "image";
+  return value.split(/[\\/]/).pop()?.split("").filter((character) => character.charCodeAt(0) >= 32).join("").trim() || "image";
 }
 function outputExtension(mime: string) {
   return mime === "image/jpeg" ? "jpg" : mime === "image/png" ? "png" : "webp";
@@ -111,7 +111,7 @@ export function ImageCompressorWorkspace({ locale }: Props) {
           const entries = Object.values(archive.files).filter((entry) => !entry.dir);
           const expanded = entries.reduce((sum, entry) => sum + Number((entry as unknown as { _data?: { uncompressedSize?: number } })._data?.uncompressedSize ?? 0), 0);
           if (!validateZipMetadata(file, entries.length, expanded).ok) throw new Error("zip-limits");
-          const images = entries.filter((entry) => /\\.(jpe?g|png|webp|gif|bmp)$/i.test(entry.name));
+          const images = entries.filter((entry) => ["jpg", "jpeg", "png", "webp", "gif", "bmp"].includes(entry.name.split(".").pop()?.toLowerCase() ?? ""));
           if (images.length > FILE_LIMITS.zipImageEntries) throw new Error("zip-count");
           for (const entry of images) {
             const blob = await entry.async("blob");
@@ -182,8 +182,9 @@ export function ImageCompressorWorkspace({ locale }: Props) {
             let result = best; let status = t.done;
             if (!result) { result = await encode(bitmap, Math.max(0.05, scale), isPng ? 1 : 0.3, sourceMime); status = t.small; }
             if (item.file.size <= targetBytes && result.size >= item.file.size) result = item.file;
-            const base = safeName(item.file.name).replace(/\\.[^.]+$/, "") || "image";
-            updateEntry(item.id, { status, blob: result, outName: `${base}.${outputExtension(sourceMime)}`, progress: 100 });
+            const originalName = safeName(item.file.name);
+            const dot = originalName.lastIndexOf(".");
+            const base = (dot > 0 ? originalName.slice(0, dot) : originalName) || "image";
           }
         } catch { updateEntry(item.id, { status: t.failed, progress: 0 }); }
         finally { bitmap?.close(); }
