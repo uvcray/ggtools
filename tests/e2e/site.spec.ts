@@ -214,13 +214,45 @@ test("image compressor accepts dropped images and ZIP archives and produces down
   const downloadPromise = page.waitForEvent("download");
   await page.getByRole("button", { name: "Tümünü ZIP indir" }).click();
   const download = await downloadPromise;
-  expect(download.suggestedFilename()).toBe("ggtools-compressed-images.zip");
+  expect(download.suggestedFilename()).toBe("raykit-compressed-images.zip");
   const stream = await download.createReadStream();
   expect(stream).not.toBeNull();
   const chunks: Buffer[] = [];
   for await (const chunk of stream!) chunks.push(Buffer.from(chunk));
   const resultArchive = await JSZip.loadAsync(Buffer.concat(chunks));
   expect(Object.keys(resultArchive.files).some((name) => name.endsWith(".png"))).toBe(true);
+});
+
+test("image compressor converts GIF and BMP inputs to JPEG", async ({ page }) => {
+  const bmp = Buffer.alloc(70);
+  bmp.write("BM", 0);
+  bmp.writeUInt32LE(70, 2);
+  bmp.writeUInt32LE(54, 10);
+  bmp.writeUInt32LE(40, 14);
+  bmp.writeInt32LE(2, 18);
+  bmp.writeInt32LE(2, 22);
+  bmp.writeUInt16LE(1, 26);
+  bmp.writeUInt16LE(24, 28);
+  bmp.writeUInt32LE(16, 34);
+  bmp.set([0x33, 0x66, 0x99, 0, 0x66, 0x99, 0xcc, 0, 0x99, 0xcc, 0x33, 0, 0xcc, 0x33, 0x66, 0], 54);
+  const gif = Buffer.from("R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7", "base64");
+
+  await page.goto("/tr/images/image-compressor");
+  await page.locator('input[type="file"]').setInputFiles([
+    { name: "sample.gif", mimeType: "image/gif", buffer: gif },
+    { name: "sample.bmp", mimeType: "image/bmp", buffer: bmp }
+  ]);
+  await expect(page.locator(".pdf-file-row")).toHaveCount(2);
+  await page.getByRole("button", { name: "Sıkıştırmayı başlat" }).click();
+  await expect(page.locator(".pdf-file-row").filter({ hasText: "Tamamlandı" })).toHaveCount(2, { timeout: 30_000 });
+
+  for (const filename of ["sample.gif", "sample.bmp"]) {
+    const row = page.locator(".pdf-file-row").filter({ hasText: filename });
+    const downloadPromise = page.waitForEvent("download");
+    await row.getByRole("button", { name: "İndir" }).click();
+    const download = await downloadPromise;
+    expect(download.suggestedFilename()).toBe("sample.jpg");
+  }
 });
 
 test("dark theme is the initial browser preference", async ({ page }) => {

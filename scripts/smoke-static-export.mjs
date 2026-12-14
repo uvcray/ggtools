@@ -68,7 +68,7 @@ for (const locale of locales) {
   const editorLabel = locale === "tr" ? "PDF seç" : locale === "ru" ? "Выбрать PDF" : "Choose PDF";
   assert.ok(editor.includes(editorLabel), `PDF Editor workspace missing for ${locale}`);
   const imageCompressor = await readExportedRoute(locale, "images/image-compressor");
-  assert.match(imageCompressor, /value=["']6["']/, `Image compressor default target is not 6 MB for ${locale}`);
+  assert.match(imageCompressor, /value=["']7["']/, `Image compressor default target is not 7 MB for ${locale}`);
 }
 
 assert.equal(checkedRoutes, 40 * locales.length, "Expected all 120 localized tool routes");
