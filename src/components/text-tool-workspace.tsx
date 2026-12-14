@@ -9,11 +9,10 @@ const copy={
  en:{input:"Input text",output:"Result",placeholder:"Type or paste your text here…",second:"Second text",secondPlaceholder:"Paste the text to compare…",copy:"Copy result",copied:"Copied",clear:"Clear",words:"Words",characters:"Characters",charactersNoSpaces:"Characters (no spaces)",sentences:"Sentences",paragraphs:"Paragraphs",upper:"UPPERCASE",lower:"lowercase",title:"Title Case",sentence:"Sentence case",changed:"Changed lines are highlighted below.",empty:"Your result will appear here.",slugHint:"Use the result in page URLs, filenames or content management systems.",find:"Find",replaceWith:"Replace with",ascending:"A to Z",descending:"Z to A",charactersMode:"Characters",wordsMode:"Words",linesMode:"Lines"},
  tr:{input:"Giriş metni",output:"Sonuç",placeholder:"Metnini buraya yaz veya yapıştır…",second:"İkinci metin",secondPlaceholder:"Karşılaştırmak istediğin metni yapıştır…",copy:"Sonucu kopyala",copied:"Kopyalandı",clear:"Temizle",words:"Kelime",characters:"Karakter",charactersNoSpaces:"Karakter (boşluksuz)",sentences:"Cümle",paragraphs:"Paragraf",upper:"BÜYÜK HARF",lower:"küçük harf",title:"Başlık Biçimi",sentence:"Cümle biçimi",changed:"Değişen satırlar aşağıda vurgulanır.",empty:"Sonuç burada görünecek.",slugHint:"Sonucu sayfa URL'lerinde, dosya adlarında veya içerik yönetim sistemlerinde kullan.",find:"Aranacak metin",replaceWith:"Yeni metin",ascending:"A'dan Z'ye",descending:"Z'den A'ya",charactersMode:"Karakterler",wordsMode:"Kelimeler",linesMode:"Satırlar"}
 };
-const cyrillicMap:Record<string,string>={а:"a",б:"b",в:"v",г:"g",д:"d",е:"e",ё:"yo",ж:"zh",з:"z",и:"i",й:"y",к:"k",л:"l",м:"m",н:"n",о:"o",п:"p",р:"r",с:"s",т:"t",у:"u",ф:"f",х:"kh",ц:"ts",ч:"ch",ш:"sh",щ:"shch",ъ:"",ы:"y",ь:"",э:"e",ю:"yu",я:"ya"};
 function makeSlug(value:string,locale:"en"|"tr"){
  const language=locale==="tr"?"tr-TR":"en-US";
  const lowered=value.toLocaleLowerCase(language);
- const transliterated=Array.from(lowered,char=>cyrillicMap[char]??char).join("");
+ const transliterated=lowered;
  return transliterated.normalize("NFKD").replace(/\p{M}/gu,"")
   .replace(/ı/g,"i").replace(/ğ/g,"g").replace(/ü/g,"u").replace(/ş/g,"s").replace(/ö/g,"o").replace(/ç/g,"c")
   .replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");

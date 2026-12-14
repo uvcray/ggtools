@@ -24,21 +24,21 @@ export default async function HomePage({params}:{params:Promise<{locale:string}>
     <p className="hero-description hero-enter delay-2">{t("description")}</p>
     <div className="hero-search-enter"><ToolSearch /></div>
    </div>
-   <div className="hero-visual" aria-label={locale==="tr"?"Araç kategorisini seç":locale==="ru"?"Выберите категорию инструментов":"Select a tool category"}>
+   <div className="hero-visual" aria-label={locale==="tr"?"Araç kategorisini seç":"Select a tool category"}>
     <div className="visual-orbit visual-orbit-one"/><div className="visual-orbit visual-orbit-two"/>
-    <div className="visual-core"><span className="core-ring"><Image src="/raykit-logo.svg" alt="Raykit" width={96} height={60} priority className="core-logo"/></span><small>{locale==="tr"?"ARAÇ KUTUN":locale==="ru"?"ВАШ НАБОР":"YOUR TOOLKIT"}</small></div>
+    <div className="visual-core"><span className="core-ring"><Image src="/raykit-logo.svg" alt="Raykit" width={96} height={60} priority className="core-logo"/></span><small>{locale==="tr"?"ARAÇ KUTUN":"YOUR TOOLKIT"}</small></div>
     {categories.map(({id,count,icon:Icon,accent},index)=>(
-     <Link href={categoryHrefs[id]} key={id} className={`visual-card visual-card-${index+1} visual-card-link accent-${accent}`} aria-label={`${c(id)}: ${count} ${locale==="tr"?"araç":locale==="ru"?"инструментов":"tools"}`}>
+     <Link href={categoryHrefs[id]} key={id} className={`visual-card visual-card-${index+1} visual-card-link accent-${accent}`} aria-label={`${c(id)}: ${count} ${locale==="tr"?"araç":"tools"}`}>
       <span className="visual-icon"><Icon size={18}/></span>
-      <span className="visual-card-copy"><b>{c(id)}</b><small>{String(count).padStart(2,"0")} {locale==="tr"?"ARAÇ":locale==="ru"?"ИНСТР.":"TOOLS"}</small></span>
+      <span className="visual-card-copy"><b>{c(id)}</b><small>{String(count).padStart(2,"0")} {locale==="tr"?"ARAÇ":"TOOLS"}</small></span>
       <span className="visual-card-arrow" aria-hidden="true">↗</span>
      </Link>
     ))}
     <div className="visual-spark spark-one">✳</div><div className="visual-spark spark-two">✳</div>
    </div>
   </div>
-  <div className="hero-bottom-note"><span/><span>{locale==="tr"?"GÜNLÜK İŞLER İÇİN ARAÇLAR":locale==="ru"?"ИНСТРУМЕНТЫ НА КАЖДЫЙ ДЕНЬ":"TOOLS FOR EVERYDAY WORK"}</span><span/></div>
+  <div className="hero-bottom-note"><span/><span>{locale==="tr"?"GÜNLÜK İŞLER İÇİN ARAÇLAR":"TOOLS FOR EVERYDAY WORK"}</span><span/></div>
  </section>
- <section className="privacy-section section-wrap" aria-label={locale==="tr"?"Raykit kullanım ilkeleri":locale==="ru"?"Принципы Raykit":"Raykit principles"}><div className="privacy-panel privacy-panel-v2 principles-panel"><article className="principle-item"><span className="principle-item-icon"><ShieldCheck size={22}/></span><div><h2>{t("principlePrivacy")}</h2><p>{t("principlePrivacySub")}</p></div></article><article className="principle-item"><span className="principle-item-icon"><UserRoundCheck size={22}/></span><div><h2>{t("principleNoAccount")}</h2><p>{t("principleNoAccountSub")}</p></div></article><article className="principle-item"><span className="principle-item-icon"><Zap size={22}/></span><div><h2>{t("principleFast")}</h2><p>{t("principleFastSub")}</p></div></article></div></section>
+ <section className="privacy-section section-wrap" aria-label={locale==="tr"?"Raykit kullanım ilkeleri":"Raykit principles"}><div className="privacy-panel privacy-panel-v2 principles-panel"><article className="principle-item"><span className="principle-item-icon"><ShieldCheck size={22}/></span><div><h2>{t("principlePrivacy")}</h2><p>{t("principlePrivacySub")}</p></div></article><article className="principle-item"><span className="principle-item-icon"><UserRoundCheck size={22}/></span><div><h2>{t("principleNoAccount")}</h2><p>{t("principleNoAccountSub")}</p></div></article><article className="principle-item"><span className="principle-item-icon"><Zap size={22}/></span><div><h2>{t("principleFast")}</h2><p>{t("principleFastSub")}</p></div></article></div></section>
  </>;
 }

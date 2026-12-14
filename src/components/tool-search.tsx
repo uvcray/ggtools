@@ -9,8 +9,8 @@ import {imageTools} from "@/config/image-tools";
 import {pdfTools} from "@/config/pdf-tools";
 import {developerTools} from "@/config/developer-tools";
 
-function normalizeSearch(value:string,locale:"en"|"tr"|"ru"){
-  const language=locale==="tr"?"tr-TR":locale==="ru"?"ru-RU":"en-US";
+function normalizeSearch(value:string,locale:"en"|"tr"){
+  const language=locale==="tr"?"tr-TR":"en-US";
   return value.normalize("NFD").replace(/\p{M}/gu,"").toLocaleLowerCase(language).replace(/ı/g,"i");
 }
 

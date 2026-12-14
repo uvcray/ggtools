@@ -5,7 +5,7 @@ import { Download, FileArchive, FilePlus2, LoaderCircle, Trash2, XCircle } from 
 import { FILE_LIMITS, hasCommonImageSignature, validateImageDimensions, validateZipMetadata } from "@/lib/file-validation";
 
 type Entry = { id: string; file: File; url: string; blob?: Blob; outName?: string; status: string; progress: number };
-type Props = { locale: "en" | "tr" | "ru" };
+type Props = { locale: "en" | "tr" };
 
 const words = {
   en: {
@@ -27,16 +27,6 @@ const words = {
     small: "En düşük boyut elde edildi; hedefe ulaşılamadı", failed: "Görsel işlenemedi", cancelled: "İptal edildi",
     download: "İndir", remove: "Kaldır", local: "Tüm işlemler tarayıcında yapılır. Dosyalar sunucuya yüklenmez.",
     error: "Dosya veya ZIP arşivi okunamadı. Formatını ve boyutunu kontrol et.",
-  },
-  ru: {
-    upload: "Перетащите изображения или ZIP-файл сюда либо нажмите для выбора",
-    adding: "Загрузка файлов в браузер…",
-    hint: "Форматы JPEG, PNG и WebP сохраняются. GIF и BMP преобразуются в JPEG. Поддерживаются ZIP-архивы.",
-    target: "Целевой размер", force: "Обрабатывать файлы, которые уже меньше целевого размера", start: "Начать сжатие", cancel: "Отменить обработку",
-    zip: "Скачать всё в ZIP", clear: "Очистить список", wait: "Обработка…", pending: "Ожидание", done: "Готово",
-    small: "Получен минимальный размер; целевой размер не достигнут", failed: "Не удалось обработать изображение", cancelled: "Отменено",
-    download: "Скачать", remove: "Удалить", local: "Вся обработка выполняется в браузере. Файлы никуда не загружаются.",
-    error: "Не удалось прочитать файл или ZIP-архив. Проверьте формат и размер.",
   },
 };
 const fmt = (n: number) => n < 1048576 ? Math.round(n / 1024) + " KB" : (n / 1048576).toFixed(2) + " MB";
