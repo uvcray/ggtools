@@ -31,9 +31,9 @@ This checklist records real browser verification. A checked item means the workf
 
 | Tool | Scenario | Expected result | Status |
 |---|---|---|---|
-| Image Compressor | Compress large JPEG/PNG and ZIP batch | Valid outputs and accurate target status | [ ] |
+| Image Compressor | Compress large JPEG/PNG and ZIP batch | JPEG/PNG preserved, WebP/GIF/BMP converted to JPEG, 6 MB default target and accurate status | [ ] |
 | Image Resizer | Portrait and landscape images with aspect ratio on/off | Exact dimensions and safe limits | [ ] |
-| Image Converter | Convert supported raster formats | MIME type and extension match output | [ ] |
+| Image Converter | Convert supported raster formats | BMP/GIF inputs convert to JPEG; only JPEG/PNG outputs with matching MIME and extension | [ ] |
 | Image Cropper | Drag handles and enter crop values | Output matches selected rectangle | [ ] |
 | PSD Editor | Edit layer visibility/order and dimensions | Exported PSD opens and retains supported layers | [ ] |
 | Color Picker | Pick known pixels | HEX and RGB values match source | [ ] |
