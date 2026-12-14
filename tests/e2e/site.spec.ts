@@ -259,3 +259,105 @@ test("dark theme is the initial browser preference", async ({ page }) => {
   await page.goto("/tr/");
   await expect.poll(() => page.locator("html").getAttribute("class")).toContain("dark");
 });
+
+
+test("the tools directory searches and filters the revised catalog", async ({ page }) => {
+  await page.goto("/tr/tools");
+  await expect(page.locator(".text-tool-card")).toHaveCount(41);
+  await page.getByRole("textbox", { name: "Araçları adına veya işlevine göre ara…" }).fill("KDV");
+  await expect(page.locator(".text-tool-card")).toContainText("Finansal Hesaplayıcılar");
+  await page.getByRole("button", { name: "PDF ve belge araçları" }).click();
+  await expect(page.locator(".text-tool-card")).toHaveCount(0);
+  await page.getByRole("textbox", { name: "Araçları adına veya işlevine göre ara…" }).fill("");
+  await expect(page.locator(".text-tool-card")).toHaveCount(9);
+});
+
+test("global drag-and-drop adds a PDF to the active file tool", async ({ page }) => {
+  const source = await PDFDocument.create();
+  source.addPage([300, 300]).drawText("Dropped PDF content");
+  const pdf = Buffer.from(await source.save());
+  await page.goto("/tr/pdf/pdf-text-extractor");
+  await page.evaluate((base64) => {
+    const bytes = Uint8Array.from(atob(base64), (character) => character.charCodeAt(0));
+    const file = new File([bytes], "dropped.pdf", { type: "application/pdf" });
+    const transfer = new DataTransfer();
+    transfer.items.add(file);
+    const init = { bubbles: true, cancelable: true, dataTransfer: transfer };
+    document.body.dispatchEvent(new DragEvent("dragenter", init));
+    document.body.dispatchEvent(new DragEvent("dragover", init));
+    document.body.dispatchEvent(new DragEvent("drop", init));
+  }, pdf.toString("base64"));
+  await expect(page.getByText("dropped.pdf")).toBeVisible();
+  await page.getByRole("button", { name: "Metni çıkar" }).click();
+  await expect(page.locator(".result-text")).toContainText("Dropped PDF content");
+});
+
+test("PDF Editor applies a text signature, watermark and page number", async ({ page }) => {
+  const source = await PDFDocument.create();
+  source.addPage([300, 300]).drawText("Original page");
+  const pdf = Buffer.from(await source.save());
+  await page.goto("/tr/pdf/pdf-editor");
+  await page.locator('input[type="file"]').first().setInputFiles({ name: "original.pdf", mimeType: "application/pdf", buffer: pdf });
+  await page.getByLabel("Metin imza").fill("Gokhan");
+  await page.getByLabel("Filigran metni").fill("CONFIDENTIAL");
+  await page.getByLabel("Sayfa numarası ekle").check();
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Değişiklikleri uygula" }).click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe("edited-document.pdf");
+  const output = await download.createReadStream();
+  const chunks: Buffer[] = [];
+  for await (const chunk of output) chunks.push(Buffer.from(chunk));
+  const result = await PDFDocument.load(Buffer.concat(chunks));
+  expect(result.getPageCount()).toBe(1);
+});
+
+test("plain text can be exported as a valid PDF", async ({ page }) => {
+  await page.goto("/tr/pdf/text-to-pdf");
+  await page.getByLabel("Düz metin").fill("Merhaba Raykit. Bu bir PDF testidir.");
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "PDF oluştur" }).click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe("raykit-document.pdf");
+  const stream = await download.createReadStream();
+  const chunks: Buffer[] = [];
+  for await (const chunk of stream) chunks.push(Buffer.from(chunk));
+  const result = await PDFDocument.load(Buffer.concat(chunks));
+  expect(result.getPageCount()).toBe(1);
+});
+
+test("image metadata cleaner re-encodes the image as a JPG", async ({ page }) => {
+  const base64 = await page.evaluate(() => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 2;
+    canvas.height = 2;
+    const context = canvas.getContext("2d");
+    if (!context) throw new Error("Canvas unavailable");
+    context.fillRect(0, 0, 2, 2);
+    return canvas.toDataURL("image/png").split(",")[1];
+  });
+  await page.goto("/tr/images/image-metadata-cleaner");
+  await page.locator('input[type="file"]').setInputFiles({
+    name: "sample.png",
+    mimeType: "image/png",
+    buffer: Buffer.from(base64, "base64"),
+  });
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Dönüştür ve temizle" }).click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe("sample-clean.jpg");
+});
+
+test("SHA-256 utility hashes text correctly", async ({ page }) => {
+  await page.goto("/tr/developer/sha256-hash");
+  await page.getByLabel("Girdi").fill("abc");
+  await page.getByRole("button", { name: "İşle" }).click();
+  await expect(page.locator(".result-text")).toContainText("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
+});
+
+test("text cleaner applies selected cleanup rules", async ({ page }) => {
+  await page.goto("/tr/tools/text-cleaner");
+  await page.getByLabel("Girdi metni").fill("  alpha  beta  \n\nalpha beta  ");
+  await page.getByRole("button", { name: "Metni temizle" }).click();
+  await expect(page.locator(".result-text")).toHaveText("alpha beta\n\nalpha beta");
+});
