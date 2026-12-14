@@ -10,6 +10,7 @@ type Props = { locale: "en" | "tr" | "ru" };
 const words = {
   en: {
     upload: "Drop images or a ZIP file here, or click to choose",
+    adding: "Loading files into your browser…",
     hint: "JPEG, PNG and WebP keep their format. GIF and BMP images are converted to JPEG. ZIP archives are supported.",
     target: "Target size", force: "Process files already below the target", start: "Start compression", cancel: "Cancel processing",
     zip: "Download all as ZIP", clear: "Clear list", wait: "Processing…", pending: "Waiting", done: "Done",
@@ -19,6 +20,7 @@ const words = {
   },
   tr: {
     upload: "Görselleri veya ZIP dosyasını buraya bırak ya da seç",
+    adding: "Dosyalar tarayıcıya yükleniyor…",
     hint: "JPEG, PNG ve WebP biçimleri korunur. GIF ve BMP görselleri JPEG formatına dönüştürülür. ZIP arşivleri desteklenir.",
     target: "Hedef boyut", force: "Hedef boyutun altındaki dosyaları da işle", start: "Sıkıştırmayı başlat", cancel: "İşlemi iptal et",
     zip: "Tümünü ZIP indir", clear: "Listeyi temizle", wait: "İşleniyor…", pending: "Bekliyor", done: "Tamamlandı",
@@ -28,6 +30,7 @@ const words = {
   },
   ru: {
     upload: "Перетащите изображения или ZIP-файл сюда либо нажмите для выбора",
+    adding: "Загрузка файлов в браузер…",
     hint: "Форматы JPEG, PNG и WebP сохраняются. GIF и BMP преобразуются в JPEG. Поддерживаются ZIP-архивы.",
     target: "Целевой размер", force: "Обрабатывать файлы, которые уже меньше целевого размера", start: "Начать сжатие", cancel: "Отменить обработку",
     zip: "Скачать всё в ZIP", clear: "Очистить список", wait: "Обработка…", pending: "Ожидание", done: "Готово",
@@ -86,6 +89,7 @@ export function ImageCompressorWorkspace({ locale }: Props) {
   const [target, setTarget] = useState(7);
   const [force, setForce] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [adding, setAdding] = useState(false);
   const [error, setError] = useState("");
   const [isDragging, setIsDragging] = useState(false);
   const [zipBusy, setZipBusy] = useState(false);
@@ -94,7 +98,8 @@ export function ImageCompressorWorkspace({ locale }: Props) {
   useEffect(() => () => itemsRef.current.forEach((item) => URL.revokeObjectURL(item.url)), []);
 
   const add = async (incoming: FileList | File[]) => {
-    if (busy) return;
+    if (busy || adding) return;
+    setAdding(true);
     setError("");
     const pending: Entry[] = [];
     let pendingBytes = itemsRef.current.reduce((sum, item) => sum + item.file.size, 0);
@@ -104,7 +109,7 @@ export function ImageCompressorWorkspace({ locale }: Props) {
         if (isZip) {
           if (file.size <= 0 || file.size > FILE_LIMITS.zipBytes) throw new Error("zip-size");
           const JSZip = (await import("jszip")).default;
-          const archive = await JSZip.loadAsync(file);
+          const archive = await JSZip.loadAsync(await file.arrayBuffer());
           const entries = Object.values(archive.files).filter((entry) => !entry.dir);
           const expanded = entries.reduce((sum, entry) => sum + Number((entry as unknown as { _data?: { uncompressedSize?: number } })._data?.uncompressedSize ?? 0), 0);
           if (!validateZipMetadata(file, entries.length, expanded).ok) throw new Error("zip-limits");
@@ -134,6 +139,8 @@ export function ImageCompressorWorkspace({ locale }: Props) {
       setItems((current) => [...current, ...pending]);
     } catch {
       pending.forEach((item) => URL.revokeObjectURL(item.url)); setError(t.error);
+    } finally {
+      setAdding(false);
     }
   };
 
@@ -211,21 +218,22 @@ export function ImageCompressorWorkspace({ locale }: Props) {
   const clear = () => { cancelRef.current = true; itemsRef.current.forEach((item) => URL.revokeObjectURL(item.url)); setItems([]); };
 
   return <div className="workspace-card image-workspace">
-    <div role="button" tabIndex={busy ? -1 : 0} aria-label={t.upload} aria-disabled={busy}
+    <div role="button" tabIndex={busy ? -1 : 0} aria-label={t.upload} aria-disabled={busy || adding}
       className={`pdf-upload image-compressor-upload${isDragging ? " is-dragging" : ""}`}
-      onClick={(event) => { if (!busy && !(event.target instanceof HTMLInputElement)) event.currentTarget.querySelector<HTMLInputElement>('input[type="file"]')?.click(); }}
-      onKeyDown={(event) => { if (!busy && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); event.currentTarget.querySelector<HTMLInputElement>('input[type="file"]')?.click(); } }}
-      onDragEnterCapture={(event) => { event.preventDefault(); event.stopPropagation(); if (!busy) setIsDragging(true); }}
-      onDragOverCapture={(event) => { event.preventDefault(); event.stopPropagation(); if (!busy) event.dataTransfer.dropEffect = "copy"; }}
+      onClick={(event) => { if (!busy && !adding && !(event.target instanceof HTMLInputElement)) event.currentTarget.querySelector<HTMLInputElement>('input[type="file"]')?.click(); }}
+      onKeyDown={(event) => { if (!busy && !adding && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); event.currentTarget.querySelector<HTMLInputElement>('input[type="file"]')?.click(); } }}
+      onDragEnterCapture={(event) => { event.preventDefault(); event.stopPropagation(); if (!busy && !adding) setIsDragging(true); }}
+      onDragOverCapture={(event) => { event.preventDefault(); event.stopPropagation(); if (!busy && !adding) event.dataTransfer.dropEffect = "copy"; }}
       onDragLeave={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setIsDragging(false); }}
-      onDropCapture={(event) => { event.preventDefault(); event.stopPropagation(); setIsDragging(false); if (!busy && event.dataTransfer.files.length) void add(event.dataTransfer.files); }}>
+      onDropCapture={(event) => { event.preventDefault(); event.stopPropagation(); setIsDragging(false); if (!busy && !adding && event.dataTransfer.files.length) void add(event.dataTransfer.files); }}>
       <FilePlus2 size={26} /><strong>{t.upload}</strong><span>{t.hint}</span>
-      <input type="file" multiple accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,.zip,application/zip,application/x-zip-compressed" disabled={busy}
+      <input type="file" multiple accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,.zip,application/zip,application/x-zip-compressed" disabled={busy || adding}
         onChange={(event) => { if (event.target.files) void add(event.target.files); event.currentTarget.value = ""; }} />
     </div>
+    {adding ? <p className="image-compressor-loading" role="status"><LoaderCircle className="spin" size={15} />{t.adding}</p> : null}
     <div className="pdf-settings">
-      <label>{t.target} (MB)<input type="number" min="0.2" max="100" step="0.5" value={target} disabled={busy} onChange={(event) => setTarget(Number(event.target.value))} /></label>
-      <label className="image-check"><input type="checkbox" checked={force} disabled={busy} onChange={(event) => setForce(event.target.checked)} />{t.force}</label>
+      <label>{t.target} (MB)<input type="number" min="0.2" max="100" step="0.5" value={target} disabled={busy || adding} onChange={(event) => setTarget(Number(event.target.value))} /></label>
+      <label className="image-check"><input type="checkbox" checked={force} disabled={busy || adding} onChange={(event) => setForce(event.target.checked)} />{t.force}</label>
     </div>
     {items.map((item) => <div className="pdf-file-row" key={item.id}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -235,13 +243,13 @@ export function ImageCompressorWorkspace({ locale }: Props) {
       </span>
       <small>{item.status}</small>
       {item.blob ? <button type="button" onClick={() => downloadBlob(item.blob!, item.outName || "image")} aria-label={t.download}><Download size={15} /></button> : null}
-      <button type="button" disabled={busy} onClick={() => removeItem(item.id)} aria-label={t.remove}><Trash2 size={15} /></button>
+      <button type="button" disabled={busy || adding} onClick={() => removeItem(item.id)} aria-label={t.remove}><Trash2 size={15} /></button>
     </div>)}
     <div className="pdf-actions">
-      <button className="primary-button" disabled={!items.length || busy} onClick={() => void process()}>{busy ? <><LoaderCircle className="spin" size={15} />{t.wait}</> : t.start}</button>
+      <button className="primary-button" disabled={!items.length || busy || adding} onClick={() => void process()}>{busy ? <><LoaderCircle className="spin" size={15} />{t.wait}</> : t.start}</button>
       {busy ? <button className="secondary-button" onClick={() => { cancelRef.current = true; }}><XCircle size={15} />{t.cancel}</button> : null}
       <button className="primary-button" disabled={!items.some((item) => item.blob) || zipBusy} onClick={() => void downloadAll()}>{zipBusy ? <><LoaderCircle className="spin" size={15} />{t.wait}</> : <><FileArchive size={15} />{t.zip}</>}</button>
-      <button className="secondary-button" disabled={!items.length || busy} onClick={clear}>{t.clear}</button>
+      <button className="secondary-button" disabled={!items.length || busy || adding} onClick={clear}>{t.clear}</button>
     </div>
     {error ? <p className="image-error" role="alert">{error}</p> : null}
     <p className="calc-local-note">{t.local}</p>
