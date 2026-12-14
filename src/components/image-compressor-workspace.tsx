@@ -32,6 +32,7 @@ const words = {
     wait: "Processing…",
     pending: "Waiting",
     done: "Done",
+    unsupported: "This format cannot be compressed in the browser while preserving its original format.",
     small: "Target not reached",
     failed: "Could not process this image",
     cancelled: "Cancelled",
@@ -52,6 +53,7 @@ const words = {
     wait: "İşleniyor…",
     pending: "Bekliyor",
     done: "Tamamlandı",
+    unsupported: "Bu format, özgün biçimi korunarak tarayıcıda sıkıştırılamıyor.",
     small: "Hedef boyuta ulaşılamadı",
     failed: "Görsel işlenemedi",
     cancelled: "İptal edildi",
@@ -72,6 +74,7 @@ const words = {
     wait: "Обработка…",
     pending: "Ожидание",
     done: "Готово",
+    unsupported: "Этот формат нельзя сжать в браузере с сохранением исходного формата.",
     small: "Целевой размер не достигнут",
     failed: "Не удалось обработать изображение",
     cancelled: "Отменено",
@@ -108,7 +111,7 @@ async function decode(file: Blob) {
   return bitmap;
 }
 
-async function encode(bitmap: ImageBitmap, scale: number, quality: number) {
+async function encode(bitmap: ImageBitmap, scale: number, quality: number, mime: string) {
   const width = Math.max(1, Math.round(bitmap.width * scale));
   const height = Math.max(1, Math.round(bitmap.height * scale));
   const canvas = document.createElement("canvas");
@@ -120,7 +123,7 @@ async function encode(bitmap: ImageBitmap, scale: number, quality: number) {
   context.drawImage(bitmap, 0, 0, width, height);
   try {
     return await new Promise<Blob>((resolve, reject) => {
-      canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("encode"))), "image/webp", quality);
+      canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("encode"))), mime, quality);
     });
   } finally {
     canvas.width = 0;
@@ -248,6 +251,13 @@ export function ImageCompressorWorkspace({ locale }: Props) {
             updateStatus(item.id, t.done, item.file, item.file.name);
             continue;
           }
+          const sourceMime = imageMime(item.file);
+          if (sourceMime === "image/gif" || sourceMime === "image/bmp") {
+            updateStatus(item.id, t.unsupported);
+            continue;
+          }
+          const outputMime = sourceMime;
+          const outputExtension = sourceMime === "image/jpeg" ? "jpg" : sourceMime === "image/png" ? "png" : "webp";
           bitmap = await decode(item.file);
           let scale = 1;
           let best: Blob | null = null;
@@ -258,7 +268,7 @@ export function ImageCompressorWorkspace({ locale }: Props) {
             let candidate: Blob | null = null;
             for (let iteration = 0; iteration < 6 && !cancelRef.current; iteration++) {
               const quality = (low + high) / 2;
-              const output = await encode(bitmap, scale, quality);
+              const output = await encode(bitmap, scale, quality, outputMime);
               if (output.size <= targetBytes) {
                 candidate = output;
                 low = quality;
@@ -273,9 +283,9 @@ export function ImageCompressorWorkspace({ locale }: Props) {
           if (cancelRef.current) {
             updateStatus(item.id, t.cancelled);
           } else if (best) {
-            updateStatus(item.id, t.done, best, safeName(item.file.name).replace(/\.[^.]+$/, "") + ".webp");
+            updateStatus(item.id, t.done, best, safeName(item.file.name).replace(/\.[^.]+$/, "") + "." + outputExtension);
           } else {
-            const smallest = await encode(bitmap, scale, 0.3);
+            const smallest = await encode(bitmap, scale, 0.3, outputMime);
             updateStatus(
               item.id,
               t.small,
@@ -321,15 +331,20 @@ export function ImageCompressorWorkspace({ locale }: Props) {
 
   return (
     <div className="workspace-card image-workspace">
-      <label
+      <div
+        role="button"
+        tabIndex={busy ? -1 : 0}
+        aria-label={t.upload}
         className={`pdf-upload image-compressor-upload${isDragging ? " is-dragging" : ""}`}
-        onDragEnter={(event) => { event.preventDefault(); if (!busy) setIsDragging(true); }}
-        onDragOver={(event) => { event.preventDefault(); if (!busy) event.dataTransfer.dropEffect = "copy"; }}
+        onKeyDown={(event) => { if (!busy && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); event.currentTarget.querySelector<HTMLInputElement>('input[type="file"]')?.click(); } }}
+        onDragEnterCapture={(event) => { event.preventDefault(); event.stopPropagation(); if (!busy) setIsDragging(true); }}
+        onDragOverCapture={(event) => { event.preventDefault(); event.stopPropagation(); if (!busy) event.dataTransfer.dropEffect = "copy"; }}
         onDragLeave={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setIsDragging(false);
         }}
-        onDrop={(event) => {
+        onDropCapture={(event) => {
           event.preventDefault();
+          event.stopPropagation();
           setIsDragging(false);
           if (!busy && event.dataTransfer.files.length) void add(event.dataTransfer.files);
         }}
@@ -347,7 +362,7 @@ export function ImageCompressorWorkspace({ locale }: Props) {
             event.currentTarget.value = "";
           }}
         />
-      </label>
+      </div>
       <div className="pdf-settings">
         <label>
           {t.target} (MB)
