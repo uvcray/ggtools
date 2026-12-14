@@ -11,7 +11,7 @@ const words = {
   en: {
     upload: "Drop images or a ZIP file here, or click to choose",
     adding: "Loading files into your browser…",
-    hint: "JPEG, PNG and WebP keep their format. GIF and BMP images are converted to JPEG. ZIP archives are supported.",
+    hint: "JPEG and PNG keep their format. WebP, GIF and BMP images are converted to JPEG. ZIP archives are supported.",
     target: "Target size", force: "Process files already below the target", start: "Start compression", cancel: "Cancel processing",
     zip: "Download all as ZIP", clear: "Clear list", wait: "Processing…", pending: "Waiting", done: "Done",
     small: "Smallest result; target not reached", failed: "Could not process this image", cancelled: "Cancelled",
@@ -21,7 +21,7 @@ const words = {
   tr: {
     upload: "Görselleri veya ZIP dosyasını buraya bırak ya da seç",
     adding: "Dosyalar tarayıcıya yükleniyor…",
-    hint: "JPEG, PNG ve WebP biçimleri korunur. GIF ve BMP görselleri JPEG formatına dönüştürülür. ZIP arşivleri desteklenir.",
+    hint: "JPEG ve PNG biçimleri korunur. WebP, GIF ve BMP görselleri JPEG formatına dönüştürülür. ZIP arşivleri desteklenir.",
     target: "Hedef boyut", force: "Hedef boyutun altındaki dosyaları da işle", start: "Sıkıştırmayı başlat", cancel: "İşlemi iptal et",
     zip: "Tümünü ZIP indir", clear: "Listeyi temizle", wait: "İşleniyor…", pending: "Bekliyor", done: "Tamamlandı",
     small: "En düşük boyut elde edildi; hedefe ulaşılamadı", failed: "Görsel işlenemedi", cancelled: "İptal edildi",
@@ -156,7 +156,7 @@ export function ImageCompressorWorkspace({ locale }: Props) {
         let bitmap: ImageBitmap | null = null;
         try {
           const sourceMime = imageMime(item.file);
-          const convertToJpeg = sourceMime === "image/gif" || sourceMime === "image/bmp";
+          const convertToJpeg = sourceMime === "image/gif" || sourceMime === "image/bmp" || sourceMime === "image/webp";
           const outputMime = convertToJpeg ? "image/jpeg" : sourceMime;
           
           if (item.file.size <= targetBytes && !force && !convertToJpeg) {
