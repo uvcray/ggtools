@@ -6,8 +6,8 @@ export function ThemeProvider(props: ComponentProps<typeof NextThemesProvider>) 
   return (
     <NextThemesProvider
       attribute="class"
-      defaultTheme="system"
-      enableSystem
+      defaultTheme="dark"
+      enableSystem={false}
       storageKey="raykit-theme-v1"
       {...props}
     />
