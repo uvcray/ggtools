@@ -223,6 +223,23 @@ test("image compressor accepts dropped images and ZIP archives and produces down
   expect(Object.keys(resultArchive.files).some((name) => name.endsWith(".png"))).toBe(true);
 });
 
+test("image compressor ignores unrelated files in ZIP archives", async ({ page }) => {
+  const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/S4cAAAAASUVORK5CYII=", "base64");
+  const archive = new JSZip();
+  archive.file("images/valid.png", png);
+  for (let index = 0; index < 125; index++) archive.file(`metadata/file-${index}.txt`, "not an image");
+  const zip = await archive.generateAsync({ type: "nodebuffer" });
+
+  await page.goto("/tr/images/image-compressor");
+  await page.locator('input[type="file"]').setInputFiles({
+    name: "mixed-content.zip",
+    mimeType: "application/zip",
+    buffer: zip
+  });
+  await expect(page.locator(".pdf-file-row")).toHaveCount(1);
+  await expect(page.locator(".image-error")).toHaveCount(0);
+});
+
 test("image compressor converts GIF and BMP inputs to JPEG", async ({ page }) => {
   const bmp = Buffer.alloc(70);
   bmp.write("BM", 0);
