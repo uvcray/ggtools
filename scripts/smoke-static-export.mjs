@@ -56,8 +56,8 @@ for (const locale of locales) {
     }
   }
 
-  const home = await readExportedRoute(locale, "");
-  assert.ok(home.includes(locale === "tr" ? "40 araç" : locale === "ru" ? "40 инструментов" : "40 tools"));
+  const allTools = await readExportedRoute(locale, "tools");
+  assert.ok(allTools.includes(locale === "tr" ? "41 kullanıma hazır araca" : locale === "ru" ? "41 доступных инструментов" : "41 available tools"));
   const privacy = await readExportedRoute(locale, "privacy");
   const terms = await readExportedRoute(locale, "terms");
   const privacyParagraphs = (privacy.match(/<article class="legal-content">[\s\S]*?<\/article>/)?.[0].match(/<p(?:\s|>)/g) ?? []).length;
@@ -67,11 +67,13 @@ for (const locale of locales) {
   const editor = await readExportedRoute(locale, "pdf/pdf-editor");
   const editorLabel = locale === "tr" ? "PDF seç" : locale === "ru" ? "Выбрать PDF" : "Choose PDF";
   assert.ok(editor.includes(editorLabel), `PDF Editor workspace missing for ${locale}`);
+  const psdEditor = await readExportedRoute(locale, "images/psd-editor");
+  assert.ok(psdEditor.includes(locale === "tr" ? "PSD dosyası aç" : locale === "ru" ? "Открыть PSD" : "Open PSD"), `PSD Editor workspace missing for ${locale}`);
   const imageCompressor = await readExportedRoute(locale, "images/image-compressor");
   assert.match(imageCompressor, /value=["']7["']/, `Image compressor default target is not 7 MB for ${locale}`);
 }
 
-assert.equal(checkedRoutes, 40 * locales.length, "Expected all 120 localized tool routes");
+assert.equal(checkedRoutes, 41 * locales.length, "Expected all 123 localized tool routes");
 await access(path.join(outputDirectory, "sitemap.xml"));
 await access(path.join(outputDirectory, "robots.txt"));
-process.stdout.write(`Static export smoke test passed: ${checkedRoutes} localized tool routes, legal pages, PDF Editor, 6 MB image default, sitemap and robots.\n`);
+process.stdout.write(`Static export smoke test passed: ${checkedRoutes} localized tool routes, legal pages, PDF Editor, 7 MB image default, sitemap and robots.\n`);
