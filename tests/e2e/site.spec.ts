@@ -301,8 +301,9 @@ test("PDF Editor applies a text signature, watermark and page number", async ({ 
   await page.getByLabel("Metin imza").fill("Gokhan");
   await page.getByLabel("Filigran metni").fill("CONFIDENTIAL");
   await page.getByLabel("Sayfa numarası ekle").check();
-  const downloadPromise = page.waitForEvent("download");
   await page.getByRole("button", { name: "Değişiklikleri uygula" }).click();
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "PDF'i indir" }).click();
   const download = await downloadPromise;
   expect(download.suggestedFilename()).toBe("edited-document.pdf");
   const output = await download.createReadStream();
@@ -342,8 +343,10 @@ test("image metadata cleaner re-encodes the image as a JPG", async ({ page }) =>
     mimeType: "image/png",
     buffer: Buffer.from(base64, "base64"),
   });
-  const downloadPromise = page.waitForEvent("download");
   await page.getByRole("button", { name: "Dönüştür ve temizle" }).click();
+  await expect(page.getByRole("button", { name: "JPG indir" })).toBeVisible();
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "JPG indir" }).click();
   const download = await downloadPromise;
   expect(download.suggestedFilename()).toBe("sample-clean.jpg");
 });
