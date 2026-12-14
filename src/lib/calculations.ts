@@ -1,6 +1,13 @@
 export type Frequency = "annual" | "quarterly" | "monthly" | "daily";
 const frequencyPeriods: Record<Frequency, number> = { annual: 1, quarterly: 4, monthly: 12, daily: 365 };
 
+function parseIsoDate(value:string):number|null{
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return null;
+ const [year,month,day]=value.split("-").map(Number);
+ const timestamp=Date.UTC(year,month-1,day),date=new Date(timestamp);
+ if(date.getUTCFullYear()!==year||date.getUTCMonth()!==month-1||date.getUTCDate()!==day)return null;
+ return timestamp;
+}
 export function dateDifference(start: string, end: string): number | null {
   const a = parseIsoDate(start), b = parseIsoDate(end);
   return a === null || b === null ? null : Math.abs(b - a) / 86_400_000;
