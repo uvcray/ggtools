@@ -185,13 +185,13 @@ test("image compressor accepts dropped images and ZIP archives and produces down
 
   await page.goto("/tr/images/image-compressor");
   const upload = page.locator(".image-compressor-upload");
-  await upload.dispatchEvent("dragover", { dataTransfer: await page.evaluateHandle(() => new DataTransfer()) });
-  const dropped = await page.evaluateHandle((bytes) => {
+  await upload.evaluate((element, bytes) => {
     const transfer = new DataTransfer();
     transfer.items.add(new File([new Uint8Array(bytes)], "dropped.png", { type: "image/png" }));
-    return transfer;
+    element.dispatchEvent(new DragEvent("dragenter", { bubbles: true, cancelable: true, dataTransfer: transfer }));
+    element.dispatchEvent(new DragEvent("dragover", { bubbles: true, cancelable: true, dataTransfer: transfer }));
+    element.dispatchEvent(new DragEvent("drop", { bubbles: true, cancelable: true, dataTransfer: transfer }));
   }, [...png]);
-  await upload.dispatchEvent("drop", { dataTransfer: dropped });
   await expect(page.locator(".pdf-file-row")).toHaveCount(1);
 
   await page.locator('input[type="file"]').setInputFiles({
