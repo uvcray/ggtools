@@ -224,13 +224,22 @@ test("image compressor accepts dropped images and ZIP archives and produces down
 });
 
 test("image compressor ignores unrelated files in ZIP archives", async ({ page }) => {
-  const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/S4cAAAAASUVORK5CYII=", "base64");
+  await page.goto("/tr/images/image-compressor");
+  const png = Buffer.from(await page.evaluate(async () => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 2;
+    canvas.height = 2;
+    const context = canvas.getContext("2d")!;
+    context.fillStyle = "#3366ff";
+    context.fillRect(0, 0, 2, 2);
+    const blob = await new Promise<Blob>((resolve) => canvas.toBlob((value) => resolve(value!), "image/png"));
+    return Array.from(new Uint8Array(await blob.arrayBuffer()));
+  }));
   const archive = new JSZip();
   archive.file("images/valid.png", png);
   for (let index = 0; index < 125; index++) archive.file(`metadata/file-${index}.txt`, "not an image");
   const zip = await archive.generateAsync({ type: "nodebuffer" });
 
-  await page.goto("/tr/images/image-compressor");
   await page.locator('input[type="file"]').setInputFiles({
     name: "mixed-content.zip",
     mimeType: "application/zip",
