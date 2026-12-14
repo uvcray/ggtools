@@ -5,40 +5,36 @@
 - Next.js App Router and React
 - TypeScript strict mode
 - Tailwind CSS
-- next-intl locale routing
+- next-intl locale routing (English and Turkish)
 - next-themes for theme persistence
 - pdf-lib and PDF.js for PDF operations
 - Canvas APIs for image operations
 - JSZip for ZIP input/output
-- ExcelJS Community, docx and Mammoth for document conversions
+- Web Crypto API for cryptographic hashing
 - Lucide icons
 - Vercel static hosting target
 
 Supabase and server-side file processing are intentionally deferred. Do not add an account or backend dependency until a concrete product requirement justifies it.
 
-## Current repository structure
+## Repository structure
 
 ```
 src/
-  app/
-    [locale]/
-      page.tsx
-      tools/
-      calculators/
-      images/
-      pdf/
-      developer/
-      about/
-      privacy/
-      terms/
-    sitemap.ts
-    robots.ts
+  app/[locale]/
+    tools/
+    calculators/
+    images/
+    pdf/
+    developer/
+    about/
+    privacy/
+    terms/
   components/
     *-workspace.tsx
     site-header.tsx
     site-footer.tsx
     tool-search.tsx
-    theme-provider.tsx
+    tool-directory.tsx
   config/
     categories.ts
     text-tools.ts
@@ -56,17 +52,13 @@ src/
   messages/
     en.json
     tr.json
-    ru.json
-  types/
 ```
-
-The current implementation groups multiple tools into category workspaces. This is acceptable for the MVP, but should gradually move toward feature-based modules as each tool is refactored.
 
 ## Tool inventory
 
-The five category registries in `src/config/*-tools.ts` define tool slugs, localized titles and descriptions. QR, password and UUID generators are part of the developer-tools registry. Category counts are derived from those registries in `src/config/categories.ts`.
+The five registries in `src/config/*-tools.ts` define tool slugs, localized titles and descriptions. Counts are derived from those registries.
 
-Current inventory: **40 tools** across PDF & Documents (11), Images (7), Text (3) and Developer Tools (8), plus Calculators (11).
+Target inventory: **41 tools** across PDF & Documents (9), Images (9), Text (4), Calculators (8) and Developer Tools (11).
 
 ## Rendering and execution
 
@@ -81,18 +73,16 @@ Current inventory: **40 tools** across PDF & Documents (11), Images (7), Text (3
 
 ## Localization and routing
 
-Supported locale routes are en, tr and ru. Every active page, tool title, description and workspace interface must use the selected locale. Spanish routes and message resources have been removed.
+Supported locale routes are `en` and `tr`. Every active page, tool title, description and workspace interface must use the selected locale. No additional locale resources or routes should be introduced without an explicit product decision.
 
 The root HTML element must carry the active locale in `lang`. Locale switching should preserve equivalent routes only when the target page exists.
 
-## SEO
+## Navigation
 
-- Use a single canonical production origin.
-- Generate page-specific titles, descriptions, canonical and hreflang values.
-- Do not advertise a locale as an alternate when its content is not translated.
-- Include only indexable URLs in the sitemap.
-- Use meaningful last-modified values rather than regenerating timestamps on every sitemap request.
-- Add structured data only when it accurately represents visible page content.
+The product has three navigation layers:
+1. Home page.
+2. `/tools`, a searchable and category-filtered directory.
+3. Category listings and individual tool pages.
 
 ## Privacy and file security
 
@@ -103,22 +93,17 @@ The root HTML element must carry the active locale in `lang`. Locale switching s
 - Never execute uploaded content.
 - Handle encrypted, corrupt and unsupported files with clear errors.
 - Keep privacy disclosures aligned with actual implementation and hosting infrastructure.
-- Vercel response headers include a baseline Content Security Policy, HSTS, clickjacking protection, MIME sniffing protection and a restrictive permissions policy. CSP allowances must be reviewed when new third-party scripts or assets are introduced.
 
 ## Quality gates
 
-Before a commit is considered release-ready:
-
+Before a commit is release-ready:
 1. `npm run test` passes.
-2. `npm run typecheck` passes.
-3. `npm run lint` passes.
-4. Dependency audit passes at the configured severity.
-5. Production build passes.
-6. Representative browser workflows are manually verified before release.
-8. Mobile, keyboard and accessibility checks are completed for changed UI.\n9. Use `docs/QA_CHECKLIST.md` to record real-file browser verification; do not treat CI as a substitute.
+2. `npm run i18n:check` passes.
+3. `npm run security:audit` passes.
+4. `npm run typecheck` passes.
+5. `npm run lint` passes.
+6. Dependency audit passes at the configured severity.
+7. Production build and static-export smoke tests pass.
+8. Representative browser workflows, mobile, keyboard and accessibility checks are completed.
 
-CI uses Node.js 22, a committed npm lockfile and `npm ci` for deterministic dependency installation.
-
-## Dependency policy
-
-Review security advisories, maintenance, bundle impact and license before adding dependencies. Do not apply breaking dependency upgrades automatically. Investigate each npm audit finding and upgrade the narrowest affected dependency chain.
+CI uses Node.js 22, a committed npm lockfile and `npm ci` for deterministic installation.

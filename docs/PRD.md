@@ -1,10 +1,9 @@
 # Raykit Product Requirements
 
 **Product:** Raykit  
-**Status:** Active MVP  
+**Status:** Active MVP revision  
 **Markets:** Türkiye and global  
-**Supported UI and tool locales:** Turkish, English and Russian  
-**Removed locale:** Spanish
+**Supported UI and tool locales:** Turkish and English
 
 ## 1. Product vision
 
@@ -30,35 +29,33 @@ The primary job to be done is: “Help me complete this small task safely, witho
 - No misleading claims about conversion fidelity or compression results
 - Useful localized pages rather than thin translated placeholders
 
-## 4. Current tool scope
+## 4. Revised tool scope
 
-The current application contains **40 tools** in five categories. The registries in `src/config/*-tools.ts` are the source of truth; category counts are derived from registry lengths.
+The target catalog contains **41 tools** in five categories. The registries in `src/config/*-tools.ts` are the source of truth.
 
 | Category | Count |
 |---|---:|
-| PDF & Documents | 11 |
-| Images | 7 |
-| Text | 3 |
-| Calculators | 11 |
-| Developer Tools | 8 |
-| **Total** | **40** |
+| PDF & Documents | 9 |
+| Images | 9 |
+| Text | 4 |
+| Calculators | 8 |
+| Developer Tools | 11 |
+| **Total** | **41** |
 
 ## 5. Functional requirements
 
 ### Global experience
 
-- Discover tools through categories and search.
-- Search by localized title, description, slug and task intent.
+- Discover tools through a searchable, category-filtered `/tools` directory.
+- Search by localized title, description and slug.
 - Use tools without registration.
-- Switch language and theme.
-- Preserve the equivalent route when a translated equivalent exists.
+- Switch between English and Turkish and switch theme.
 - Provide clear empty, processing, success and error states.
 - Provide related-tool links where relevant.
 
 ### Tool requirements
 
 Every tool should have:
-
 - Stable route and registry entry
 - Accurate localized title and description
 - Clear instructions and supported input formats
@@ -71,6 +68,7 @@ Every tool should have:
 
 ### File-processing requirements
 
+- Provide drag-and-drop and conventional file selection for every supported file workflow.
 - Validate file size, type and content before parsing.
 - Do not trust the extension or browser MIME type alone.
 - Publish file-size, page-count and pixel limits.
@@ -82,22 +80,17 @@ Every tool should have:
 
 ### Calculator requirements
 
-- Validate finite numeric input and valid ranges.
-- Make units and rounding visible.
-- Disclose assumptions and excluded fees/taxes.
-- Avoid implying professional financial, tax or legal advice.
-- Add tests for zero, negative, boundary and invalid values.
+Percentage, discount, VAT and tip calculations share one tabbed workspace. Validate finite numeric input and valid ranges, make units and rounding visible, disclose assumptions and avoid implying professional financial, tax or legal advice.
 
 ## 6. Known product limitations
 
-- PDF-to-Word and PDF-to-Excel extract text; they do not guarantee original layout or table structure.
-- Word-to-PDF and Excel-to-PDF are text-oriented conversions and may not preserve source formatting.
-- PDF compression only recompresses eligible embedded images; not every PDF will shrink.
+- PDF text extraction does not perform OCR.
+- Plain-text PDF generation does not preserve rich formatting from office documents.
+- PDF compression only recompresses eligible embedded images.
+- HEIC decoding depends on browser support until a dedicated decoder is integrated.
 - QR live scanning depends on browser support for the Barcode Detection API.
-- Illustrator AI preview depends on an embedded PDF-compatible preview.
-- GIF input in the image workspace is processed as a still image.
-- Text Diff uses a Myers line-diff algorithm to preserve alignment after insertions and deletions.
-- Spanish has been removed from routing and translation resources. All active routes must provide complete English, Turkish and Russian copy.
+- JWT decoding does not verify signatures.
+- GIF input in the generic image workspace is processed as a still image.
 
 ## 7. Privacy and analytics
 
@@ -106,19 +99,6 @@ Every tool should have:
 - Disclose hosting infrastructure request metadata and any future third-party services.
 - Update the privacy policy whenever data collection or processing behavior changes.
 
-## 8. Success measures
+## 8. Release acceptance
 
-After launch, measure only what is needed:
-
-- Tool page views
-- Tool start and completion rates
-- Failure categories
-- Search success
-- Locale usage
-- Return visits
-
-Establish baselines from real usage rather than inventing targets.
-
-## 9. Release acceptance
-
-A release is ready only when typecheck, lint, tests and production build pass; changed workflows are manually checked; file limits and privacy disclosures are accurate; and no known critical defect remains.
+A release is ready only when typecheck, lint, tests, dependency audit and production build pass; changed workflows are manually checked; file limits and privacy disclosures are accurate; and no known critical defect remains.
