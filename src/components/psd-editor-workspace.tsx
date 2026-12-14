@@ -46,7 +46,7 @@ export function PsdEditorWorkspace({ locale }: { locale: Locale }) {
     if (!file.name.toLowerCase().endsWith(".psd") || file.size <= 0 || file.size > 100 * 1024 * 1024) { setError(t.invalid); return; }
     setBusy(true);
     try {
-      const parsed = readPsd(await file.arrayBuffer(), { useImageData: true, skipThumbnail: true, logMissingFeatures: false }) as unknown as PsdDocument;
+      const parsed = readPsd(await file.arrayBuffer(), { skipThumbnail: true, logMissingFeatures: false }) as unknown as PsdDocument;
       if (!parsed.width || !parsed.height || parsed.width * parsed.height > 100_000_000) throw new Error("dimensions");
       setPsd(parsed); setFilename(file.name.replace(/\.psd$/i, "") || "design");
       setCanvasSize({ width: parsed.width, height: parsed.height });
