@@ -3,11 +3,10 @@ import { useRef, useState } from "react";
 import { FILE_LIMITS, validatePdfMetadata, hasPdfSignature, validatePdfPageCount } from "@/lib/file-validation";
 import { Download, FilePlus2, LoaderCircle, Trash2, ArrowUp, ArrowDown } from "lucide-react";
 
-type Props={locale:"en"|"tr"|"ru"};
+type Props={locale:"en"|"tr"};
 const copy={
  en:{choose:"Choose PDF",add:"Add PDF files",run:"Apply changes",working:"Processing…",download:"Download PDF",local:"Files are processed locally in your browser.",remove:"Remove page",up:"Move up",down:"Move down",insert:"Insert pages from another PDF",empty:"Choose a PDF to start.",pages:"Pages",error:"The PDF could not be processed. It may be encrypted, damaged or unsupported.",format:"Select a PDF file.",cancel:"Cancel processing",cancelled:"Processing cancelled."},
- tr:{choose:"PDF seç",add:"PDF dosyaları ekle",run:"Değişiklikleri uygula",working:"İşleniyor…",download:"PDF'i indir",local:"Dosyalar tarayıcında yerel olarak işlenir.",remove:"Sayfayı kaldır",up:"Yukarı taşı",down:"Aşağı taşı",insert:"Başka bir PDF'den sayfa ekle",empty:"Başlamak için PDF seç.",pages:"Sayfalar",error:"PDF işlenemedi. Şifreli, hasarlı veya desteklenmeyen bir dosya olabilir.",format:"Bir PDF dosyası seç.",cancel:"İşlemi iptal et",cancelled:"İşlem iptal edildi."},
- ru:{choose:"Выбрать PDF",add:"Добавить PDF-файлы",run:"Применить изменения",working:"Обработка…",download:"Скачать PDF",local:"Файлы обрабатываются локально в браузере.",remove:"Удалить страницу",up:"Переместить вверх",down:"Переместить вниз",insert:"Добавить страницы из другого PDF",empty:"Выберите PDF, чтобы начать.",pages:"Страницы",error:"Не удалось обработать PDF. Возможно, файл зашифрован, повреждён или не поддерживается.",format:"Выберите файл PDF.",cancel:"Отменить обработку",cancelled:"Обработка отменена."}
+ tr:{choose:"PDF seç",add:"PDF dosyaları ekle",run:"Değişiklikleri uygula",working:"İşleniyor…",download:"PDF'i indir",local:"Dosyalar tarayıcında yerel olarak işlenir.",remove:"Sayfayı kaldır",up:"Yukarı taşı",down:"Aşağı taşı",insert:"Başka bir PDF'den sayfa ekle",empty:"Başlamak için PDF seç.",pages:"Sayfalar",error:"PDF işlenemedi. Şifreli, hasarlı veya desteklenmeyen bir dosya olabilir.",format:"Bir PDF dosyası seç.",cancel:"İşlemi iptal et",cancelled:"İşlem iptal edildi."}
 };
 function save(blob:Blob,name:string){const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
 export function PdfAdvancedWorkspace({locale}:Props){
