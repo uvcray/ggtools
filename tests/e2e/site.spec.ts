@@ -215,6 +215,12 @@ test("image compressor accepts dropped images and ZIP archives and produces down
   await page.getByRole("button", { name: "Tümünü ZIP indir" }).click();
   const download = await downloadPromise;
   expect(download.suggestedFilename()).toBe("ggtools-compressed-images.zip");
+  const stream = await download.createReadStream();
+  expect(stream).not.toBeNull();
+  const chunks: Buffer[] = [];
+  for await (const chunk of stream!) chunks.push(Buffer.from(chunk));
+  const resultArchive = await JSZip.loadAsync(Buffer.concat(chunks));
+  expect(Object.keys(resultArchive.files).some((name) => name.endsWith(".png"))).toBe(true);
 });
 
 test("dark theme is the initial browser preference", async ({ page }) => {
