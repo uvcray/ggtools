@@ -508,3 +508,64 @@ button,input,select,textarea{font-family:inherit}
 .image-compressor-upload.is-dragging{border-color:var(--blue);background:var(--blue-soft);box-shadow:inset 0 0 0 1px var(--blue)}
 .language-switch-flag,.language-menu-popover a>span:first-child{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-variant-emoji:emoji}
 @media(prefers-reduced-motion:reduce){.hero-visual .visual-card-link{animation:none!important}}
+
+
+/* Refined hover language: tactile feedback, clear hierarchy, restrained motion. */
+@media(hover:hover) and (pointer:fine){
+  .nav-link,
+  .back-link,
+  .footer-inner a,
+  .footer-legal a,
+  .category-action,
+  .language-menu-popover a,
+  .search-result,
+  .text-button,
+  .mode-button,
+  .theme-toggle,
+  .language-switch-button,
+  .primary-button,
+  .image-upload,
+  .image-replace,
+  .color-values button,
+  .pdf-tool-card,
+  .tool-list-card,
+  .principles-panel,
+  .privacy-panel{
+    transition:
+      color .2s ease,
+      background-color .2s ease,
+      border-color .2s ease,
+      box-shadow .24s ease,
+      transform .24s cubic-bezier(.2,.75,.25,1),
+      opacity .2s ease;
+  }
+
+  .nav-link:hover{color:var(--raykit-accent-strong);text-shadow:0 0 18px color-mix(in srgb,var(--raykit-accent) 24%,transparent)}
+  .nav-link-discover:hover{background:var(--blue-soft);border-color:color-mix(in srgb,var(--raykit-accent) 52%,var(--line));transform:translateY(-2px)}
+  .back-link:hover{transform:translateX(-3px)}
+  .theme-toggle:hover,.language-switch-button:hover{color:var(--raykit-accent-strong);border-color:color-mix(in srgb,var(--raykit-accent) 60%,var(--line));background:var(--blue-soft);box-shadow:0 6px 18px #00000020;transform:translateY(-2px)}
+  .language-menu[open]>summary{border-color:var(--raykit-accent);background:var(--blue-soft)}
+  .language-menu-popover a:hover{transform:translateX(2px);color:var(--raykit-accent-strong)}
+  .search-shell{transition:border-color .2s ease,box-shadow .24s ease,background-color .2s ease}
+  .search-shell:hover{border-color:color-mix(in srgb,var(--raykit-accent) 42%,var(--line));box-shadow:0 12px 32px #0000001c}
+  .search-result:hover,.search-result-active{transform:translateX(2px)}
+  .category-card,.text-tool-card,.pdf-tool-card,.visual-card-link,.workspace-card{will-change:transform}
+  .category-card:hover,.text-tool-card:hover,.pdf-tool-card:hover{transform:translateY(-4px);box-shadow:0 16px 34px #00000020}
+  .category-card:hover .category-icon,.tool-list-card:hover .tool-list-icon{transform:scale(1.055)}
+  .category-icon,.tool-list-icon,.principle-item-icon{transition:transform .24s cubic-bezier(.2,.75,.25,1),background-color .2s ease,color .2s ease}
+  .category-card:hover .card-arrow,.text-tool-card:hover>svg,.pdf-tool-card:hover>svg{transform:translateX(4px);color:var(--raykit-accent-strong)}
+  .card-arrow,.text-tool-card>svg,.pdf-tool-card>svg{transition:transform .2s ease,color .2s ease}
+  .primary-button:hover{transform:translateY(-2px);box-shadow:0 9px 22px color-mix(in srgb,var(--raykit-accent) 25%,transparent);filter:brightness(1.06)}
+  .primary-button:active,.text-button:active,.mode-button:active{transform:translateY(0) scale(.985)}
+  .text-button:hover,.mode-button:not(.active):hover{border-color:color-mix(in srgb,var(--raykit-accent) 52%,var(--line));background:var(--blue-soft);color:var(--raykit-accent-strong);transform:translateY(-1px)}
+  .image-upload:hover{border-color:var(--raykit-accent);background:color-mix(in srgb,var(--blue-soft) 55%,var(--bg));box-shadow:inset 0 0 0 1px var(--raykit-accent),0 10px 28px #00000012}
+  .image-upload:hover>svg{transform:translateY(-3px) scale(1.04)}
+  .image-upload>svg{transition:transform .22s ease}
+  .image-replace:hover,.category-action:hover{color:var(--raykit-accent-strong)}
+  .color-values button:hover{border-color:var(--raykit-accent);background:var(--blue-soft);color:var(--raykit-accent-strong);transform:translateY(-1px)}
+  .footer-inner a:hover{color:var(--raykit-accent-strong);transform:translateY(-1px)}
+  .privacy-panel:hover{border-color:color-mix(in srgb,var(--raykit-accent) 42%,var(--line));box-shadow:0 14px 34px #00000012}
+}
+@media(prefers-reduced-motion:reduce){
+  .category-icon,.tool-list-icon,.principle-item-icon,.card-arrow,.text-tool-card>svg,.pdf-tool-card>svg{transition:none!important}
+}
