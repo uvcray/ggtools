@@ -411,3 +411,26 @@ test("CSV ⇄ JSON accepts a CSV file", async ({ page }) => {
   await page.getByRole("button", { name: "Dönüştür" }).click();
   await expect(page.locator(".result-text")).toContainText('"name": "Ada"');
 });
+
+
+test("image converter accepts BMP and exports JPEG rather than WebP", async ({ page }) => {
+  const bmp = Buffer.alloc(58);
+  bmp.write("BM", 0, "ascii");
+  bmp.writeUInt32LE(58, 2);
+  bmp.writeUInt32LE(54, 10);
+  bmp.writeUInt32LE(40, 14);
+  bmp.writeInt32LE(1, 18);
+  bmp.writeInt32LE(1, 22);
+  bmp.writeUInt16LE(1, 26);
+  bmp.writeUInt16LE(24, 28);
+  bmp.writeUInt32LE(4, 34);
+  bmp[56] = 255;
+  await page.goto("/tr/images/image-converter");
+  await page.locator('input[type="file"]').setInputFiles({ name: "pixel.bmp", mimeType: "image/bmp", buffer: bmp });
+  await page.getByRole("button", { name: "Görseli dönüştür" }).click();
+  await expect(page.getByRole("button", { name: "Görseli indir" })).toBeVisible();
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Görseli indir" }).click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe("pixel-explore.jpg");
+});
