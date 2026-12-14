@@ -1,33 +1,6 @@
 export type Frequency = "annual" | "quarterly" | "monthly" | "daily";
 const frequencyPeriods: Record<Frequency, number> = { annual: 1, quarterly: 4, monthly: 12, daily: 365 };
 
-export function percentageOf(value: number, percentage: number): number {
-  return value * percentage / 100;
-}
-export function discountResult(price: number, percentage: number) {
-  return { savings: percentageOf(price, percentage), finalPrice: price * (1 - percentage / 100) };
-}
-export function vatResult(value: number, rate: number, mode: "add" | "extract" = "add") {
-  if (mode === "extract") {
-    const net = value / (1 + rate / 100);
-    return { vat: value - net, net, gross: value };
-  }
-  const vat = percentageOf(value, rate);
-  return { vat, net: value, gross: value + vat };
-}
-export function tipResult(bill: number, percentage: number, people: number) {
-  const tip = percentageOf(bill, percentage);
-  const total = bill + tip;
-  return { tip, total, perPerson: total / people };
-}
-function parseIsoDate(value: string): number | null {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
-  const [year, month, day] = value.split("-").map(Number);
-  const timestamp = Date.UTC(year, month - 1, day);
-  const date = new Date(timestamp);
-  if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) return null;
-  return timestamp;
-}
 export function dateDifference(start: string, end: string): number | null {
   const a = parseIsoDate(start), b = parseIsoDate(end);
   return a === null || b === null ? null : Math.abs(b - a) / 86_400_000;
