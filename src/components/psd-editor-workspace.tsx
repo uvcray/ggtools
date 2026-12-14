@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { Download, Eye, EyeOff, FilePlus2, Save, ZoomIn, ZoomOut } from "lucide-react";
 import { readPsd, writePsd } from "ag-psd";
 
-type Locale = "en" | "tr" | "ru";
+type Locale = "en" | "tr";
 type PsdLayer = {
   name?: string; left?: number; top?: number; right?: number; bottom?: number;
   opacity?: number; hidden?: boolean; canvas?: HTMLCanvasElement; children?: PsdLayer[];
