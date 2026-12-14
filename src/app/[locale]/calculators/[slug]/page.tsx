@@ -9,10 +9,10 @@ import { calculatorTools, getCalculatorTool } from "@/config/calculator-tools";
 import { CalculatorWorkspace } from "@/components/calculator-workspace";
 import { UnitConverterWorkspace } from "@/components/unit-converter-workspace";
 export const dynamic = "force-static";
-export function generateStaticParams(){return ["en","tr","ru"].flatMap(locale=>calculatorTools.map(tool=>({locale,slug:tool.slug})));}
+export function generateStaticParams(){return ["en","tr"].flatMap(locale=>calculatorTools.map(tool=>({locale,slug:tool.slug})));}
 export async function generateMetadata({params}:{params:Promise<{locale:string;slug:string}>}):Promise<Metadata>{
  const {locale,slug}=await params;const tool=getCalculatorTool(slug);if(!tool)return {};
- const lang=locale==="tr"?"tr":locale==="ru"?"ru":"en";return pageMetadata(locale,`/calculators/${slug}`,tool.title[lang],tool.description[lang]);
+ const lang=locale==="tr"?"tr":"en";return pageMetadata(locale,`/calculators/${slug}`,tool.title[lang],tool.description[lang]);
 }
 export default async function CalculatorPage({params}:{params:Promise<{locale:string;slug:string}>}){
  const {locale,slug}=await params;const tool=getCalculatorTool(slug);if(!tool)notFound();setRequestLocale(locale);
