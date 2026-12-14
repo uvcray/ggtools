@@ -642,3 +642,6 @@ button,input,select,textarea{font-family:inherit}
 .image-compressor-progress>span{display:block;height:100%;border-radius:inherit;background:var(--blue);transition:width .18s ease}
 .image-compressor-upload:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 @media(max-width:640px){.image-compressor-progress{margin-top:5px}}
+
+.image-compressor-loading{display:flex;align-items:center;gap:9px;margin:12px 0;color:var(--raykit-muted);font-size:.9rem}
+.image-compressor-loading .spin{flex:0 0 auto}
