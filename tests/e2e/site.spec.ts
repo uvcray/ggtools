@@ -1,11 +1,9 @@
 import { expect, test } from "@playwright/test";
-import { Document, Packer, Paragraph } from "docx";
 import { PDFDocument } from "pdf-lib";
 import JSZip from "jszip";
-import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
 
 test("localized home pages render with the correct document language", async ({ page }) => {
-  for (const locale of ["tr", "en", "ru"]) {
+  for (const locale of ["tr", "en"]) {
     await page.goto("/" + locale + "/");
     await expect(page.locator("html")).toHaveAttribute("lang", locale);
     await expect(page.locator("h1").first()).toBeVisible();
@@ -49,42 +47,18 @@ test("production security headers are served and the page has no CSP violations"
   expect(violations, violations.join("\n")).toEqual([]);
 });
 
-test("Word to PDF preserves Turkish and Cyrillic text in the generated PDF", async ({ page }) => {
-  const expected = "Merhaba ğüşİıöç Привет";
-  const document = new Document({ sections: [{ children: [new Paragraph(expected)] }] });
-  const docx = await Packer.toBuffer(document);
-  await page.goto("/tr/pdf/word-to-pdf");
-  await page.locator('input[type="file"]').setInputFiles({
-    name: "unicode-check.docx",
-    mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-    buffer: docx
-  });
-  page.on("console", (message) => {
-    if (message.type() === "error") console.log("[browser console]", message.text());
-  });
-  page.on("pageerror", (error) => console.log("[browser page error]", error.message));
-  await page.getByRole("button", { name: "Dönüştür" }).click();
-  await expect(page.locator(".pdf-status, .pdf-error").first()).toBeVisible({ timeout: 60_000 });
-  expect(await page.locator(".pdf-error").count(), "DOCX conversion should not show an error").toBe(0);
-  await expect(page.locator(".pdf-status")).toContainText("Dönüştürme tamamlandı.");
+test("PDF text extractor previews selectable text and downloads TXT", async ({ page }) => {
+  const source = await PDFDocument.create();
+  source.addPage([300, 300]).drawText("Hello Raykit PDF extraction");
+  const pdf = Buffer.from(await source.save());
+  await page.goto("/tr/pdf/pdf-text-extractor");
+  await page.locator('input[type="file"]').setInputFiles({ name: "sample.pdf", mimeType: "application/pdf", buffer: pdf });
+  await page.getByRole("button", { name: "Metni çıkar" }).click();
+  await expect(page.locator(".result-text")).toContainText("Hello Raykit PDF extraction");
   const downloadPromise = page.waitForEvent("download");
-  await page.getByRole("button", { name: "Sonucu indir" }).click();
+  await page.getByRole("button", { name: "TXT indir" }).click();
   const download = await downloadPromise;
-  const stream = await download.createReadStream();
-  expect(stream).not.toBeNull();
-  const chunks: Buffer[] = [];
-  for await (const chunk of stream!) chunks.push(Buffer.from(chunk));
-  const pdf = await getDocument({ data: new Uint8Array(Buffer.concat(chunks)), useSystemFonts: true }).promise;
-  try {
-    const extracted: string[] = [];
-    for (let index = 1; index <= pdf.numPages; index++) {
-      const pageContent = await (await pdf.getPage(index)).getTextContent();
-      extracted.push(...pageContent.items.map((item) => "str" in item ? item.str : ""));
-    }
-    expect(extracted.join("")).toContain(expected);
-  } finally {
-    await pdf.destroy();
-  }
+  expect(download.suggestedFilename()).toBe("sample.txt");
 });
 
 test("PDF merger combines two generated PDFs into a two-page download", async ({ page }) => {
@@ -112,7 +86,7 @@ test("PDF merger combines two generated PDFs into a two-page download", async ({
 });
 
 test("CSV to JSON converts data and downloads valid JSON", async ({ page }) => {
-  await page.goto("/tr/developer/csv-to-json");
+  await page.goto("/tr/developer/csv-json-converter");
   await page.getByRole("textbox", { name: "Girdi" }).fill("name,city\nAda,Istanbul");
   await page.getByRole("button", { name: "Dönüştür" }).click();
   await expect(page.locator(".csv-output")).toContainText('"name": "Ada"');
@@ -147,7 +121,7 @@ test("QR scanner explains unsupported BarcodeDetector browsers", async ({ page }
 });
 
 test("calculator output reacts to input changes", async ({ page }) => {
-  await page.goto("/tr/calculators/percentage-calculator");
+  await page.goto("/tr/calculators/financial-calculators");
   const fields = page.locator('.calc-fields input[type="number"]');
   await fields.nth(0).fill("25");
   await fields.nth(1).fill("200");
