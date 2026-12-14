@@ -214,7 +214,7 @@ test("image compressor accepts dropped images and ZIP archives and produces down
   const downloadPromise = page.waitForEvent("download");
   await page.getByRole("button", { name: "Tümünü ZIP indir" }).click();
   const download = await downloadPromise;
-  expect(download.suggestedFilename()).toBe("ggtools-compressed-images.zip");
+  expect(download.suggestedFilename()).toBe("raykit-compressed-images.zip");
   const stream = await download.createReadStream();
   expect(stream).not.toBeNull();
   const chunks: Buffer[] = [];
