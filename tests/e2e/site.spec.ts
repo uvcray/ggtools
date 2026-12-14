@@ -300,6 +300,14 @@ test("PDF Editor applies a text signature, watermark and page number", async ({ 
   await page.locator('input[type="file"]').first().setInputFiles({ name: "original.pdf", mimeType: "application/pdf", buffer: pdf });
   await page.getByLabel("Metin imza").fill("Gokhan");
   await page.getByLabel("Filigran metni").fill("CONFIDENTIAL");
+  const signatureCanvas = page.locator('canvas[aria-label="İmza çiz"]');
+  const canvasBox = await signatureCanvas.boundingBox();
+  if (!canvasBox) throw new Error("Signature pad is not visible");
+  await page.mouse.move(canvasBox.x + 30, canvasBox.y + 55);
+  await page.mouse.down();
+  await page.mouse.move(canvasBox.x + 80, canvasBox.y + 30);
+  await page.mouse.move(canvasBox.x + 130, canvasBox.y + 60);
+  await page.mouse.up();
   await page.getByLabel("Sayfa numarası ekle").check();
   await page.getByRole("button", { name: "Değişiklikleri uygula" }).click();
   const downloadPromise = page.waitForEvent("download");
