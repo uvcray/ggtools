@@ -30,6 +30,7 @@ The tool registries in `src/config/*-tools.ts` are the source of truth for tool 
 - pdf-lib and PDF.js for PDF operations
 - Browser Canvas APIs for image operations
 - ag-psd for local PSD parsing
+- heic-to for on-demand HEIC/HEIF decoding (LGPL-3.0; separately loaded on conversion)
 - JSZip for ZIP input/output
 - Web Crypto API for SHA-256
 - Vercel static hosting target
@@ -64,7 +65,7 @@ Manual browser testing is tracked in [docs/QA_CHECKLIST.md](docs/QA_CHECKLIST.md
 - PDF text extraction does not perform OCR. Scanned PDFs without a text layer return no selectable text.
 - Plain-text PDF generation does not preserve rich formatting from office documents.
 - PDF compression targets eligible embedded images and may not reduce every document's size.
-- HEIC decoding depends on browser capabilities until a dedicated decoder is integrated.
+- HEIC decoding uses a dedicated browser-side WebAssembly decoder that is loaded only when the conversion runs.
 - QR live scanning depends on browser support for the Barcode Detection API.
 - GIF input in the generic image workspace is handled as a still image, not as an animated sequence.
 - JWT decoding displays header and payload only; it does not verify signatures.

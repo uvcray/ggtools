@@ -87,7 +87,7 @@ Percentage, discount, VAT and tip calculations share one tabbed workspace. Valid
 - PDF text extraction does not perform OCR.
 - Plain-text PDF generation does not preserve rich formatting from office documents.
 - PDF compression only recompresses eligible embedded images.
-- HEIC decoding depends on browser support until a dedicated decoder is integrated.
+- HEIC decoding uses a dedicated browser-side decoder loaded only when needed.
 - QR live scanning depends on browser support for the Barcode Detection API.
 - JWT decoding does not verify signatures.
 - GIF input in the generic image workspace is processed as a still image.
