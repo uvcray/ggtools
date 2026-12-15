@@ -25,7 +25,16 @@ jobs:
       - run: npm ci
       - run: npx playwright install chromium
       - run: npm run build
-      - run: npm run test:e2e
+      - name: Core and navigation tests (desktop)
+        run: npm run test:e2e -- --project=chromium --grep "\\[core\\]"
+      - name: PDF workflows (desktop)
+        run: npm run test:e2e -- --project=chromium --grep "\\[pdf\\]"
+      - name: Image workflows (desktop)
+        run: npm run test:e2e -- --project=chromium --grep "\\[images\\]"
+      - name: Developer utilities (desktop)
+        run: npm run test:e2e -- --project=chromium --grep "\\[developer\\]"
+      - name: Mobile layout smoke tests
+        run: npm run test:e2e -- --project=mobile-chromium --grep "\\[mobile\\]"
       - name: Upload Playwright failure artifacts
         if: always()
         uses: actions/upload-artifact@v4
