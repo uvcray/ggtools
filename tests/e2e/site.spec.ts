@@ -278,7 +278,7 @@ test("[pdf] global drag-and-drop adds a PDF to the active file tool", async ({ p
   source.addPage([300, 300]).drawText("Dropped PDF content");
   const pdf = Buffer.from(await source.save());
   await page.goto("/tr/pdf/pdf-text-extractor");
-  await expect(page.locator("html[data-global-drop-ready="true"]")).toBeAttached();
+  await expect(page.locator('html[data-global-drop-ready="true"]')).toBeAttached();
   await page.evaluate((base64) => {
     const bytes = Uint8Array.from(atob(base64), (character) => character.charCodeAt(0));
     const file = new File([bytes], "dropped.pdf", { type: "application/pdf" });
