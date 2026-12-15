@@ -5,38 +5,37 @@ A privacy-first collection of useful tools that process user inputs locally in t
 ## Product direction
 
 - Markets: Türkiye and global
-- Supported interface and tool languages: Turkish, English and Russian
-- Spanish has been removed
+- Supported interface and tool languages: Turkish and English
 - Themes: light and dark
 - Core principle: no accounts, no application backend, no uploads of user inputs.
 
-## Current tool inventory
+## Current target tool inventory
 
-The application currently contains **40 tools across five categories**.
+The revised catalog contains **41 tools across five categories**.
 
 | Category | Count | Tools |
 |---|---:|---|
-| PDF & Documents | 11 | PDF Merger, PDF Splitter, PDF Compressor, PDF Editor, PDF to Word, PDF to Excel, Word to PDF, Excel to PDF, PDF Rotate, PDF to Image, Image to PDF |
-| Images | 7 | Image Compressor, Image Resizer, Image Converter, Image Cropper, PSD & AI Viewer, Color Picker, QR Code Scanner |
-| Text | 3 | Word Counter, Case Converter, Text Diff |
-| Calculators | 11 | Percentage, Discount, VAT, Tip, Date Difference, Compound Interest, Unit Converter, Age, Loan, Business Days, Time Duration |
-| Developer Tools | 8 | JSON Formatter, Base64 Encoder/Decoder, URL Encoder/Decoder, CSV to JSON, JSON to CSV, QR Code Generator, Password Generator, UUID Generator |
+| PDF & Documents | 9 | PDF Merger, PDF Splitter, PDF Compressor, PDF Editor, Extract Text from PDF, Plain Text to PDF, PDF Rotate, PDF to Image, Image to PDF |
+| Images | 9 | Image Compressor, Image Resizer, Image Converter, Image Cropper, PSD Editor, Color Picker, QR Code Scanner, Image Metadata Cleaner, HEIC to JPG |
+| Text | 4 | Word Counter, Case Converter, Text Diff, Text Cleaner |
+| Calculators | 8 | Financial Calculators, Date Difference, Compound Interest, Unit Converter, Age, Loan, Business Days, Time Duration |
+| Developer Tools | 11 | JSON Formatter, Base64 Encoder/Decoder, URL Encoder/Decoder, CSV ⇄ JSON, QR Code Generator, Password Generator, UUID Generator, SHA-256 Hash, JWT Decoder, Timestamp Converter, Regex Tester |
 
-The tool registries in `src/config/*-tools.ts` are the source of truth for tool slugs, titles and descriptions. The product has five categories: PDF, Images, Text, Calculators and Developer Tools.
+The tool registries in `src/config/*-tools.ts` are the source of truth for tool slugs, titles and descriptions.
 
 ## Architecture and technology
 
-- Next.js App Router with static export
-- TypeScript strict mode and React
-- Tailwind CSS
-- next-intl localization with statically generated locale-prefixed routes
+- Next.js App Router, TypeScript strict mode and React
+- Tailwind CSS and next-intl
 - pdf-lib and PDF.js for PDF operations
 - Browser Canvas APIs for image operations
 - ag-psd for local PSD parsing
-- ExcelJS Community and docx tooling for document conversion
+- heic-to for on-demand HEIC/HEIF decoding (LGPL-3.0; separately loaded on conversion)
+- JSZip for ZIP input/output
+- Web Crypto API for SHA-256
 - Vercel static hosting target
 
-**No application API routes, database, account system or server-side file processing are used.** The production build is exported as static files. User files, text, passwords, camera frames and calculator inputs are processed in the browser and are not uploaded to a Raykit application server. The hosting provider still handles ordinary connection metadata required to deliver the website.
+No application API routes, database, account system or server-side file processing are used. User files and text are processed in the browser and are not uploaded to a Raykit application server. Hosting infrastructure still handles ordinary connection metadata.
 
 ## Development
 
@@ -51,31 +50,25 @@ Quality checks:
 
 ```bash
 npm run test
+npm run i18n:check
+npm run security:audit
 npm run typecheck
 npm run lint
 npm run build
+npm run smoke:static
 ```
 
-GitHub Actions runs the dependency audit, unit tests, typecheck, lint and production build. Automated tests cover calculator logic, the 40-tool inventory, file-validation boundaries and CSV parsing. The static-export smoke test checks all 120 localized tool routes and key legal/compressor routes after the build. The npm lockfile is committed and CI uses `npm ci` for reproducible dependency installation.\n\nManual browser testing is tracked separately in [`docs/QA_CHECKLIST.md`](docs/QA_CHECKLIST.md). CI success does not mean that every file workflow has been manually verified.
-
-## Privacy and file handling
-
-- Tool inputs and generated results remain in the browser.
-- No file, text, password or calculation input is sent to a Raykit application server.
-- Hosting infrastructure may process basic request metadata such as IP address, browser information and request logs for delivery, security and reliability.
-- Camera access is requested only when the QR scanner's live-camera mode is started. Camera frames are processed locally.
-- File size, format, browser capability and processing limits vary by tool. Check each tool's page before using it for important work.
+Manual browser testing is tracked in [docs/QA_CHECKLIST.md](docs/QA_CHECKLIST.md). CI success does not replace real-file browser verification.
 
 ## Known product limitations
 
-- PDF-to-Word and PDF-to-Excel currently extract text; they do not guarantee preservation of original page layout or table structure.
-- Word-to-PDF and Excel-to-PDF are text-oriented conversions and may not preserve the source document's formatting.
+- PDF text extraction does not perform OCR. Scanned PDFs without a text layer return no selectable text.
+- Plain-text PDF generation does not preserve rich formatting from office documents.
 - PDF compression targets eligible embedded images and may not reduce every document's size.
+- HEIC decoding uses a dedicated browser-side WebAssembly decoder that is loaded only when the conversion runs.
 - QR live scanning depends on browser support for the Barcode Detection API.
-- Illustrator AI preview depends on a PDF-compatible embedded preview.
-- GIF input in the image workspace is handled as a still image, not as an animated sequence.
-- Text Diff uses a Myers line-diff algorithm to preserve alignment after insertions and deletions.
-- All public pages and tool interfaces are localized in English, Turkish and Russian. Spanish routes and translation resources have been removed.
+- GIF input in the generic image workspace is handled as a still image, not as an animated sequence.
+- JWT decoding displays header and payload only; it does not verify signatures.
 
 ## Development principles
 
@@ -84,14 +77,14 @@ GitHub Actions runs the dependency audit, unit tests, typecheck, lint and produc
 3. User content is processed locally, not uploaded.
 4. Clear limits, errors and privacy disclosures.
 5. Every published tool must have meaningful guidance.
-6. Automated tests must cover core transformations, calculations and file-processing boundaries.
-7. Do not claim full-fidelity document conversion unless it is verified.
+6. Tests must cover core transformations and file-processing boundaries.
 
 ## Project documentation
 
 - `docs/PRD.md`: product requirements and scope
 - `docs/ARCHITECTURE.md`: technical architecture
-- `docs/ROADMAP.md`: implementation priorities\n- `docs/QA_CHECKLIST.md`: manual test scenarios and release sign-off
+- `docs/ROADMAP.md`: implementation priorities
+- `docs/QA_CHECKLIST.md`: manual test scenarios and release sign-off
 
 ## Brand and domain
 

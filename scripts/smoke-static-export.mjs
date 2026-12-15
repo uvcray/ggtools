@@ -8,7 +8,7 @@ import { calculatorTools } from "../src/config/calculator-tools.ts";
 import { developerTools } from "../src/config/developer-tools.ts";
 
 const outputDirectory = path.resolve("out");
-const locales = ["en", "tr", "ru"];
+const locales = ["en", "tr"];
 const groups = [
   ["pdf", pdfTools],
   ["images", imageTools],
@@ -57,7 +57,7 @@ for (const locale of locales) {
   }
 
   const allTools = await readExportedRoute(locale, "tools");
-  assert.ok(allTools.includes(locale === "tr" ? "41 kullanıma hazır araca" : locale === "ru" ? "41 доступных инструментов" : "41 available tools"));
+  assert.ok(allTools.includes(locale === "tr" ? "41 kullanıma hazır araca" : "41 available tools"));
   const privacy = await readExportedRoute(locale, "privacy");
   const terms = await readExportedRoute(locale, "terms");
   const privacyParagraphs = (privacy.match(/<article class="legal-content">[\s\S]*?<\/article>/)?.[0].match(/<p(?:\s|>)/g) ?? []).length;
@@ -65,15 +65,15 @@ for (const locale of locales) {
   assert.ok(privacyParagraphs >= 5, `Privacy policy paragraphs missing for ${locale}`);
   assert.ok(termsParagraphs >= 4, `Terms paragraphs missing for ${locale}`);
   const editor = await readExportedRoute(locale, "pdf/pdf-editor");
-  const editorLabel = locale === "tr" ? "PDF seç" : locale === "ru" ? "Выбрать PDF" : "Choose PDF";
+  const editorLabel = locale === "tr" ? "PDF seç" : "Choose PDF";
   assert.ok(editor.includes(editorLabel), `PDF Editor workspace missing for ${locale}`);
   const psdEditor = await readExportedRoute(locale, "images/psd-editor");
-  assert.ok(psdEditor.includes(locale === "tr" ? "PSD dosyası aç" : locale === "ru" ? "Открыть PSD" : "Open PSD"), `PSD Editor workspace missing for ${locale}`);
+  assert.ok(psdEditor.includes(locale === "tr" ? "PSD dosyası aç" : "Open PSD"), `PSD Editor workspace missing for ${locale}`);
   const imageCompressor = await readExportedRoute(locale, "images/image-compressor");
-  assert.match(imageCompressor, /value=["']7["']/, `Image compressor default target is not 7 MB for ${locale}`);
+  assert.match(imageCompressor, /value=["']6["']/, `Image compressor default target is not 6 MB for ${locale}`);
 }
 
-assert.equal(checkedRoutes, 41 * locales.length, "Expected all 123 localized tool routes");
+assert.equal(checkedRoutes, 41 * locales.length, "Expected all 82 localized tool routes");
 await access(path.join(outputDirectory, "sitemap.xml"));
 await access(path.join(outputDirectory, "robots.txt"));
 process.stdout.write(`Static export smoke test passed: ${checkedRoutes} localized tool routes, legal pages, PDF Editor, 7 MB image default, sitemap and robots.\n`);

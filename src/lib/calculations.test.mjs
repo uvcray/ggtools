@@ -1,28 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  percentageOf, discountResult, vatResult, tipResult, dateDifference,
+  dateDifference,
   compoundInterest, loanResult, ageAt, businessDaysBetween, timeDuration, convertByFactor, convertTemperature
 } from "./calculations.ts";
-
-test("percentage and discount calculations", () => {
-  assert.equal(percentageOf(200, 15), 30);
-  assert.deepEqual(discountResult(1000, 20), { savings: 200, finalPrice: 800 });
-  assert.deepEqual(discountResult(250, 0), { savings: 0, finalPrice: 250 });
-});
-
-test("VAT can be added or extracted without confusing net and gross", () => {
-  assert.deepEqual(vatResult(100, 20), { vat: 20, net: 100, gross: 120 });
-  const extracted = vatResult(120, 20, "extract");
-  assert.ok(Math.abs(extracted.net - 100) < 1e-10);
-  assert.ok(Math.abs(extracted.vat - 20) < 1e-10);
-  assert.equal(extracted.gross, 120);
-});
-
-test("tip is split evenly and zero tip is supported", () => {
-  assert.deepEqual(tipResult(100, 10, 2), { tip: 10, total: 110, perPerson: 55 });
-  assert.deepEqual(tipResult(0, 0, 4), { tip: 0, total: 0, perPerson: 0 });
-});
 
 test("date difference is absolute, leap-day aware, and rejects impossible dates", () => {
   assert.equal(dateDifference("2024-02-28", "2024-03-01"), 2);

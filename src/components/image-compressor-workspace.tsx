@@ -5,13 +5,13 @@ import { Download, FileArchive, FilePlus2, LoaderCircle, Trash2, XCircle } from 
 import { FILE_LIMITS, hasCommonImageSignature, validateImageDimensions, validateZipMetadata } from "@/lib/file-validation";
 
 type Entry = { id: string; file: File; url: string; blob?: Blob; outName?: string; status: string; progress: number };
-type Props = { locale: "en" | "tr" | "ru" };
+type Props = { locale: "en" | "tr" };
 
 const words = {
   en: {
     upload: "Drop images or a ZIP file here, or click to choose",
     adding: "Loading files into your browser…",
-    hint: "JPEG, PNG and WebP keep their format. GIF and BMP images are converted to JPEG. ZIP archives are supported.",
+    hint: "JPEG and PNG keep their format. WebP, GIF and BMP images are converted to JPEG. ZIP archives are supported.",
     target: "Target size", force: "Process files already below the target", start: "Start compression", cancel: "Cancel processing",
     zip: "Download all as ZIP", clear: "Clear list", wait: "Processing…", pending: "Waiting", done: "Done",
     small: "Smallest result; target not reached", failed: "Could not process this image", cancelled: "Cancelled",
@@ -21,22 +21,12 @@ const words = {
   tr: {
     upload: "Görselleri veya ZIP dosyasını buraya bırak ya da seç",
     adding: "Dosyalar tarayıcıya yükleniyor…",
-    hint: "JPEG, PNG ve WebP biçimleri korunur. GIF ve BMP görselleri JPEG formatına dönüştürülür. ZIP arşivleri desteklenir.",
+    hint: "JPEG ve PNG biçimleri korunur. WebP, GIF ve BMP görselleri JPEG formatına dönüştürülür. ZIP arşivleri desteklenir.",
     target: "Hedef boyut", force: "Hedef boyutun altındaki dosyaları da işle", start: "Sıkıştırmayı başlat", cancel: "İşlemi iptal et",
     zip: "Tümünü ZIP indir", clear: "Listeyi temizle", wait: "İşleniyor…", pending: "Bekliyor", done: "Tamamlandı",
     small: "En düşük boyut elde edildi; hedefe ulaşılamadı", failed: "Görsel işlenemedi", cancelled: "İptal edildi",
     download: "İndir", remove: "Kaldır", local: "Tüm işlemler tarayıcında yapılır. Dosyalar sunucuya yüklenmez.",
     error: "Dosya veya ZIP arşivi okunamadı. Formatını ve boyutunu kontrol et.",
-  },
-  ru: {
-    upload: "Перетащите изображения или ZIP-файл сюда либо нажмите для выбора",
-    adding: "Загрузка файлов в браузер…",
-    hint: "Форматы JPEG, PNG и WebP сохраняются. GIF и BMP преобразуются в JPEG. Поддерживаются ZIP-архивы.",
-    target: "Целевой размер", force: "Обрабатывать файлы, которые уже меньше целевого размера", start: "Начать сжатие", cancel: "Отменить обработку",
-    zip: "Скачать всё в ZIP", clear: "Очистить список", wait: "Обработка…", pending: "Ожидание", done: "Готово",
-    small: "Получен минимальный размер; целевой размер не достигнут", failed: "Не удалось обработать изображение", cancelled: "Отменено",
-    download: "Скачать", remove: "Удалить", local: "Вся обработка выполняется в браузере. Файлы никуда не загружаются.",
-    error: "Не удалось прочитать файл или ZIP-архив. Проверьте формат и размер.",
   },
 };
 const fmt = (n: number) => n < 1048576 ? Math.round(n / 1024) + " KB" : (n / 1048576).toFixed(2) + " MB";
@@ -86,7 +76,7 @@ export function ImageCompressorWorkspace({ locale }: Props) {
   const [items, setItems] = useState<Entry[]>([]);
   const itemsRef = useRef<Entry[]>([]);
   const cancelRef = useRef(false);
-  const [target, setTarget] = useState(7);
+  const [target, setTarget] = useState(6);
   const [force, setForce] = useState(false);
   const [busy, setBusy] = useState(false);
   const [adding, setAdding] = useState(false);
@@ -156,7 +146,7 @@ export function ImageCompressorWorkspace({ locale }: Props) {
     const queue = itemsRef.current;
     if (!queue.length || busy) return;
     cancelRef.current = false; setBusy(true); setError("");
-    const safeTarget = Number.isFinite(target) ? Math.min(100, Math.max(0.2, target)) : 7;
+    const safeTarget = Number.isFinite(target) ? Math.min(100, Math.max(0.2, target)) : 6;
     const targetBytes = safeTarget * 1048576;
     try {
       for (const item of queue) {
@@ -166,7 +156,7 @@ export function ImageCompressorWorkspace({ locale }: Props) {
         let bitmap: ImageBitmap | null = null;
         try {
           const sourceMime = imageMime(item.file);
-          const convertToJpeg = sourceMime === "image/gif" || sourceMime === "image/bmp";
+          const convertToJpeg = sourceMime === "image/gif" || sourceMime === "image/bmp" || sourceMime === "image/webp";
           const outputMime = convertToJpeg ? "image/jpeg" : sourceMime;
           
           if (item.file.size <= targetBytes && !force && !convertToJpeg) {

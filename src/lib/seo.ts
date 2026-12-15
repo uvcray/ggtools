@@ -1,6 +1,6 @@
-const localeTags: Record<string,string> = { en: "en_US", tr: "tr_TR", ru: "ru_RU" };
+const localeTags: Record<string,string> = { en: "en_US", tr: "tr_TR" };
 
-export function pageMetadata(locale:string,path:string,title:string,description:string,locales:string[] = ["en","tr","ru"]) {
+export function pageMetadata(locale:string,path:string,title:string,description:string,locales:string[] = ["en","tr"]) {
   const canonical = "/" + locale + path;
   const indexable = locales.includes(locale);
   return {
