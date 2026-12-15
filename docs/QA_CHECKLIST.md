@@ -4,8 +4,8 @@ This checklist records real browser verification. A checked item means the workf
 
 ## Global checks
 
-- [ ] CI: dependency audit, unit tests, i18n check, security audit, TypeScript, ESLint and production build.
-- [ ] Static export smoke test covers all active English and Turkish routes.
+- [x] CI: dependency audit, unit tests, i18n check, security audit, TypeScript, ESLint and production build.
+- [x] Static export smoke test covers all active English and Turkish routes.
 - [ ] Every file tool supports drag-and-drop and standard file selection.
 - [ ] File size, format, signature and processing limits are enforced.
 - [ ] Page is usable at 360 px and desktop widths without horizontal overflow.
