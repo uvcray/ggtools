@@ -62,6 +62,7 @@ export function CsvConverterWorkspace({ locale }: { locale: Locale }) {
 
   const changeDirection = (next: Direction) => {
     setDirection(next);
+    setInput("");
     setOutput("");
     setError("");
     setStatus("");
