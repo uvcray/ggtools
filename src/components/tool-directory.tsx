@@ -1,3 +1,28 @@
-"use client";import {useMemo,useState} from "react";import {Search,ArrowUpRight,ArrowLeft} from "lucide-react";import {Link} from "@/i18n/navigation";
-type Item={slug:string;title:string;description:string;href:string;category:string;categoryLabel:string};type Props={items:Item[];labels:Record<string,string>;locale:"en"|"tr"};function normalizeSearch(value:string,locale:"en"|"tr"){return value.normalize("NFD").replace(/\p{M}/gu,"").toLocaleLowerCase(locale==="tr"?"tr-TR":"en-US").replace(/ı/g,"i");}
-export function ToolDirectory({items,labels,locale}:Props){const [query,setQuery]=useState("");const [category,setCategory]=useState("all");const categories=[["all",labels.all],...Array.from(new Map(items.map(x=>[x.category,x.categoryLabel])).entries())];const results=useMemo(()=>{const q=normalizeSearch(query.trim(),locale);return items.filter(x=>(category==="all"||x.category===category)&&(!q||normalizeSearch(`${x.title} ${x.description} ${x.slug}`,locale).includes(q)));},[items,query,category,locale]);return <section className="tool-page section-wrap"><Link href="/" className="back-link"><ArrowLeft size={15}/>{labels.back}</Link><div className="tool-page-heading"><span className="section-eyebrow">{labels.eyebrow}</span><h1>{labels.title}</h1><p>{labels.description}</p></div><div className="search-shell"><Search size={18}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder={labels.search} aria-label={labels.search}/></div><div className="gen-actions tool-directory-filters">{categories.map(([id,label])=><button key={id} className={category===id?"primary-button":"secondary-button"} onClick={()=>setCategory(id)}>{label}</button>)}</div><p className="tool-hint">{results.length} {labels.result}</p><div className="text-tool-list">{results.map(item=><Link href={item.href} className="text-tool-card" key={item.slug}><span className="tool-list-copy"><strong>{item.title}</strong><small>{item.description}</small></span><ArrowUpRight size={18}/></Link>)}</div>{!results.length?<p className="calc-empty">{labels.empty}</p>:null}</section>;}
+"use client";
+import {useMemo,useState} from "react";
+import {Search,ArrowUpRight,ArrowLeft} from "lucide-react";
+import {Link} from "@/i18n/navigation";
+
+type Item={slug:string;title:string;description:string;href:string;category:string;categoryLabel:string};
+type Props={items:Item[];labels:Record<string,string>;locale:"en"|"tr"};
+const categoryOrder=["pdf","image","text","calculators","developer"];
+const categoryAccent:Record<string,string>={pdf:"red",image:"violet",text:"cyan",calculators:"amber",developer:"green"};
+function normalizeSearch(value:string,locale:"en"|"tr"){return value.normalize("NFD").replace(/\p{M}/gu,"").toLocaleLowerCase(locale==="tr"?"tr-TR":"en-US").replace(/ı/g,"i");}
+export function ToolDirectory({items,labels,locale}:Props){
+ const [query,setQuery]=useState("");
+ const results=useMemo(()=>{const q=normalizeSearch(query.trim(),locale);return items.filter(x=>!q||normalizeSearch(`${x.title} ${x.description} ${x.slug}`,locale).includes(q));},[items,query,locale]);
+ const groups=categoryOrder.map(id=>({id,label:items.find(x=>x.category===id)?.categoryLabel??"",items:results.filter(x=>x.category===id)})).filter(group=>group.items.length>0);
+ return <section className="tool-page section-wrap">
+  <Link href="/" className="back-link"><ArrowLeft size={15}/>{labels.back}</Link>
+  <div className="tool-page-heading"><span className="section-eyebrow">{labels.eyebrow}</span><h1>{labels.title}</h1><p>{labels.description}</p></div>
+  <div className="search-shell tool-directory-search"><Search size={18}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder={labels.search} aria-label={labels.search}/></div>
+  <p className="tool-hint tool-directory-count" aria-live="polite">{results.length} {labels.result}</p>
+  {groups.map(group=><section className={`tool-category-section tools-accent-${group.id}`} key={group.id}>
+   <div className="tool-category-heading"><h2>{group.label}</h2><span>{group.items.length.toString().padStart(2,"0")}</span></div>
+   <div className="tool-directory-grid">{group.items.map(item=><Link href={item.href} className={`tool-directory-card accent-${categoryAccent[item.category]??"blue"}`} key={item.slug}>
+    <span className="tool-directory-card-copy"><strong>{item.title}</strong><small>{item.description}</small></span><span className="tool-directory-card-arrow"><ArrowUpRight size={18}/></span>
+   </Link>)}</div>
+  </section>)}
+  {!results.length?<p className="calc-empty">{labels.empty}</p>:null}
+ </section>;
+}
