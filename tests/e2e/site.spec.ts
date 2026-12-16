@@ -590,3 +590,21 @@ test("[pdf] image to PDF creates one page per uploaded image", async ({ page }) 
   const output = await PDFDocument.load(Buffer.concat(chunks));
   expect(output.getPageCount()).toBe(2);
 });
+
+
+test("[mobile] core workspaces have no horizontal overflow at phone width", async ({ page }) => {
+  for (const route of [
+    "/tr/pdf/pdf-editor",
+    "/tr/images/image-compressor",
+    "/tr/developer/csv-json-converter",
+    "/tr/calculators/financial-calculators",
+    "/tr/images/psd-editor"
+  ]) {
+    await page.goto(route);
+    const dimensions = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      content: document.documentElement.scrollWidth
+    }));
+    expect(dimensions.content, route).toBeLessThanOrEqual(dimensions.viewport + 1);
+  }
+});
