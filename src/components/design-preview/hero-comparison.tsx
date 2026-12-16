@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Link from "@/i18n/navigation";
+import { Link } from "@/i18n/navigation";
 import { ArrowRight, Check, FileText, Image as ImageIcon, ShieldCheck, Zap } from "lucide-react";
 import { ToolSearch } from "@/components/tool-search";
 import styles from "./hero-comparison.module.css";
@@ -38,8 +38,8 @@ export function HeroComparison({ locale }: { locale: "tr" | "en" }) {
             <ToolSearch />
             <div className={styles.taskLinks}>
               <span>{tr ? "POPÜLER GÖREVLER" : "POPULAR TASKS"}</span>
-              <a href="/tr/pdf/pdf-editor">{tr ? "PDF imzala" : "Sign a PDF"}</a>
-              <a href="/tr/images/image-compressor">{tr ? "Görsel sıkıştır" : "Compress image"}</a>
+              <Link href="/pdf/pdf-editor">{tr ? "PDF imzala" : "Sign a PDF"}</a>
+              <Link href="/images/image-compressor">{tr ? "Görsel sıkıştır" : "Compress image"}</a>
               <a href="/tr/calculators/financial-calculators">{tr ? "KDV hesapla" : "Calculate VAT"}</a>
             </div>
             <div className={styles.privacy}><ShieldCheck size={15} />{tr ? "Desteklenen araçlarda dosyaların cihazında kalır." : "Your files stay on your device in supported tools."}</div>
@@ -54,9 +54,9 @@ export function HeroComparison({ locale }: { locale: "tr" | "en" }) {
             <p>{tr ? "Araç adını bilmen gerekmiyor. Ne yapmak istediğini yaz, doğru araca ulaş." : "You don't need to know the tool name. Describe what you want to do and find the right tool."}</p>
             <ToolSearch />
             <div className={styles.taskGrid}>
-              <a href="/tr/pdf/pdf-editor"><FileText /><span><b>{tr ? "PDF imzala" : "Sign a PDF"}</b><small>{tr ? "İmzalı PDF dosyası oluştur" : "Create a signed PDF"}</small></span><ArrowRight /></a>
-              <a href="/tr/images/image-compressor"><ImageIcon /><span><b>{tr ? "Görsel sıkıştır" : "Compress an image"}</b><small>{tr ? "Daha küçük boyutlu görsel al" : "Get a smaller image file"}</small></span><ArrowRight /></a>
-              <a href="/tr/developer/csv-json-converter"><span className={styles.codeIcon}>{"{ }"}</span><span><b>CSV ⇄ JSON</b><small>{tr ? "Veri formatını dönüştür" : "Convert data formats"}</small></span><ArrowRight /></a>
+              <Link href="/pdf/pdf-editor"><FileText /><span><b>{tr ? "PDF imzala" : "Sign a PDF"}</b><small>{tr ? "İmzalı PDF dosyası oluştur" : "Create a signed PDF"}</small></span><ArrowRight /></a>
+              <Link href="/images/image-compressor"><ImageIcon /><span><b>{tr ? "Görsel sıkıştır" : "Compress an image"}</b><small>{tr ? "Daha küçük boyutlu görsel al" : "Get a smaller image file"}</small></span><ArrowRight /></a>
+              <Link href="/developer/csv-json-converter"><span className={styles.codeIcon}>{"{ }"}</span><span><b>CSV ⇄ JSON</b><small>{tr ? "Veri formatını dönüştür" : "Convert data formats"}</small></span><ArrowRight /></a>
             </div>
             <div className={styles.privacy}><ShieldCheck size={15} />{tr ? "Üyelik yok. Desteklenen işlemler tarayıcıda gerçekleşir." : "No account. Supported operations run in your browser."}</div>
           </div>
