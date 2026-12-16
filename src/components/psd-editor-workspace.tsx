@@ -99,6 +99,7 @@ export function PsdEditorWorkspace({ locale }: { locale: Locale }) {
       const radians = form.rotation * Math.PI / 180;
       const w = Math.max(1, Math.ceil(Math.abs(form.width * Math.cos(radians)) + Math.abs(form.height * Math.sin(radians))));
       const h = Math.max(1, Math.ceil(Math.abs(form.width * Math.sin(radians)) + Math.abs(form.height * Math.cos(radians))));
+      if (w > MAX_PSD_DIMENSION || h > MAX_PSD_DIMENSION || w * h > MAX_PSD_PIXELS) { setError(t.error); return; }
       const canvas = document.createElement("canvas"); canvas.width = w; canvas.height = h;
       const ctx = canvas.getContext("2d"); if (!ctx) return;
       ctx.translate(w / 2, h / 2); ctx.rotate(radians);
