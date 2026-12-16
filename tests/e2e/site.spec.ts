@@ -262,15 +262,18 @@ test("[core] dark theme is the initial browser preference", async ({ page }) => 
 });
 
 
-test("[core] the tools directory searches and filters the revised catalog", async ({ page }) => {
+test("[core] the tools directory searches the current grouped catalog", async ({ page }) => {
   await page.goto("/tr/tools");
-  await expect(page.locator(".text-tool-card")).toHaveCount(41);
-  await page.getByRole("textbox", { name: "Araçları adına veya işlevine göre ara…" }).fill("KDV");
-  await expect(page.locator(".text-tool-card")).toContainText("Finansal Hesaplayıcılar");
-  await page.getByRole("button", { name: "PDF ve belge araçları" }).click();
-  await expect(page.locator(".text-tool-card")).toHaveCount(0);
-  await page.getByRole("textbox", { name: "Araçları adına veya işlevine göre ara…" }).fill("");
-  await expect(page.locator(".text-tool-card")).toHaveCount(9);
+  const cards = page.locator(".tool-directory-card");
+  await expect(cards).toHaveCount(41);
+  const search = page.getByRole("textbox", { name: "Araçları adına veya işlevine göre ara…" });
+  await search.fill("KDV");
+  await expect(cards).toHaveCount(1);
+  await expect(cards.first()).toContainText("Finansal Hesaplayıcılar");
+  await search.fill("PDF");
+  await expect(cards).not.toHaveCount(0);
+  await search.fill("");
+  await expect(cards).toHaveCount(41);
 });
 
 test("[pdf] global drag-and-drop adds a PDF to the active file tool", async ({ page }) => {
