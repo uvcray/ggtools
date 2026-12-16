@@ -64,13 +64,12 @@ export function FinancialCalculatorsWorkspace({ locale }: { locale: Locale }) {
 
   return (
     <div className="workspace-card calculator-card">
-      <div className="gen-actions" role="tablist" aria-label={locale === "tr" ? "Hesaplama türü" : "Calculation type"}>
+      <div className="gen-actions" role="group" aria-label={locale === "tr" ? "Hesaplama türü" : "Calculation type"}>
         {(["percentage", "discount", "vat", "tip"] as Tab[]).map((key, index) => (
           <button
             key={key}
             type="button"
-            role="tab"
-            aria-selected={tab === key}
+            aria-pressed={tab === key}
             className={tab === key ? "primary-button" : "secondary-button"}
             onClick={() => setTab(key)}
           >
