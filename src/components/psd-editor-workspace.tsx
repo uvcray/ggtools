@@ -28,6 +28,23 @@ function patchLayerTree(items: PsdLayer[] | undefined, target: PsdLayer, patch: 
   });
   return { layers, selected };
 }
+const MAX_PSD_PIXELS = 40_000_000;
+const MAX_PSD_DIMENSION = 30_000;
+
+async function validatePsdHeader(file: File) {
+  const buffer = await file.slice(0, 26).arrayBuffer();
+  if (buffer.byteLength !== 26) return false;
+  const view = new DataView(buffer);
+  const signature = new TextDecoder().decode(new Uint8Array(buffer, 0, 4));
+  const version = view.getUint16(4, false);
+  const height = view.getUint32(14, false);
+  const width = view.getUint32(18, false);
+  return signature === "8BPS" && version === 1 &&
+    width > 0 && height > 0 &&
+    width <= MAX_PSD_DIMENSION && height <= MAX_PSD_DIMENSION &&
+    width * height <= MAX_PSD_PIXELS;
+}
+
 function download(blob: Blob, filename: string) {
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement("a");
@@ -53,8 +70,9 @@ export function PsdEditorWorkspace({ locale }: { locale: Locale }) {
     if (!file.name.toLowerCase().endsWith(".psd") || file.size <= 0 || file.size > 100 * 1024 * 1024) { setError(t.invalid); return; }
     setBusy(true);
     try {
+      if (!(await validatePsdHeader(file))) throw new Error("invalid-psd-header");
       const parsed = readPsd(await file.arrayBuffer(), { skipThumbnail: true, logMissingFeatures: false }) as unknown as PsdDocument;
-      if (!parsed.width || !parsed.height || parsed.width * parsed.height > 100_000_000) throw new Error("dimensions");
+      if (!parsed.width || !parsed.height || parsed.width > MAX_PSD_DIMENSION || parsed.height > MAX_PSD_DIMENSION || parsed.width * parsed.height > MAX_PSD_PIXELS) throw new Error("dimensions");
       setPsd(parsed); setFilename(file.name.replace(/\.psd$/i, "") || "design");
       setCanvasSize({ width: parsed.width, height: parsed.height });
       setSelected(flatten(parsed.children).find(item => item.layer.canvas)?.layer ?? null);
@@ -64,7 +82,7 @@ export function PsdEditorWorkspace({ locale }: { locale: Locale }) {
   };
 
   const updateSelected = () => {
-    if (!selected || !psd || !Number.isInteger(form.width) || !Number.isInteger(form.height) || form.width < 1 || form.height < 1 || form.width > 30000 || form.height > 30000 || !Number.isFinite(form.x) || !Number.isFinite(form.y) || !Number.isFinite(form.rotation)) return;
+    if (!selected || !psd || !Number.isInteger(form.width) || !Number.isInteger(form.height) || form.width < 1 || form.height < 1 || form.width > MAX_PSD_DIMENSION || form.height > MAX_PSD_DIMENSION || form.width * form.height > MAX_PSD_PIXELS || !Number.isFinite(form.x) || !Number.isFinite(form.y) || Math.abs(form.x) > MAX_PSD_DIMENSION || Math.abs(form.y) > MAX_PSD_DIMENSION || !Number.isFinite(form.rotation) || Math.abs(form.rotation) > 360) return;
     const source = selected.canvas;
     let patch: Partial<PsdLayer>;
     if (source) {
@@ -107,7 +125,7 @@ export function PsdEditorWorkspace({ locale }: { locale: Locale }) {
   };
 
   const resizeCanvas = () => {
-    if (!psd || !Number.isInteger(canvasSize.width) || !Number.isInteger(canvasSize.height) || canvasSize.width < 1 || canvasSize.height < 1 || canvasSize.width > 30000 || canvasSize.height > 30000) return;
+    if (!psd || !Number.isInteger(canvasSize.width) || !Number.isInteger(canvasSize.height) || canvasSize.width < 1 || canvasSize.height < 1 || canvasSize.width > MAX_PSD_DIMENSION || canvasSize.height > MAX_PSD_DIMENSION || canvasSize.width * canvasSize.height > MAX_PSD_PIXELS) return;
     setPsd({ ...psd, width: canvasSize.width, height: canvasSize.height });
   };
 
