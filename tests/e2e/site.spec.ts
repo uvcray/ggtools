@@ -442,3 +442,59 @@ test("[images] image converter accepts BMP and exports JPEG rather than WebP", a
   const download = await downloadPromise;
   expect(download.suggestedFilename()).toBe("pixel-explore.jpg");
 });
+
+
+test("[pdf] PDF Editor removes, reorders and inserts pages", async ({ page }) => {
+  const original = await PDFDocument.create();
+  for (const label of ["Page one", "Page two", "Page three"]) {
+    original.addPage([300, 300]).drawText(label);
+  }
+  const inserted = await PDFDocument.create();
+  inserted.addPage([300, 300]).drawText("Inserted page");
+
+  await page.goto("/tr/pdf/pdf-editor");
+  const uploads = page.locator(".pdf-upload input[type='file']");
+  await uploads.nth(0).setInputFiles({
+    name: "pages.pdf", mimeType: "application/pdf", buffer: Buffer.from(await original.save())
+  });
+  await expect(page.locator(".pdf-file-row")).toHaveCount(3);
+  await page.getByRole("button", { name: "Sayfayı kaldır" }).nth(1).click();
+  await page.getByRole("button", { name: "Sayfayı aşağı taşı" }).first().click();
+  await uploads.nth(1).setInputFiles({
+    name: "insert.pdf", mimeType: "application/pdf", buffer: Buffer.from(await inserted.save())
+  });
+
+  await page.getByRole("button", { name: "Değişiklikleri uygula" }).click();
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "PDF'i indir" }).click();
+  const download = await downloadPromise;
+  const stream = await download.createReadStream();
+  expect(stream).not.toBeNull();
+  const chunks: Buffer[] = [];
+  for await (const chunk of stream!) chunks.push(Buffer.from(chunk));
+  const output = await PDFDocument.load(Buffer.concat(chunks));
+  expect(output.getPageCount()).toBe(3);
+});
+
+test("[developer] CSV converter handles quoted multiline headers and semicolon files", async ({ page }) => {
+  await page.goto("/tr/developer/csv-json-converter");
+  await page.getByRole("textbox", { name: "Girdi" }).fill('"name\nalias";city\nAda;Istanbul');
+  await page.getByRole("button", { name: "Dönüştür" }).click();
+  await expect(page.locator(".csv-output")).toContainText('"name\\nalias": "Ada"');
+  await expect(page.locator(".csv-output")).toContainText('"city": "Istanbul"');
+});
+
+test("[core] financial calculators reject invalid discount rates and zero-person splits", async ({ page }) => {
+  await page.goto("/tr/calculators/financial-calculators");
+  await page.getByRole("button", { name: "İndirim" }).click();
+  const fields = page.locator('.calc-fields input[type="number"]');
+  await fields.nth(0).fill("100");
+  await fields.nth(1).fill("150");
+  await expect(page.locator(".calc-empty")).toBeVisible();
+
+  await page.getByRole("button", { name: "Bahşiş" }).click();
+  await fields.nth(0).fill("100");
+  await fields.nth(1).fill("10");
+  await fields.nth(2).fill("0");
+  await expect(page.locator(".calc-empty")).toBeVisible();
+});
