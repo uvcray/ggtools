@@ -498,3 +498,95 @@ test("[core] financial calculators reject invalid discount rates and zero-person
   await fields.nth(2).fill("0");
   await expect(page.locator(".calc-empty")).toBeVisible();
 });
+
+
+test("[pdf] PDF splitter exports one PDF per page in a ZIP archive", async ({ page }) => {
+  const source = await PDFDocument.create();
+  source.addPage([300, 300]).drawText("First");
+  source.addPage([300, 300]).drawText("Second");
+  await page.goto("/tr/pdf/pdf-splitter");
+  await page.locator('input[type="file"]').setInputFiles({
+    name: "two-pages.pdf", mimeType: "application/pdf", buffer: Buffer.from(await source.save())
+  });
+  await page.getByRole("button", { name: "Dosyaları işle" }).click();
+  await expect(page.getByText("Sonucun hazır")).toBeVisible({ timeout: 30_000 });
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Sonucu indir" }).click();
+  const download = await downloadPromise;
+  const stream = await download.createReadStream();
+  expect(stream).not.toBeNull();
+  const chunks: Buffer[] = [];
+  for await (const chunk of stream!) chunks.push(Buffer.from(chunk));
+  const archive = await JSZip.loadAsync(Buffer.concat(chunks));
+  const names = Object.keys(archive.files).filter(name => name.endsWith(".pdf"));
+  expect(names).toHaveLength(2);
+  for (const name of names) expect((await PDFDocument.load(await archive.file(name)!.async("uint8array"))).getPageCount()).toBe(1);
+});
+
+test("[pdf] PDF rotation applies the selected angle to every page", async ({ page }) => {
+  const source = await PDFDocument.create();
+  source.addPage([300, 300]);
+  source.addPage([300, 300]);
+  await page.goto("/tr/pdf/pdf-rotate");
+  await page.locator('input[type="file"]').setInputFiles({
+    name: "rotate.pdf", mimeType: "application/pdf", buffer: Buffer.from(await source.save())
+  });
+  await page.getByLabel("Döndürme").selectOption("-90");
+  await page.getByRole("button", { name: "Dosyaları işle" }).click();
+  await expect(page.getByText("Sonucun hazır")).toBeVisible({ timeout: 30_000 });
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Sonucu indir" }).click();
+  const download = await downloadPromise;
+  const stream = await download.createReadStream();
+  const chunks: Buffer[] = [];
+  for await (const chunk of stream!) chunks.push(Buffer.from(chunk));
+  const output = await PDFDocument.load(Buffer.concat(chunks));
+  expect(output.getPages().map(item => item.getRotation().angle)).toEqual([270, 270]);
+});
+
+test("[pdf] PDF to image exports a ZIP containing rendered page images", async ({ page }) => {
+  const source = await PDFDocument.create();
+  source.addPage([240, 240]).drawText("Render this page");
+  await page.goto("/tr/pdf/pdf-to-image");
+  await page.locator('input[type="file"]').setInputFiles({
+    name: "render.pdf", mimeType: "application/pdf", buffer: Buffer.from(await source.save())
+  });
+  await page.getByRole("button", { name: "Dosyaları işle" }).click();
+  await expect(page.getByText("Sonucun hazır")).toBeVisible({ timeout: 30_000 });
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Sonucu indir" }).click();
+  const download = await downloadPromise;
+  const stream = await download.createReadStream();
+  const chunks: Buffer[] = [];
+  for await (const chunk of stream!) chunks.push(Buffer.from(chunk));
+  const archive = await JSZip.loadAsync(Buffer.concat(chunks));
+  expect(Object.keys(archive.files)).toContain("page-1.png");
+});
+
+test("[pdf] image to PDF creates one page per uploaded image", async ({ page }) => {
+  const png = await page.evaluate(async () => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 8;
+    canvas.height = 8;
+    const context = canvas.getContext("2d")!;
+    context.fillStyle = "#2468ac";
+    context.fillRect(0, 0, 8, 8);
+    const blob = await new Promise<Blob>(resolve => canvas.toBlob(value => resolve(value!), "image/png"));
+    return Array.from(new Uint8Array(await blob.arrayBuffer()));
+  });
+  await page.goto("/tr/pdf/image-to-pdf");
+  await page.locator('input[type="file"]').setInputFiles([
+    { name: "one.png", mimeType: "image/png", buffer: Buffer.from(png) },
+    { name: "two.png", mimeType: "image/png", buffer: Buffer.from(png) }
+  ]);
+  await page.getByRole("button", { name: "Dosyaları işle" }).click();
+  await expect(page.getByText("Sonucun hazır")).toBeVisible({ timeout: 30_000 });
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Sonucu indir" }).click();
+  const download = await downloadPromise;
+  const stream = await download.createReadStream();
+  const chunks: Buffer[] = [];
+  for await (const chunk of stream!) chunks.push(Buffer.from(chunk));
+  const output = await PDFDocument.load(Buffer.concat(chunks));
+  expect(output.getPageCount()).toBe(2);
+});
