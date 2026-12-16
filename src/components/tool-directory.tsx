@@ -10,7 +10,7 @@ const categoryAccent:Record<string,string>={pdf:"red",image:"violet",text:"cyan"
 function normalizeSearch(value:string,locale:"en"|"tr"){return value.normalize("NFD").replace(/\p{M}/gu,"").toLocaleLowerCase(locale==="tr"?"tr-TR":"en-US").replace(/ı/g,"i");}
 export function ToolDirectory({items,labels,locale}:Props){
  const [query,setQuery]=useState("");
- const results=useMemo(()=>{const q=normalizeSearch(query.trim(),locale);return items.filter(x=>!q||normalizeSearch(`${x.title} ${x.description} ${x.slug}`,locale).includes(q));},[items,query,locale]);
+ const results=useMemo(()=>{const q=normalizeSearch(query.trim(),locale);const aliases:Record<string,string>={"financial-calculators":"kdv vergi yüzde indirim bahşiş oran hesaplama"};return items.filter(x=>!q||normalizeSearch(`${x.title} ${x.description} ${x.slug} ${aliases[x.slug]??""}`,locale).includes(q));},[items,query,locale]);
  const groups=categoryOrder.map(id=>({id,label:items.find(x=>x.category===id)?.categoryLabel??"",items:results.filter(x=>x.category===id)})).filter(group=>group.items.length>0);
  return <section className="tool-page section-wrap">
   <Link href="/" className="back-link"><ArrowLeft size={15}/>{labels.back}</Link>
