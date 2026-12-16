@@ -30,7 +30,11 @@
     "principleFastSub": "Tek iş. Tek pratik araç.",
     "footerAbout": "Hakkında",
     "footerPrivacy": "Gizlilik",
-    "footerTerms": "Koşullar"
+    "footerTerms": "Koşullar",
+    "featuredEyebrow": "ÖNE ÇIKAN ARAÇLAR",
+    "featuredTitle": "Sık kullanılan işler için hızlı başlangıç.",
+    "featuredDescription": "Günlük iş akışlarında ihtiyaç duyabileceğin dört pratik araç.",
+    "featuredAction": "Aracı aç"
   },
   "Categories": {
     "pdf": "PDF ve Belgeler",
