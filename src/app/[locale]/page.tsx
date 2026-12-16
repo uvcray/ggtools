@@ -18,11 +18,11 @@ export default async function HomePage({params}:{params:Promise<{locale:string}>
  const {locale}=await params;setRequestLocale(locale);const t=await getTranslations("Home");const c=await getTranslations("Categories");
  const lang=locale==="tr"?"tr":"en";
  const featured=[
-  {tool:pdfTools.find(x=>x.slug==="pdf-editor"),href:"/pdf/pdf-editor",category:"pdf"},
-  {tool:imageTools.find(x=>x.slug==="image-compressor"),href:"/images/image-compressor",category:"image"},
-  {tool:developerTools.find(x=>x.slug==="csv-json-converter"),href:"/developer/csv-json-converter",category:"developer"},
-  {tool:calculatorTools.find(x=>x.slug==="financial-calculators"),href:"/calculators/financial-calculators",category:"calculators"}
- ].filter(item=>item.tool!==undefined);
+  {tool:pdfTools.find(x=>x.slug==="pdf-editor")!,href:"/pdf/pdf-editor",category:"pdf"},
+  {tool:imageTools.find(x=>x.slug==="image-compressor")!,href:"/images/image-compressor",category:"image"},
+  {tool:developerTools.find(x=>x.slug==="csv-json-converter")!,href:"/developer/csv-json-converter",category:"developer"},
+  {tool:calculatorTools.find(x=>x.slug==="financial-calculators")!,href:"/calculators/financial-calculators",category:"calculators"}
+ ];
  const structuredData={"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Raykit","url":"https://raykit.online/","description":t("description")},{"@type":"Organization","name":"Raykit","url":"https://raykit.online/"}]};
  return <>
  <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(structuredData).replace(/</g,"\\u003c")}} />
