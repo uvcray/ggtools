@@ -459,7 +459,7 @@ test("[pdf] PDF Editor removes, reorders and inserts pages", async ({ page }) =>
   });
   await expect(page.locator(".pdf-file-row")).toHaveCount(3);
   await page.getByRole("button", { name: "Sayfayı kaldır" }).nth(1).click();
-  await page.getByRole("button", { name: "Sayfayı aşağı taşı" }).first().click();
+  await page.getByRole("button", { name: "Aşağı taşı" }).first().click();
   await uploads.nth(1).setInputFiles({
     name: "insert.pdf", mimeType: "application/pdf", buffer: Buffer.from(await inserted.save())
   });
