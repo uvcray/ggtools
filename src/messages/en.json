@@ -30,7 +30,11 @@
     "principleFastSub": "One task. One simple tool.",
     "footerAbout": "About",
     "footerPrivacy": "Privacy",
-    "footerTerms": "Terms"
+    "footerTerms": "Terms",
+    "featuredEyebrow": "FEATURED TOOLS",
+    "featuredTitle": "A quick start for everyday tasks.",
+    "featuredDescription": "Four practical tools for common tasks in your daily workflow.",
+    "featuredAction": "Open tool"
   },
   "Categories": {
     "pdf": "PDF & Documents",
