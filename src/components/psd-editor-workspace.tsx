@@ -75,7 +75,17 @@ export function PsdEditorWorkspace({ locale }: { locale: Locale }) {
       if (!parsed.width || !parsed.height || parsed.width > MAX_PSD_DIMENSION || parsed.height > MAX_PSD_DIMENSION || parsed.width * parsed.height > MAX_PSD_PIXELS) throw new Error("dimensions");
       setPsd(parsed); setFilename(file.name.replace(/\.psd$/i, "") || "design");
       setCanvasSize({ width: parsed.width, height: parsed.height });
-      setSelected(flatten(parsed.children).find(item => item.layer.canvas)?.layer ?? null);
+      const firstLayer = flatten(parsed.children).find(item => item.layer.canvas)?.layer ?? null;
+      setSelected(firstLayer);
+      if (firstLayer) {
+        setForm({
+          x: firstLayer.left ?? 0,
+          y: firstLayer.top ?? 0,
+          width: firstLayer.canvas?.width ?? Math.max(1, (firstLayer.right ?? 1) - (firstLayer.left ?? 0)),
+          height: firstLayer.canvas?.height ?? Math.max(1, (firstLayer.bottom ?? 1) - (firstLayer.top ?? 0)),
+          rotation: 0
+        });
+      }
       setZoom(Math.min(0.8, 720 / parsed.width, 560 / parsed.height));
     } catch { setError(t.error); }
     finally { setBusy(false); }
