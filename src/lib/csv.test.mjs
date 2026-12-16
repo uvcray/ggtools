@@ -38,5 +38,5 @@ test("rejects JSON arrays and objects above the converter limits",()=>{
 });
 
 test("detects delimiters after a quoted multiline header",()=>{
-  assert.deepEqual(parseCsv('"name\\nalias";city\\nAda;Istanbul'),[["name\\nalias","city"],["Ada","Istanbul"]]);
+  assert.deepEqual(parseCsv('"name\nalias";city\nAda;Istanbul'),[["name\nalias","city"],["Ada","Istanbul"]]);
 });
