@@ -12,7 +12,7 @@ import { calculatorTools } from "@/config/calculator-tools";
 
 export async function generateMetadata({params}:{params:Promise<{locale:string}>}):Promise<Metadata>{const {locale}=await params;const t=await getTranslations("Home");return pageMetadata(locale,"/",t("titleStart")+" "+t("titleAccent"),t("description"),["en","tr"]);}
 export default async function HomePage({params}:{params:Promise<{locale:string}>}){
- const {locale}=await params;setRequestLocale(locale);const t=await getTranslations("Home");
+ const {locale}=await params;setRequestLocale(locale);const t=await getTranslations("Home");const c=await getTranslations("Categories");
  const lang=locale==="tr"?"tr":"en";
  const featured=[
   {tool:pdfTools.find(x=>x.slug==="pdf-editor")!,href:"/pdf/pdf-editor",category:"pdf"},
