@@ -120,8 +120,8 @@
 .tools-accent-generators{--tool-accent:#c8799f}
 .tools-accent-developer{--tool-accent:#69a985}
 .nav-link-discover{position:relative}
-.nav-link-discover::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:2px;border-radius:2px;background:linear-gradient(90deg,#8b7ce8 0 17%,#32a99d 17% 34%,#d59a55 34% 51%,#5d94d5 51% 68%,#c8799f 68% 84%,#69a985 84%);opacity:.75;transform:scaleX(.58);transform-origin:left;transition:transform .22s,opacity .22s}
-.nav-link-discover:hover::after,.nav-link-discover:focus-visible::after{transform:scaleX(1);opacity:1}
+.nav-link-discover::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:2px;border-radius:2px;background:linear-gradient(90deg,#8b7ce8 0 17%,#32a99d 17% 34%,#d59a55 34% 51%,#5d94d5 51% 68%,#c8799f 68% 84%,#69a985 84%);opacity:.75;transform:scaleX(.58);transform-origin:center;transition:transform .22s ease,opacity .22s ease}
+.nav-link-discover.active::after,.nav-link-discover:hover::after,.nav-link-discover:focus-visible::after{transform:scaleX(1);transform-origin:center;opacity:1}
 
 
 /* Three product principles in the homepage hero */
