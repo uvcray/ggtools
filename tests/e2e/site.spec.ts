@@ -262,15 +262,18 @@ test("[core] dark theme is the initial browser preference", async ({ page }) => 
 });
 
 
-test("[core] the tools directory searches and filters the revised catalog", async ({ page }) => {
+test("[core] the tools directory searches the current grouped catalog", async ({ page }) => {
   await page.goto("/tr/tools");
-  await expect(page.locator(".text-tool-card")).toHaveCount(41);
-  await page.getByRole("textbox", { name: "Araçları adına veya işlevine göre ara…" }).fill("KDV");
-  await expect(page.locator(".text-tool-card")).toContainText("Finansal Hesaplayıcılar");
-  await page.getByRole("button", { name: "PDF ve belge araçları" }).click();
-  await expect(page.locator(".text-tool-card")).toHaveCount(0);
-  await page.getByRole("textbox", { name: "Araçları adına veya işlevine göre ara…" }).fill("");
-  await expect(page.locator(".text-tool-card")).toHaveCount(9);
+  const cards = page.locator(".tool-directory-card");
+  await expect(cards).toHaveCount(41);
+  const search = page.getByRole("textbox", { name: "Araçları adına veya işlevine göre ara…" });
+  await search.fill("KDV");
+  await expect(cards).toHaveCount(1);
+  await expect(cards.first()).toContainText("Finansal Hesaplayıcılar");
+  await search.fill("PDF");
+  await expect(cards).not.toHaveCount(0);
+  await search.fill("");
+  await expect(cards).toHaveCount(41);
 });
 
 test("[pdf] global drag-and-drop adds a PDF to the active file tool", async ({ page }) => {
@@ -438,4 +441,170 @@ test("[images] image converter accepts BMP and exports JPEG rather than WebP", a
   await page.getByRole("button", { name: "Görseli indir" }).click();
   const download = await downloadPromise;
   expect(download.suggestedFilename()).toBe("pixel-explore.jpg");
+});
+
+
+test("[pdf] PDF Editor removes, reorders and inserts pages", async ({ page }) => {
+  const original = await PDFDocument.create();
+  for (const label of ["Page one", "Page two", "Page three"]) {
+    original.addPage([300, 300]).drawText(label);
+  }
+  const inserted = await PDFDocument.create();
+  inserted.addPage([300, 300]).drawText("Inserted page");
+
+  await page.goto("/tr/pdf/pdf-editor");
+  const uploads = page.locator(".pdf-upload input[type='file']");
+  await uploads.nth(0).setInputFiles({
+    name: "pages.pdf", mimeType: "application/pdf", buffer: Buffer.from(await original.save())
+  });
+  await expect(page.locator(".pdf-file-row")).toHaveCount(3);
+  await page.getByRole("button", { name: "Sayfayı kaldır" }).nth(1).click();
+  await page.getByRole("button", { name: "Aşağı taşı" }).first().click();
+  await uploads.nth(1).setInputFiles({
+    name: "insert.pdf", mimeType: "application/pdf", buffer: Buffer.from(await inserted.save())
+  });
+
+  await page.getByRole("button", { name: "Değişiklikleri uygula" }).click();
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "PDF'i indir" }).click();
+  const download = await downloadPromise;
+  const stream = await download.createReadStream();
+  expect(stream).not.toBeNull();
+  const chunks: Buffer[] = [];
+  for await (const chunk of stream!) chunks.push(Buffer.from(chunk));
+  const output = await PDFDocument.load(Buffer.concat(chunks));
+  expect(output.getPageCount()).toBe(3);
+});
+
+test("[developer] CSV converter handles quoted multiline headers and semicolon files", async ({ page }) => {
+  await page.goto("/tr/developer/csv-json-converter");
+  await page.getByRole("textbox", { name: "Girdi" }).fill('"name\nalias";city\nAda;Istanbul');
+  await page.getByRole("button", { name: "Dönüştür" }).click();
+  await expect(page.locator(".csv-output")).toContainText('"name\\nalias": "Ada"');
+  await expect(page.locator(".csv-output")).toContainText('"city": "Istanbul"');
+});
+
+test("[core] financial calculators reject invalid discount rates and zero-person splits", async ({ page }) => {
+  await page.goto("/tr/calculators/financial-calculators");
+  await page.getByRole("button", { name: "İndirim" }).click();
+  const fields = page.locator('.calc-fields input[type="number"]');
+  await fields.nth(0).fill("100");
+  await fields.nth(1).fill("150");
+  await expect(page.locator(".calc-empty")).toBeVisible();
+
+  await page.getByRole("button", { name: "Bahşiş" }).click();
+  await fields.nth(0).fill("100");
+  await fields.nth(1).fill("10");
+  await fields.nth(2).fill("0");
+  await expect(page.locator(".calc-empty")).toBeVisible();
+});
+
+
+test("[pdf] PDF splitter exports one PDF per page in a ZIP archive", async ({ page }) => {
+  const source = await PDFDocument.create();
+  source.addPage([300, 300]).drawText("First");
+  source.addPage([300, 300]).drawText("Second");
+  await page.goto("/tr/pdf/pdf-splitter");
+  await page.locator('input[type="file"]').setInputFiles({
+    name: "two-pages.pdf", mimeType: "application/pdf", buffer: Buffer.from(await source.save())
+  });
+  await page.getByRole("button", { name: "Dosyaları işle" }).click();
+  await expect(page.getByText("Sonucun hazır")).toBeVisible({ timeout: 30_000 });
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Sonucu indir" }).click();
+  const download = await downloadPromise;
+  const stream = await download.createReadStream();
+  expect(stream).not.toBeNull();
+  const chunks: Buffer[] = [];
+  for await (const chunk of stream!) chunks.push(Buffer.from(chunk));
+  const archive = await JSZip.loadAsync(Buffer.concat(chunks));
+  const names = Object.keys(archive.files).filter(name => name.endsWith(".pdf"));
+  expect(names).toHaveLength(2);
+  for (const name of names) expect((await PDFDocument.load(await archive.file(name)!.async("uint8array"))).getPageCount()).toBe(1);
+});
+
+test("[pdf] PDF rotation applies the selected angle to every page", async ({ page }) => {
+  const source = await PDFDocument.create();
+  source.addPage([300, 300]);
+  source.addPage([300, 300]);
+  await page.goto("/tr/pdf/pdf-rotate");
+  await page.locator('input[type="file"]').setInputFiles({
+    name: "rotate.pdf", mimeType: "application/pdf", buffer: Buffer.from(await source.save())
+  });
+  await page.getByLabel("Döndürme").selectOption("-90");
+  await page.getByRole("button", { name: "Dosyaları işle" }).click();
+  await expect(page.getByText("Sonucun hazır")).toBeVisible({ timeout: 30_000 });
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Sonucu indir" }).click();
+  const download = await downloadPromise;
+  const stream = await download.createReadStream();
+  const chunks: Buffer[] = [];
+  for await (const chunk of stream!) chunks.push(Buffer.from(chunk));
+  const output = await PDFDocument.load(Buffer.concat(chunks));
+  expect(output.getPages().map(item => item.getRotation().angle)).toEqual([270, 270]);
+});
+
+test("[pdf] PDF to image exports a ZIP containing rendered page images", async ({ page }) => {
+  const source = await PDFDocument.create();
+  source.addPage([240, 240]).drawText("Render this page");
+  await page.goto("/tr/pdf/pdf-to-image");
+  await page.locator('input[type="file"]').setInputFiles({
+    name: "render.pdf", mimeType: "application/pdf", buffer: Buffer.from(await source.save())
+  });
+  await page.getByRole("button", { name: "Dosyaları işle" }).click();
+  await expect(page.getByText("Sonucun hazır")).toBeVisible({ timeout: 30_000 });
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Sonucu indir" }).click();
+  const download = await downloadPromise;
+  const stream = await download.createReadStream();
+  const chunks: Buffer[] = [];
+  for await (const chunk of stream!) chunks.push(Buffer.from(chunk));
+  const archive = await JSZip.loadAsync(Buffer.concat(chunks));
+  expect(Object.keys(archive.files)).toContain("page-1.png");
+});
+
+test("[pdf] image to PDF creates one page per uploaded image", async ({ page }) => {
+  const png = await page.evaluate(async () => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 8;
+    canvas.height = 8;
+    const context = canvas.getContext("2d")!;
+    context.fillStyle = "#2468ac";
+    context.fillRect(0, 0, 8, 8);
+    const blob = await new Promise<Blob>(resolve => canvas.toBlob(value => resolve(value!), "image/png"));
+    return Array.from(new Uint8Array(await blob.arrayBuffer()));
+  });
+  await page.goto("/tr/pdf/image-to-pdf");
+  await page.locator('input[type="file"]').setInputFiles([
+    { name: "one.png", mimeType: "image/png", buffer: Buffer.from(png) },
+    { name: "two.png", mimeType: "image/png", buffer: Buffer.from(png) }
+  ]);
+  await page.getByRole("button", { name: "Dosyaları işle" }).click();
+  await expect(page.getByText("Sonucun hazır")).toBeVisible({ timeout: 30_000 });
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Sonucu indir" }).click();
+  const download = await downloadPromise;
+  const stream = await download.createReadStream();
+  const chunks: Buffer[] = [];
+  for await (const chunk of stream!) chunks.push(Buffer.from(chunk));
+  const output = await PDFDocument.load(Buffer.concat(chunks));
+  expect(output.getPageCount()).toBe(2);
+});
+
+
+test("[mobile] core workspaces have no horizontal overflow at phone width", async ({ page }) => {
+  for (const route of [
+    "/tr/pdf/pdf-editor",
+    "/tr/images/image-compressor",
+    "/tr/developer/csv-json-converter",
+    "/tr/calculators/financial-calculators",
+    "/tr/images/psd-editor"
+  ]) {
+    await page.goto(route);
+    const dimensions = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      content: document.documentElement.scrollWidth
+    }));
+    expect(dimensions.content, route).toBeLessThanOrEqual(dimensions.viewport + 1);
+  }
 });

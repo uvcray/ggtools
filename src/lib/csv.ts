@@ -3,13 +3,13 @@ const MAX_CSV_ROWS = 100_000;
 const MAX_CSV_COLUMNS = 1_000;
 
 function detectDelimiter(text:string){
-  const firstLine=text.split(/\r?\n/,1)[0]??"";
   const counts={",":0,";":0,"\t":0};
   let quoted=false;
-  for(let i=0;i<firstLine.length;i++){
-    const ch=firstLine[i];
-    if(ch==='"'&&quoted&&firstLine[i+1]==='"'){i++;continue;}
+  for(let i=0;i<text.length;i++){
+    const ch=text[i];
+    if(ch==='"'&&quoted&&text[i+1]==='"'){i++;continue;}
     if(ch==='"'){quoted=!quoted;continue;}
+    if(!quoted&&(ch==="\n"||ch==="\r"))break;
     if(!quoted&&(ch===","||ch===";"||ch==="\t"))counts[ch]++;
   }
   return Object.entries(counts).sort((a,b)=>b[1]-a[1])[0]?.[0]||",";

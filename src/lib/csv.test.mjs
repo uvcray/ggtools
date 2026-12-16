@@ -36,3 +36,7 @@ test("rejects JSON arrays and objects above the converter limits",()=>{
   assert.throws(()=>jsonToCsv(JSON.stringify(Array.from({length:100001},()=>({a:1}))),","),/row limit/);
   assert.throws(()=>jsonToCsv(JSON.stringify([Object.fromEntries(Array.from({length:1001},(_,i)=>["c"+i,i]))]),","),/too many columns/);
 });
+
+test("detects delimiters after a quoted multiline header",()=>{
+  assert.deepEqual(parseCsv('"name\nalias";city\nAda;Istanbul'),[["name\nalias","city"],["Ada","Istanbul"]]);
+});
