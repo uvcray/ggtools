@@ -778,3 +778,19 @@ button,input,select,textarea{font-family:inherit}
 
 /* Keep the search suggestions above the product preview frame. */
 .hero-v2 .hero-copy-v2{isolation:isolate}.hero-v2 .product-showcase{position:relative;z-index:1}
+
+
+/* Semantic aliases for incremental design-system migration. */
+:root{
+  --bg-base:var(--bg);
+  --bg-surface:var(--surface);
+  --bg-elevated:var(--soft);
+  --text-primary:var(--text);
+  --text-secondary:var(--muted);
+  --border-subtle:var(--line);
+  --accent-primary:var(--blue);
+  --status-success:#27956b;
+}
+.dark{--status-success:#43c995}
+.numeric{font-variant-numeric:tabular-nums}
+.search-result-output{color:var(--blue)!important;font-weight:650}
