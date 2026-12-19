@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { pageMetadata } from "@/lib/seo";
+import { SITE_NAME, absoluteSiteUrl } from "@/config/site";
 import { getTranslations,setRequestLocale } from "next-intl/server";
 import { ShieldCheck,UserRoundCheck,Zap,FileText,Image as ImageIcon,Check,Download,ScanLine } from "lucide-react";
 import { Link } from "@/i18n/navigation";
@@ -20,7 +21,7 @@ export default async function HomePage({params}:{params:Promise<{locale:string}>
   {tool:developerTools.find(x=>x.slug==="csv-json-converter")!,href:"/developer/csv-json-converter",category:"developer"},
   {tool:calculatorTools.find(x=>x.slug==="financial-calculators")!,href:"/calculators/financial-calculators",category:"calculators"}
  ];
- const structuredData={"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Raykit","url":"https://raykit.online/","description":t("description")},{"@type":"Organization","name":"Raykit","url":"https://raykit.online/"}]};
+ const structuredData={"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":SITE_NAME,"url":absoluteSiteUrl("/"),"description":t("description")},{"@type":"Organization","name":SITE_NAME,"url":absoluteSiteUrl("/")}]};
  return <>
  <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(structuredData).replace(/</g,"\\u003c")}} />
  <section className="hero-section hero-v2">

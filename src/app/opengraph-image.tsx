@@ -1,7 +1,9 @@
 import { ImageResponse } from "next/og";
+import { SITE_URL } from "@/config/site";
 
 export const dynamic = "force-static";
 export const alt = "Raykit, useful browser-based tools";
+const siteDomain = new URL(SITE_URL).host;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -64,7 +66,7 @@ export default function OpenGraphImage() {
           </div>
           <div style={{ fontSize: "27px", color: "#c1b9a9" }}>Private, practical tools for everyday digital work.</div>
         </div>
-        <div style={{ display: "flex", fontSize: "22px", color: "#d6ad5c" }}>PDF · Images · Calculators · Developer tools</div>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: "22px", color: "#d6ad5c" }}><span>PDF · Images · Calculators · Developer tools</span><span>{siteDomain}</span></div>
       </div>
     ),
     size
