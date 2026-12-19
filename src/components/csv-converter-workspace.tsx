@@ -10,21 +10,35 @@ const MAX_FILE_BYTES = 5 * 1024 * 1024;
 
 const labels = {
   en: {
-    input: "Input", file: "Choose a CSV or JSON file", output: "Converted data",
-    placeholder: "Paste CSV or a JSON array of objects…", convert: "Convert", copy: "Copy",
-    download: "Download", clear: "Clear", empty: "Enter data to convert.",
+    input: "Input",
+    file: "Choose a CSV or JSON file",
+    output: "Converted data",
+    placeholder: "Paste CSV or a JSON array of objects…",
+    convert: "Convert",
+    copy: "Copy",
+    download: "Download",
+    clear: "Clear",
+    empty: "Enter data to convert.",
     csvHint: "The first CSV row is used as the column header.",
     jsonHint: "Provide a JSON array containing objects.",
-    success: "Conversion completed.", error: "Could not parse this data. Check the format and try again.",
+    success: "Conversion completed.",
+    error: "Could not parse this data. Check the format and try again.",
     fileError: "The file is empty or exceeds the 5 MB limit.",
     copyError: "Clipboard access is unavailable in this browser.",
-    copied: "Copied to clipboard.", local: "Your data is converted locally in this browser.",
-    csv: "CSV → JSON", json: "JSON → CSV"
+    copied: "Copied to clipboard.",
+    local: "Your data is converted locally in this browser.",
+    csv: "CSV → JSON",
+    json: "JSON → CSV",
   },
   tr: {
-    input: "Girdi", file: "CSV veya JSON dosyası seç", output: "Dönüştürülmüş veri",
-    placeholder: "CSV veya nesne dizisi içeren JSON yapıştır…", convert: "Dönüştür",
-    copy: "Kopyala", download: "İndir", clear: "Temizle",
+    input: "Girdi",
+    file: "CSV veya JSON dosyası seç",
+    output: "Dönüştürülmüş veri",
+    placeholder: "CSV veya nesne dizisi içeren JSON yapıştır…",
+    convert: "Dönüştür",
+    copy: "Kopyala",
+    download: "İndir",
+    clear: "Temizle",
     empty: "Dönüştürmek için veri gir.",
     csvHint: "CSV dosyasının ilk satırı sütun başlığı olarak kullanılır.",
     jsonHint: "Nesneler içeren bir JSON dizisi gir.",
@@ -34,8 +48,9 @@ const labels = {
     copyError: "Bu tarayıcıda panoya erişilemiyor.",
     copied: "Panoya kopyalandı.",
     local: "Verilerin bu tarayıcıda yerel olarak dönüştürülür.",
-    csv: "CSV → JSON", json: "JSON → CSV"
-  }
+    csv: "CSV → JSON",
+    json: "JSON → CSV",
+  },
 };
 
 function downloadText(value: string, filename: string, mime: string) {
@@ -124,7 +139,7 @@ export function CsvConverterWorkspace({ locale }: { locale: Locale }) {
     downloadText(
       value,
       toJson ? "converted.json" : "converted.csv",
-      toJson ? "application/json;charset=utf-8" : "text/csv;charset=utf-8"
+      toJson ? "application/json;charset=utf-8" : "text/csv;charset=utf-8",
     );
   };
 
@@ -139,8 +154,20 @@ export function CsvConverterWorkspace({ locale }: { locale: Locale }) {
   return (
     <div className="workspace-card gen-workspace">
       <div className="gen-actions">
-        <button type="button" className={toJson ? "primary-button" : "secondary-button"} onClick={() => changeDirection("csv")}>{t.csv}</button>
-        <button type="button" className={!toJson ? "primary-button" : "secondary-button"} onClick={() => changeDirection("json")}>{t.json}</button>
+        <button
+          type="button"
+          className={toJson ? "primary-button" : "secondary-button"}
+          onClick={() => changeDirection("csv")}
+        >
+          {t.csv}
+        </button>
+        <button
+          type="button"
+          className={!toJson ? "primary-button" : "secondary-button"}
+          onClick={() => changeDirection("json")}
+        >
+          {t.json}
+        </button>
       </div>
       <div className="workspace-heading">
         <span className="workspace-label">{t.input}</span>
@@ -151,7 +178,7 @@ export function CsvConverterWorkspace({ locale }: { locale: Locale }) {
         <input
           type="file"
           accept={toJson ? ".csv,text/csv" : ".json,application/json"}
-          onChange={event => {
+          onChange={(event) => {
             void loadFile(event.target.files?.[0]);
             event.currentTarget.value = "";
           }}
@@ -160,7 +187,7 @@ export function CsvConverterWorkspace({ locale }: { locale: Locale }) {
       <textarea
         className="tool-textarea gen-input"
         value={input}
-        onChange={event => {
+        onChange={(event) => {
           setInput(event.target.value);
           setOutput("");
           setError("");
@@ -171,23 +198,42 @@ export function CsvConverterWorkspace({ locale }: { locale: Locale }) {
         spellCheck={false}
       />
       <div className="gen-actions">
-        <button type="button" className="primary-button" onClick={convert}><ArrowLeftRight size={15}/>{t.convert}</button>
-        <button type="button" className="text-button" onClick={clear}>{t.clear}</button>
+        <button type="button" className="primary-button" onClick={convert}>
+          <ArrowLeftRight size={15} />
+          {t.convert}
+        </button>
+        <button type="button" className="text-button" onClick={clear}>
+          {t.clear}
+        </button>
       </div>
       {output ? (
         <div className="gen-output">
           <div className="workspace-heading">
             <span className="workspace-label">{t.output}</span>
             <div>
-              <button type="button" className="text-button" onClick={() => void copy()}><Copy size={14}/>{t.copy}</button>
-              <button type="button" className="text-button" onClick={download}><Download size={14}/>{t.download}</button>
+              <button type="button" className="text-button" onClick={() => void copy()}>
+                <Copy size={14} />
+                {t.copy}
+              </button>
+              <button type="button" className="text-button" onClick={download}>
+                <Download size={14} />
+                {t.download}
+              </button>
             </div>
           </div>
           <pre className="result-text csv-output">{output}</pre>
         </div>
       ) : null}
-      {error ? <p className="gen-error" role="alert">{error}</p> : null}
-      {status ? <p className="gen-status" role="status">{status}</p> : null}
+      {error ? (
+        <p className="gen-error" role="alert">
+          {error}
+        </p>
+      ) : null}
+      {status ? (
+        <p className="gen-status" role="status">
+          {status}
+        </p>
+      ) : null}
       <p className="calc-local-note">{t.local}</p>
     </div>
   );

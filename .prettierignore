@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+build/
+dist/
+coverage/
+playwright-report/
+test-results/
+package-lock.json
+public/
+LICENSES/
+next-env.d.ts
+*.min.*
+src/**/*.svg

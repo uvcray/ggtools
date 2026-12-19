@@ -4,23 +4,111 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { ThemeToggle } from "./theme-toggle";
 
-const languages=[{code:"en",name:"English"},{code:"tr",name:"Türkçe"}] as const;
-function LanguageFlag({code}:{code:string}){if(code==="tr")return <svg viewBox="0 0 24 16" aria-hidden="true" focusable="false"><rect width="24" height="16" rx="2" fill="#E30A17"/><circle cx="9" cy="8" r="4.2" fill="#fff"/><circle cx="10.2" cy="8" r="3.35" fill="#E30A17"/><path d="m15.2 4.9 1 2.1 2.3.2-1.7 1.5.5 2.2-2.1-1.1-2 1.1.4-2.2-1.7-1.5 2.3-.2z" fill="#fff"/></svg>;return <svg viewBox="0 0 24 16" aria-hidden="true" focusable="false"><rect width="24" height="16" rx="2" fill="#012169"/><path d="m0 0 24 16M24 0 0 16" stroke="#fff" strokeWidth="4"/><path d="m0 0 24 16M24 0 0 16" stroke="#C8102E" strokeWidth="1.5"/><path d="M12 0v16M0 8h24" stroke="#fff" strokeWidth="6"/><path d="M12 0v16M0 8h24" stroke="#C8102E" strokeWidth="3"/></svg>;}
-export function SiteHeader(){
- const t=useTranslations("Navigation"),locale=useLocale(),pathname=usePathname();
- const onHome=pathname==="/",onTools=pathname==="/tools";
- return <header className="site-header"><div className="header-inner">
-  <Link href="/" className="brand raykit-brand" aria-label={t("home")}><Image src="/raykit-logo.svg" alt="" aria-hidden="true" width={64} height={40} priority className="brand-logo-image"/></Link>
-  <nav className="desktop-nav" aria-label={locale==="tr"?"Ana navigasyon":"Main navigation"}>
-   <Link href="/" className={`nav-link nav-link-home${onHome?" active":""}`} aria-current={onHome?"page":undefined}>{t("home")}</Link>
-   <Link href="/tools" className={`nav-link nav-link-discover${onTools?" active":""}`} aria-current={onTools?"page":undefined}>{t("allTools")}</Link>
-  </nav>
-  <div className="header-actions">
-   <details className="language-menu" onKeyDown={event=>{if(event.key==="Escape")event.currentTarget.open=false;}}>
-    <summary className="language-switch language-switch-button" aria-label={locale==="tr"?"Dil seç":"Choose language"}><span className="language-switch-flag"><LanguageFlag code={locale}/></span></summary>
-    <nav className="language-menu-popover" aria-label={locale==="tr"?"Dil seçimi":"Language selection"}>{languages.map(lang=><Link key={lang.code} href={pathname} locale={lang.code} hrefLang={lang.code} className={lang.code===locale?"active":""}><span className="language-option-flag"><LanguageFlag code={lang.code}/></span><span>{lang.name}</span>{lang.code===locale?<span className="language-current-mark">✓</span>:null}</Link>)}</nav>
-   </details>
-   <ThemeToggle/>
-  </div>
- </div></header>;
+const languages = [
+  { code: "en", name: "English" },
+  { code: "tr", name: "Türkçe" },
+] as const;
+function LanguageFlag({ code }: { code: string }) {
+  if (code === "tr")
+    return (
+      <svg viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+        <rect width="24" height="16" rx="2" fill="#E30A17" />
+        <circle cx="9" cy="8" r="4.2" fill="#fff" />
+        <circle cx="10.2" cy="8" r="3.35" fill="#E30A17" />
+        <path
+          d="m15.2 4.9 1 2.1 2.3.2-1.7 1.5.5 2.2-2.1-1.1-2 1.1.4-2.2-1.7-1.5 2.3-.2z"
+          fill="#fff"
+        />
+      </svg>
+    );
+  return (
+    <svg viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+      <rect width="24" height="16" rx="2" fill="#012169" />
+      <path d="m0 0 24 16M24 0 0 16" stroke="#fff" strokeWidth="4" />
+      <path d="m0 0 24 16M24 0 0 16" stroke="#C8102E" strokeWidth="1.5" />
+      <path d="M12 0v16M0 8h24" stroke="#fff" strokeWidth="6" />
+      <path d="M12 0v16M0 8h24" stroke="#C8102E" strokeWidth="3" />
+    </svg>
+  );
+}
+export function SiteHeader() {
+  const t = useTranslations("Navigation"),
+    locale = useLocale(),
+    pathname = usePathname();
+  const onHome = pathname === "/",
+    onTools = pathname === "/tools";
+  return (
+    <header className="site-header">
+      <div className="header-inner">
+        <Link href="/" className="brand raykit-brand" aria-label={t("home")}>
+          <Image
+            src="/raykit-logo.svg"
+            alt=""
+            aria-hidden="true"
+            width={64}
+            height={40}
+            priority
+            className="brand-logo-image"
+          />
+        </Link>
+        <nav
+          className="desktop-nav"
+          aria-label={locale === "tr" ? "Ana navigasyon" : "Main navigation"}
+        >
+          <Link
+            href="/"
+            className={`nav-link nav-link-home${onHome ? " active" : ""}`}
+            aria-current={onHome ? "page" : undefined}
+          >
+            {t("home")}
+          </Link>
+          <Link
+            href="/tools"
+            className={`nav-link nav-link-discover${onTools ? " active" : ""}`}
+            aria-current={onTools ? "page" : undefined}
+          >
+            {t("allTools")}
+          </Link>
+        </nav>
+        <div className="header-actions">
+          <details
+            className="language-menu"
+            onKeyDown={(event) => {
+              if (event.key === "Escape") event.currentTarget.open = false;
+            }}
+          >
+            <summary
+              className="language-switch language-switch-button"
+              aria-label={locale === "tr" ? "Dil seç" : "Choose language"}
+            >
+              <span className="language-switch-flag">
+                <LanguageFlag code={locale} />
+              </span>
+            </summary>
+            <nav
+              className="language-menu-popover"
+              aria-label={locale === "tr" ? "Dil seçimi" : "Language selection"}
+            >
+              {languages.map((lang) => (
+                <Link
+                  key={lang.code}
+                  href={pathname}
+                  locale={lang.code}
+                  hrefLang={lang.code}
+                  className={lang.code === locale ? "active" : ""}
+                >
+                  <span className="language-option-flag">
+                    <LanguageFlag code={lang.code} />
+                  </span>
+                  <span>{lang.name}</span>
+                  {lang.code === locale ? <span className="language-current-mark">✓</span> : null}
+                </Link>
+              ))}
+            </nav>
+          </details>
+          <ThemeToggle />
+        </div>
+      </div>
+    </header>
+  );
 }

@@ -12,7 +12,9 @@
     "smoke:static": "node --experimental-strip-types scripts/smoke-static-export.mjs",
     "test:e2e": "playwright test",
     "security:audit": "node scripts/security-audit.mjs",
-    "i18n:check": "node scripts/check-translations.mjs"
+    "i18n:check": "node scripts/check-translations.mjs",
+    "format": "prettier --write \"src/**/*\" \"scripts/**/*\" \"tests/**/*\" \"eslint.config.mjs\"",
+    "format:check": "prettier --check \"src/**/*\" \"scripts/**/*\" \"tests/**/*\" \"eslint.config.mjs\""
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
@@ -40,6 +42,7 @@
     "eslint-config-next": "16.4.6",
     "tailwindcss": "^4.1.18",
     "typescript": "^5.8.3",
-    "@playwright/test": "^1.58.2"
+    "@playwright/test": "^1.58.2",
+    "prettier": "3.6.2"
   }
 }

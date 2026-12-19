@@ -7,7 +7,7 @@ export function pageMetadata(
   path: string,
   title: string,
   description: string,
-  locales: string[] = ["en", "tr"]
+  locales: string[] = ["en", "tr"],
 ) {
   const canonical = "/" + locale + path;
   const indexable = locales.includes(locale);
@@ -25,8 +25,8 @@ export function pageMetadata(
       canonical,
       languages: {
         ...Object.fromEntries(locales.map((code) => [code, "/" + code + path])),
-        "x-default": "/en" + path
-      }
+        "x-default": "/en" + path,
+      },
     },
     openGraph: {
       type: "website" as const,
@@ -35,17 +35,30 @@ export function pageMetadata(
       description,
       url: canonical,
       locale: localeTags[locale] || locale,
-      alternateLocale: locales.filter((code) => code !== locale).map((code) => localeTags[code] || code),
-      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: SITE_NAME + " browser-based tools" }]
+      alternateLocale: locales
+        .filter((code) => code !== locale)
+        .map((code) => localeTags[code] || code),
+      images: [
+        {
+          url: "/opengraph-image",
+          width: 1200,
+          height: 630,
+          alt: SITE_NAME + " browser-based tools",
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image" as const,
       title,
       description,
-      images: ["/opengraph-image"]
+      images: ["/opengraph-image"],
     },
     robots: indexable
-      ? { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" as const } }
-      : { index: false, follow: true }
+      ? {
+          index: true,
+          follow: true,
+          googleBot: { index: true, follow: true, "max-image-preview": "large" as const },
+        }
+      : { index: false, follow: true },
   };
 }

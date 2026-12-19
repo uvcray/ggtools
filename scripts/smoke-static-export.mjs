@@ -32,7 +32,10 @@ async function readExportedRoute(locale, route) {
         path.join(outputDirectory, locale, `${route}.html`),
         path.join(outputDirectory, locale, route, "index.html"),
       ]
-    : [path.join(outputDirectory, `${locale}.html`), path.join(outputDirectory, locale, "index.html")];
+    : [
+        path.join(outputDirectory, `${locale}.html`),
+        path.join(outputDirectory, locale, "index.html"),
+      ];
   for (const candidate of candidates) {
     try {
       await access(candidate);
@@ -49,9 +52,20 @@ for (const locale of locales) {
   for (const [prefix, tools] of groups) {
     for (const tool of tools) {
       const html = await readExportedRoute(locale, `${prefix}/${tool.slug}`);
-      assert.match(html, new RegExp(`<html[^>]*lang=["']${locale}["']`), `Wrong document language: /${locale}/${prefix}/${tool.slug}`);
-      assert.match(html, /<title>[^<]+<\/title>/, `Missing page title: /${locale}/${prefix}/${tool.slug}`);
-      assert.ok(html.includes(escapeHtml(tool.title[locale])), `Missing localized tool title: /${locale}/${prefix}/${tool.slug}`);
+      assert.match(
+        html,
+        new RegExp(`<html[^>]*lang=["']${locale}["']`),
+        `Wrong document language: /${locale}/${prefix}/${tool.slug}`,
+      );
+      assert.match(
+        html,
+        /<title>[^<]+<\/title>/,
+        `Missing page title: /${locale}/${prefix}/${tool.slug}`,
+      );
+      assert.ok(
+        html.includes(escapeHtml(tool.title[locale])),
+        `Missing localized tool title: /${locale}/${prefix}/${tool.slug}`,
+      );
       checkedRoutes++;
     }
   }
@@ -60,20 +74,35 @@ for (const locale of locales) {
   assert.ok(allTools.includes(locale === "tr" ? "41 kullanıma hazır araca" : "41 available tools"));
   const privacy = await readExportedRoute(locale, "privacy");
   const terms = await readExportedRoute(locale, "terms");
-  const privacyParagraphs = (privacy.match(/<article class="legal-content">[\s\S]*?<\/article>/)?.[0].match(/<p(?:\s|>)/g) ?? []).length;
-  const termsParagraphs = (terms.match(/<article class="legal-content">[\s\S]*?<\/article>/)?.[0].match(/<p(?:\s|>)/g) ?? []).length;
+  const privacyParagraphs = (
+    privacy.match(/<article class="legal-content">[\s\S]*?<\/article>/)?.[0].match(/<p(?:\s|>)/g) ??
+    []
+  ).length;
+  const termsParagraphs = (
+    terms.match(/<article class="legal-content">[\s\S]*?<\/article>/)?.[0].match(/<p(?:\s|>)/g) ??
+    []
+  ).length;
   assert.ok(privacyParagraphs >= 5, `Privacy policy paragraphs missing for ${locale}`);
   assert.ok(termsParagraphs >= 4, `Terms paragraphs missing for ${locale}`);
   const editor = await readExportedRoute(locale, "pdf/pdf-editor");
   const editorLabel = locale === "tr" ? "PDF seç" : "Choose PDF";
   assert.ok(editor.includes(editorLabel), `PDF Editor workspace missing for ${locale}`);
   const psdEditor = await readExportedRoute(locale, "images/psd-editor");
-  assert.ok(psdEditor.includes(locale === "tr" ? "PSD dosyası aç" : "Open PSD"), `PSD Editor workspace missing for ${locale}`);
+  assert.ok(
+    psdEditor.includes(locale === "tr" ? "PSD dosyası aç" : "Open PSD"),
+    `PSD Editor workspace missing for ${locale}`,
+  );
   const imageCompressor = await readExportedRoute(locale, "images/image-compressor");
-  assert.match(imageCompressor, /value=["']6["']/, `Image compressor default target is not 6 MB for ${locale}`);
+  assert.match(
+    imageCompressor,
+    /value=["']6["']/,
+    `Image compressor default target is not 6 MB for ${locale}`,
+  );
 }
 
 assert.equal(checkedRoutes, 41 * locales.length, "Expected all 82 localized tool routes");
 await access(path.join(outputDirectory, "sitemap.xml"));
 await access(path.join(outputDirectory, "robots.txt"));
-process.stdout.write(`Static export smoke test passed: ${checkedRoutes} localized tool routes, legal pages, PDF Editor, 7 MB image default, sitemap and robots.\n`);
+process.stdout.write(
+  `Static export smoke test passed: ${checkedRoutes} localized tool routes, legal pages, PDF Editor, 7 MB image default, sitemap and robots.\n`,
+);

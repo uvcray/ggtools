@@ -14,7 +14,12 @@ export function ToolStructuredData({ name, description, locale, path, category }
     inLanguage: locale,
     url: absoluteSiteUrl("/" + locale + path),
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-    publisher: { "@type": "Organization", name: SITE_NAME, url: absoluteSiteUrl("/") }
+    publisher: { "@type": "Organization", name: SITE_NAME, url: absoluteSiteUrl("/") },
   };
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
+    />
+  );
 }

@@ -20,17 +20,19 @@ export function ThemeToggle() {
   const labels = {
     tr: { system: "sistem", light: "açık", dark: "koyu" },
     ru: { system: "системная", light: "светлая", dark: "тёмная" },
-    en: { system: "system", light: "light", dark: "dark" }
+    en: { system: "system", light: "light", dark: "dark" },
   } as const;
   const language = locale === "tr" ? "tr" : locale === "ru" ? "ru" : "en";
-  const currentLabel = labels[language][current as keyof typeof labels.en] ?? labels[language].system;
+  const currentLabel =
+    labels[language][current as keyof typeof labels.en] ?? labels[language].system;
   const nextLabel = labels[language][next];
   const Icon = current === "system" ? Monitor : (resolvedTheme ?? current) === "dark" ? Moon : Sun;
-  const ariaLabel = language === "tr"
-    ? `Tema: ${currentLabel}. ${nextLabel} tema tercihine geç.`
-    : language === "ru"
-      ? `Тема: ${currentLabel}. Переключить на тему: ${nextLabel}.`
-      : `Theme: ${currentLabel}. Switch to ${nextLabel} theme preference.`;
+  const ariaLabel =
+    language === "tr"
+      ? `Tema: ${currentLabel}. ${nextLabel} tema tercihine geç.`
+      : language === "ru"
+        ? `Тема: ${currentLabel}. Переключить на тему: ${nextLabel}.`
+        : `Theme: ${currentLabel}. Switch to ${nextLabel} theme preference.`;
 
   return (
     <button

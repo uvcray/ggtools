@@ -60,15 +60,35 @@ export default function OpenGraphImage() {
           <div style={{ fontSize: "46px", fontWeight: 800, letterSpacing: "-2px" }}>Raykit</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: "18px", maxWidth: "930px" }}>
-          <div style={{ display: "flex", flexDirection: "column", fontSize: "70px", lineHeight: 1.06, fontWeight: 750 }}>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              fontSize: "70px",
+              lineHeight: 1.06,
+              fontWeight: 750,
+            }}
+          >
             <div>Make room for</div>
             <div style={{ color: "#d6ad5c" }}>better work.</div>
           </div>
-          <div style={{ fontSize: "27px", color: "#c1b9a9" }}>Private, practical tools for everyday digital work.</div>
+          <div style={{ fontSize: "27px", color: "#c1b9a9" }}>
+            Private, practical tools for everyday digital work.
+          </div>
         </div>
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: "22px", color: "#d6ad5c" }}><span>PDF · Images · Calculators · Developer tools</span><span>{siteDomain}</span></div>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            fontSize: "22px",
+            color: "#d6ad5c",
+          }}
+        >
+          <span>PDF · Images · Calculators · Developer tools</span>
+          <span>{siteDomain}</span>
+        </div>
       </div>
     ),
-    size
+    size,
   );
 }

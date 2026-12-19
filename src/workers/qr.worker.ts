@@ -10,7 +10,12 @@ const workerScope = self as unknown as {
 workerScope.onmessage = async (event) => {
   const { id, text, size } = event.data;
   try {
-    const svg = await QRCode.toString(text, { type: "svg", width: size, margin: 2, errorCorrectionLevel: "M" });
+    const svg = await QRCode.toString(text, {
+      type: "svg",
+      width: size,
+      margin: 2,
+      errorCorrectionLevel: "M",
+    });
     workerScope.postMessage({ id, ok: true, svg });
   } catch {
     workerScope.postMessage({ id, ok: false });
