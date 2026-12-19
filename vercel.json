@@ -5,10 +5,10 @@
       "has": [
         {
           "type": "host",
-          "value": "gunestools.vercel.app"
+          "value": "raykit.online"
         }
       ],
-      "destination": "https://raykit.online/:path*",
+      "destination": "https://gunestools.vercel.app/:path*",
       "permanent": true
     },
     {
