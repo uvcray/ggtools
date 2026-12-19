@@ -3,6 +3,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
+import { SITE_NAME, SITE_URL } from "@/config/site";
 import { ThemeProvider } from "@/components/theme-provider";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -10,11 +11,11 @@ import { GlobalFileDropzone } from "@/components/global-file-dropzone";
 import "../globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://raykit.online"),
-  title: { default: "Raykit | Useful online tools", template: "%s | Raykit" },
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_NAME + " | Useful online tools", template: "%s | " + SITE_NAME },
   description: "Fast, privacy-conscious online tools for everyday digital work.",
-  applicationName: "Raykit",
-  openGraph: { type: "website", siteName: "Raykit" },
+  applicationName: SITE_NAME,
+  openGraph: { type: "website", siteName: SITE_NAME },
   twitter: { card: "summary" }
 };
 export function generateStaticParams() { return routing.locales.map((locale) => ({ locale })); }

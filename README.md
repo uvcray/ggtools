@@ -89,3 +89,11 @@ Manual browser testing is tracked in [docs/QA_CHECKLIST.md](docs/QA_CHECKLIST.md
 ## Brand and domain
 
 The public brand used in the application is **Raykit**. Verify domain ownership, trademark availability and legal requirements before broader commercial use.
+
+
+## Canonical domain
+
+- Canonical public URL: `https://raykit.online`.
+- `gunestools.vercel.app` remains reachable and permanently redirects to the matching path on the canonical domain.
+- Set `NEXT_PUBLIC_SITE_URL=https://raykit.online` in each Vercel environment. The value is read at build time and is the single source for canonical metadata, robots, sitemap and structured data.
+- For multi-file PDF merge, the downloaded file uses the first selected PDF's base name followed by `-merged.pdf`. For multi-file split, the ZIP uses the first selected PDF's base name, an `-and-N-more` suffix when applicable, and `-split-pages.zip`.

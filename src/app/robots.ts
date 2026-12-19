@@ -1,3 +1,12 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL, absoluteSiteUrl } from "@/config/site";
+
 export const dynamic = "force-static";
-export default function robots():MetadataRoute.Robots{return {rules:{userAgent:"*",allow:"/"},sitemap:"https://raykit.online/sitemap.xml",host:"https://raykit.online"};}
+
+export default function robots(): MetadataRoute.Robots {
+  return {
+    rules: { userAgent: "*", allow: "/" },
+    sitemap: absoluteSiteUrl("/sitemap.xml"),
+    host: SITE_URL
+  };
+}

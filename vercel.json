@@ -1,6 +1,17 @@
 {
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "gunestools.vercel.app"
+        }
+      ],
+      "destination": "https://raykit.online/:path*",
+      "permanent": true
+    },
+    {
       "source": "/",
       "has": [
         {
@@ -10,18 +21,6 @@
         }
       ],
       "destination": "/tr",
-      "permanent": false
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "header",
-          "key": "accept-language",
-          "value": "^ru(?:-|,|;|$)"
-        }
-      ],
-      "destination": "/ru",
       "permanent": false
     },
     {

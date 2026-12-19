@@ -34,16 +34,16 @@ export function PdfToolWorkspace({slug,locale}:Props){
    const {PDFDocument,degrees}=await import("pdf-lib");
    if(!imageMode){for(const file of files){if(cancelRef.current)throw new Error("cancelled");if(!validatePdfMetadata(file).ok||!(await hasPdfSignature(file)))throw new Error("format");const inspected=await PDFDocument.load(await file.arrayBuffer());if(!validatePdfPageCount(inspected.getPageCount()).ok)throw new Error("pages");}}
    else {for(const file of files){if(cancelRef.current)throw new Error("cancelled");const bitmap=await createImageBitmap(file);const valid=validateImageDimensions(bitmap.width,bitmap.height);bitmap.close();if(!valid.ok)throw new Error("pages");}}
-   let blob:Blob;let filename="explore-result.pdf";
+   let blob:Blob;let filename="";
    if(slug==="pdf-merger"){
     if(files.length<2)throw new Error("files");
     const merged=await PDFDocument.create();let mergedPageCount=0;
     for(const file of files){if(cancelRef.current)throw new Error("cancelled");const bytes=new Uint8Array(await file.arrayBuffer());if(!isPdf(bytes))throw new Error("format");const source=await PDFDocument.load(bytes);mergedPageCount+=source.getPageCount();if(mergedPageCount>FILE_LIMITS.pdfPages)throw new Error("pages");const pages=await merged.copyPages(source,source.getPageIndices());pages.forEach(p=>merged.addPage(p));}
-    const bytes=await merged.save({useObjectStreams:true});blob=new Blob([bytes.slice().buffer as ArrayBuffer],{type:"application/pdf"});
+    const bytes=await merged.save({useObjectStreams:true});blob=new Blob([bytes.slice().buffer as ArrayBuffer],{type:"application/pdf"});filename=`${files[0].name.replace(/\.pdf$/i,"")}-merged.pdf`;
    }else if(slug==="pdf-splitter"){
     const JSZip=(await import("jszip")).default;const zip=new JSZip();let splitPageCount=0;
     for(let f=0;f<files.length;f++){if(cancelRef.current)throw new Error("cancelled");const bytes=new Uint8Array(await files[f].arrayBuffer());if(!isPdf(bytes))throw new Error("format");const source=await PDFDocument.load(bytes);for(let i=0;i<source.getPageCount();i++){if(cancelRef.current)throw new Error("cancelled");splitPageCount++;if(splitPageCount>FILE_LIMITS.zipEntries)throw new Error("pages");const part=await PDFDocument.create();const [page]=await part.copyPages(source,[i]);part.addPage(page);const out=await part.save({useObjectStreams:true});zip.file(`${files[f].name.replace(/\.pdf$/i,"")}-page-${i+1}.pdf`,out);}}
-    blob=await zip.generateAsync({type:"blob"});filename="explore-split-pages.zip";
+    blob=await zip.generateAsync({type:"blob"});filename=`${files[0].name.replace(/\.pdf$/i,"")}${files.length>1?`-and-${files.length-1}-more`:""}-split-pages.zip`;
    
    }else if(slug==="pdf-rotate"){
     if(files.length!==1)throw new Error("files");const bytes=new Uint8Array(await files[0].arrayBuffer());if(!isPdf(bytes))throw new Error("format");const doc=await PDFDocument.load(bytes);doc.getPages().forEach(page=>page.setRotation(degrees((page.getRotation().angle+angle+360)%360)));const out=await doc.save({useObjectStreams:true});blob=new Blob([out.slice().buffer as ArrayBuffer],{type:"application/pdf"});filename=`${files[0].name.replace(/\.pdf$/i,"")}-rotated.pdf`;
@@ -63,7 +63,7 @@ export function PdfToolWorkspace({slug,locale}:Props){
      }
     }finally{await pdf.destroy();}
     if(cancelRef.current)throw new Error("cancelled");
-    blob=await zip.generateAsync({type:"blob"});filename=`pdf-pages-${format}.zip`;
+    blob=await zip.generateAsync({type:"blob"});filename=`${files[0].name.replace(/\.pdf$/i,"")}-pages-${format}.zip`;
    }else if(slug==="image-to-pdf"){
     const doc=await PDFDocument.create();
     for(const file of files){if(cancelRef.current)throw new Error("cancelled");let bytes=new Uint8Array(await file.arrayBuffer());let image;
@@ -72,7 +72,7 @@ export function PdfToolWorkspace({slug,locale}:Props){
       else {const url=URL.createObjectURL(file);try{const img=new Image();img.src=url;await img.decode();const canvas=document.createElement("canvas");canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;const ctx=canvas.getContext("2d");if(!ctx)throw new Error("canvas");ctx.drawImage(img,0,0);const converted=await canvasBlob(canvas,"image/jpeg",0.92);bytes=new Uint8Array(await converted.arrayBuffer());image=await doc.embedJpg(bytes);}finally{URL.revokeObjectURL(url);}}
       const scale=Math.min(1,1440/Math.max(image.width,image.height));const page=doc.addPage([image.width*scale,image.height*scale]);page.drawImage(image,{x:0,y:0,width:image.width*scale,height:image.height*scale});
     }
-    const out=await doc.save({useObjectStreams:true});blob=new Blob([out.slice().buffer as ArrayBuffer],{type:"application/pdf"});filename="images-to-pdf.pdf";
+    const out=await doc.save({useObjectStreams:true});blob=new Blob([out.slice().buffer as ArrayBuffer],{type:"application/pdf"});filename=`${files[0].name.replace(/\.[^.]+$/,"")}-converted.pdf`;
    }else throw new Error("tool");
    if(cancelRef.current){setStatus(t.cancelled);return;}setResult(blob);setResultName(filename);setStatus(t.result);
   }catch(err){
