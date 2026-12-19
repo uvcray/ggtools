@@ -13,8 +13,8 @@
     "test:e2e": "playwright test",
     "security:audit": "node scripts/security-audit.mjs",
     "i18n:check": "node scripts/check-translations.mjs",
-    "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format": "prettier --write \"src/**/*\" \"scripts/**/*\" \"tests/**/*\" \"eslint.config.mjs\"",
+    "format:check": "prettier --check \"src/**/*\" \"scripts/**/*\" \"tests/**/*\" \"eslint.config.mjs\""
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
