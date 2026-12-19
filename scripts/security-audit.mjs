@@ -13,7 +13,7 @@ const required = [
   ["permissions-policy", "camera=(self)"],
   ["cross-origin-opener-policy", "same-origin"],
   ["cross-origin-resource-policy", "same-origin"],
-  ["origin-agent-cluster", "?1"]
+  ["origin-agent-cluster", "?1"],
 ];
 const errors = [];
 
@@ -22,7 +22,12 @@ for (const [name, expected] of required) {
   if (!value || !value.includes(expected)) errors.push("Missing or weak security header: " + name);
 }
 const csp = headerMap.get("content-security-policy") || "";
-for (const directive of ["object-src 'none'", "base-uri 'self'", "frame-ancestors 'none'", "worker-src 'self' blob:"]) {
+for (const directive of [
+  "object-src 'none'",
+  "base-uri 'self'",
+  "frame-ancestors 'none'",
+  "worker-src 'self' blob:",
+]) {
   if (!csp.includes(directive)) errors.push("CSP directive missing: " + directive);
 }
 if (/connect-src[^;]*\*/.test(csp)) errors.push("CSP connect-src must not allow wildcard origins.");
@@ -34,5 +39,7 @@ if (errors.length) {
   for (const error of errors) process.stderr.write("FAIL: " + error + "\n");
   process.exitCode = 1;
 } else {
-  process.stdout.write("Security configuration checks passed. Dependency advisories are checked separately with npm audit.\n");
+  process.stdout.write(
+    "Security configuration checks passed. Dependency advisories are checked separately with npm audit.\n",
+  );
 }

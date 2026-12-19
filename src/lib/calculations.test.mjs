@@ -2,7 +2,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   dateDifference,
-  compoundInterest, loanResult, ageAt, businessDaysBetween, timeDuration, convertByFactor, convertTemperature
+  compoundInterest,
+  loanResult,
+  ageAt,
+  businessDaysBetween,
+  timeDuration,
+  convertByFactor,
+  convertTemperature,
 } from "./calculations.ts";
 
 test("date difference is absolute, leap-day aware, and rejects impossible dates", () => {
@@ -20,7 +26,11 @@ test("compound interest supports fractional periods and zero rate", () => {
 });
 
 test("loan formula handles zero and positive monthly rates", () => {
-  assert.deepEqual(loanResult(1200, 0, 12), { monthlyPayment: 100, totalPayment: 1200, totalInterest: 0 });
+  assert.deepEqual(loanResult(1200, 0, 12), {
+    monthlyPayment: 100,
+    totalPayment: 1200,
+    totalInterest: 0,
+  });
   const result = loanResult(100_000, 2, 12);
   assert.ok(result.monthlyPayment > 0);
   assert.ok(result.totalPayment > 100_000);
@@ -38,9 +48,18 @@ test("age calculation handles birthdays and rejects future birth dates", () => {
 });
 
 test("business days are inclusive, exclude weekends, and support reversed dates", () => {
-  assert.deepEqual(businessDaysBetween("2024-05-06", "2024-05-12"), { businessDays: 5, calendarDays: 7 });
-  assert.deepEqual(businessDaysBetween("2024-05-12", "2024-05-06"), { businessDays: 5, calendarDays: 7 });
-  assert.deepEqual(businessDaysBetween("2024-05-11", "2024-05-12"), { businessDays: 0, calendarDays: 2 });
+  assert.deepEqual(businessDaysBetween("2024-05-06", "2024-05-12"), {
+    businessDays: 5,
+    calendarDays: 7,
+  });
+  assert.deepEqual(businessDaysBetween("2024-05-12", "2024-05-06"), {
+    businessDays: 5,
+    calendarDays: 7,
+  });
+  assert.deepEqual(businessDaysBetween("2024-05-11", "2024-05-12"), {
+    businessDays: 0,
+    calendarDays: 2,
+  });
   assert.equal(businessDaysBetween("2024-02-30", "2024-03-01"), null);
 });
 

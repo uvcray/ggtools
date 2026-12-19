@@ -14,7 +14,7 @@ const toolPaths = [
   ...calculatorTools.map((tool) => "/calculators/" + tool.slug),
   ...imageTools.map((tool) => "/images/" + tool.slug),
   ...pdfTools.map((tool) => "/pdf/" + tool.slug),
-  ...developerTools.map((tool) => "/developer/" + tool.slug)
+  ...developerTools.map((tool) => "/developer/" + tool.slug),
 ];
 
 export const dynamic = "force-static";
@@ -29,14 +29,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
         languages: {
           en: absoluteSiteUrl("/en" + path),
           tr: absoluteSiteUrl("/tr" + path),
-          "x-default": absoluteSiteUrl("/en" + path)
-        }
-      }
+          "x-default": absoluteSiteUrl("/en" + path),
+        },
+      },
     }));
 
   return [
     ...translatedPaths.flatMap((path) => make(path, path === "" ? 1 : 0.8)),
     ...toolListingPaths.flatMap((path) => make(path, 0.8)),
-    ...toolPaths.flatMap((path) => make(path, 0.65))
+    ...toolPaths.flatMap((path) => make(path, 0.65)),
   ];
 }
