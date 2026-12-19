@@ -3,6 +3,8 @@ name: Format
 on:
   push:
     branches: ["format/**"]
+  pull_request:
+    branches: [main]
 
 permissions:
   contents: write
