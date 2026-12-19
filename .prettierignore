@@ -11,3 +11,4 @@ public/
 LICENSES/
 next-env.d.ts
 *.min.*
+src/**/*.svg
